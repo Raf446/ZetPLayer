@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ZetPlayer</string>
+    <string name="widget_description">Kontrol pemutar ZetPlayer</string>
+</resources>
