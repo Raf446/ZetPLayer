@@ -75,7 +75,7 @@ suspend fun updateMediaWidgets(context: Context, state: MediaWidgetSnapshot) {
     val manager = GlanceAppWidgetManager(context)
     val ids = manager.getGlanceIds(MediaPlayerWidget::class.java)
     ids.forEach { id ->
-        updateAppWidgetState(context, PreferencesGlanceStateDefinition, id) { prefs: MutablePreferences ->
+        updateAppWidgetState(context, id) { prefs: MutablePreferences ->
             prefs[titleKey] = state.title
             prefs[subtitleKey] = state.subtitle
             prefs[playingKey] = state.isPlaying
