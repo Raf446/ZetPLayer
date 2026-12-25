@@ -11,6 +11,7 @@ palette = "1.0.0"
 room = "2.8.4"
 coil = "3.3.0"
 glance = "1.1.1"
+datastore = "1.2.1"
 coroutines = "1.10.2"
 
 [libraries]
@@ -35,6 +36,7 @@ coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" 
 coil-video = { module = "io.coil-kt.coil3:coil-video", version.ref = "coil" }
 androidx-glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
 androidx-glance-material3 = { module = "androidx.glance:glance-material3", version.ref = "glance" }
+androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 
 [plugins]

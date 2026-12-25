@@ -6,7 +6,8 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.action.actionStartActivity
+import androidx.glance.appwidget.action.actionStartActivity
+import androidx.glance.action.Action
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
@@ -23,25 +24,24 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
-import androidx.glance.layout.defaultWeight
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.Image
 import androidx.glance.ImageProvider
-import androidx.glance.action.actionRunCallback
+import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.appWidgetBackground
 import androidx.glance.currentState
 import androidx.glance.state.GlanceStateDefinition
-import androidx.glance.appwidget.state.PreferencesGlanceStateDefinition
+import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.LocalSize
 import androidx.glance.layout.ContentScale
 import androidx.datastore.preferences.core.Preferences
 import androidx.glance.unit.ColorProvider
 import com.raf446.zetplayer.ui.main.MainActivity
 
-@androidx.media3.common.util.UnstableApi
+@OptIn(androidx.media3.common.util.UnstableApi::class)
 class MediaPlayerWidget : GlanceAppWidget() {
     override val stateDefinition: GlanceStateDefinition<*> = PreferencesGlanceStateDefinition
     override val sizeMode = SizeMode.Responsive(setOf(DpSize(180.dp, 70.dp), DpSize(180.dp, 140.dp), DpSize(250.dp, 190.dp)))
@@ -122,19 +122,19 @@ private fun Artwork(path: String, size: androidx.compose.ui.unit.Dp) {
 @androidx.compose.runtime.Composable
 private fun TransportControls(state: MediaWidgetSnapshot) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        WidgetControl("◀", WidgetPreviousAction)
-        WidgetControl(if (state.isPlaying) "Ⅱ" else "▶", WidgetPlayPauseAction, highlighted = true, accent = state.accentColor)
-        WidgetControl("▶|", WidgetNextAction)
+        WidgetControl("◀", actionRunCallback<WidgetPreviousAction>())
+        WidgetControl(if (state.isPlaying) "Ⅱ" else "▶", actionRunCallback<WidgetPlayPauseAction>(), highlighted = true, accent = state.accentColor)
+        WidgetControl("▶|", actionRunCallback<WidgetNextAction>())
     }
 }
 
 @androidx.compose.runtime.Composable
-private fun WidgetControl(label: String, action: Class<out androidx.glance.appwidget.action.ActionCallback>, highlighted: Boolean = false, accent: Int = 0xFFE8835C.toInt()) {
+private fun WidgetControl(label: String, action: Action, highlighted: Boolean = false, accent: Int = 0xFFE8835C.toInt()) {
     Box(
         GlanceModifier.size(if (highlighted) 38.dp else 32.dp)
             .background(if (highlighted) ColorProvider(Color(accent)) else ColorProvider(Color(0x00222222)))
             .cornerRadius(13.dp)
-            .clickable(actionRunCallback(action)),
+            .clickable(action),
         contentAlignment = Alignment.Center
     ) {
         Text(label, style = TextStyle(color = ColorProvider(Color(if (highlighted) 0xFF111318.toInt() else 0xFFF1F3F7.toInt())), fontWeight = FontWeight.Bold))

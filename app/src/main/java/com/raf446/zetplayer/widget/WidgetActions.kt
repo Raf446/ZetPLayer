@@ -3,8 +3,8 @@ package com.raf446.zetplayer.widget
 import android.content.ComponentName
 import android.content.Context
 import androidx.glance.GlanceId
+import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
-import androidx.glance.appwidget.action.ActionParameters
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
@@ -64,16 +64,19 @@ abstract class WidgetPlayerAction : ActionCallback {
     }
 }
 
+@UnstableApi
 class WidgetPlayPauseAction : WidgetPlayerAction() {
     override fun dispatch(player: Player) {
         if (player.isPlaying) player.pause() else player.play()
     }
 }
 
+@UnstableApi
 class WidgetNextAction : WidgetPlayerAction() {
     override fun dispatch(player: Player) = player.seekToNext()
 }
 
+@UnstableApi
 class WidgetPreviousAction : WidgetPlayerAction() {
     override fun dispatch(player: Player) = player.seekToPrevious()
 }

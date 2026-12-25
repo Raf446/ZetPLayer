@@ -63,7 +63,7 @@ class LrcParser(context: Context) {
                 val time = (minutes * 60_000L) + (seconds * 1_000L) + fractionMs + offsetMs
                 LyricLine(time.coerceAtLeast(0L), lyric)
             }
-        }.sortedBy { it.timeMs }
+        }.sortedBy { it.timeMs }.toList()
     }
 
     private fun findMatchingLrc(audioUri: Uri, folderPath: String): Uri? {

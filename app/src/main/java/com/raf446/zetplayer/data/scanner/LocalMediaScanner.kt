@@ -56,7 +56,7 @@ class LocalMediaScanner(context: Context) {
         if (Build.VERSION.SDK_INT >= 30) projection += MediaStore.Audio.Media.BITRATE
         if (Build.VERSION.SDK_INT >= 36) projection += MediaStore.Audio.Media.SAMPLERATE
         if (Build.VERSION.SDK_INT >= 36) projection += MediaStore.Audio.Media.BITS_PER_SAMPLE
-        return safeQuery(collection, projection).use { cursor ->
+        return safeQuery(collection, projection.toTypedArray()).use { cursor ->
             if (cursor == null) return@use emptyList()
             buildList {
                 while (cursor.moveToNext()) {
@@ -100,7 +100,7 @@ class LocalMediaScanner(context: Context) {
         )
         if (Build.VERSION.SDK_INT >= 29) projection += MediaStore.Video.Media.RELATIVE_PATH
         if (Build.VERSION.SDK_INT >= 30) projection += MediaStore.Video.Media.BITRATE
-        return safeQuery(collection, projection).use { cursor ->
+        return safeQuery(collection, projection.toTypedArray()).use { cursor ->
             if (cursor == null) return@use emptyList()
             buildList {
                 while (cursor.moveToNext()) {
@@ -138,7 +138,7 @@ class LocalMediaScanner(context: Context) {
             MediaStore.Files.FileColumns.DATA
         )
         if (Build.VERSION.SDK_INT >= 29) projection += MediaStore.Files.FileColumns.RELATIVE_PATH
-        return safeQuery(collection, projection).use { cursor ->
+        return safeQuery(collection, projection.toTypedArray()).use { cursor ->
             if (cursor == null) return@use emptyList()
             buildList {
                 while (cursor.moveToNext()) {

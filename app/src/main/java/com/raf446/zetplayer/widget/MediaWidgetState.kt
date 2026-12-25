@@ -4,8 +4,9 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.glance.appwidget.GlanceAppWidgetManager
-import androidx.glance.appwidget.state.PreferencesGlanceStateDefinition
+import androidx.glance.state.PreferencesGlanceStateDefinition
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.appwidget.updateAll
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -74,7 +75,7 @@ suspend fun updateMediaWidgets(context: Context, state: MediaWidgetSnapshot) {
     val manager = GlanceAppWidgetManager(context)
     val ids = manager.getGlanceIds(MediaPlayerWidget::class.java)
     ids.forEach { id ->
-        updateAppWidgetState(context, PreferencesGlanceStateDefinition, id) { prefs ->
+        updateAppWidgetState(context, PreferencesGlanceStateDefinition, id) { prefs: MutablePreferences ->
             prefs[titleKey] = state.title
             prefs[subtitleKey] = state.subtitle
             prefs[playingKey] = state.isPlaying
