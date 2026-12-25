@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -44,11 +45,11 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.raf446.zetplayer.ui.main.MainActivity
 
-private val WidgetCardColor = Color(0xFF141820)
-private val WidgetElevatedColor = Color(0xFF1C212C)
-private val WidgetBorderColor = Color(0xFF262C3A)
-private val WidgetWhiteText = Color(0xFFF4F6FA)
-private val WidgetSecondaryText = Color(0xFF949EAE)
+private val WidgetPrimaryText = Color(0xFFF3EFEA)
+private val WidgetSecondaryText = Color(0xFFB8AFA7)
+private val WidgetDarkOnAccent = Color(0xFF1A1512)
+private val WidgetFallbackOutline = Color(0xFF332F2B)
+private val WidgetFallbackElevated = Color(0xFF2C2825)
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class MediaPlayerWidget : GlanceAppWidget() {
@@ -62,19 +63,20 @@ class MediaPlayerWidget : GlanceAppWidget() {
             val state = readWidgetSnapshot(currentState<Preferences>())
             val size = LocalSize.current
             val expanded = size.height >= 170.dp
+            val surfaceColor = Color(state.surfaceColor)
             val intent = Intent(context, MainActivity::class.java).apply {
                 putExtra(MainActivity.EXTRA_OPEN_NOW_PLAYING, state.title.isNotBlank())
                 flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
             }
             val outer = GlanceModifier.fillMaxSize()
                 .appWidgetBackground()
-                .background(ColorProvider(WidgetBorderColor))
-                .cornerRadius(20.dp)
+                .background(ColorProvider(WidgetFallbackOutline))
+                .cornerRadius(22.dp)
                 .padding(1.dp)
 
             val card = GlanceModifier.fillMaxSize()
-                .background(ColorProvider(WidgetCardColor))
-                .cornerRadius(19.dp)
+                .background(ColorProvider(surfaceColor))
+                .cornerRadius(21.dp)
                 .clickable(actionStartActivity(intent))
                 .padding(12.dp)
 
@@ -84,7 +86,7 @@ class MediaPlayerWidget : GlanceAppWidget() {
                         Text(
                             text = "ZetPlayer • Ketuk untuk buka Pustaka",
                             style = TextStyle(
-                                color = ColorProvider(WidgetWhiteText),
+                                color = ColorProvider(WidgetPrimaryText),
                                 fontWeight = FontWeight.Medium
                             )
                         )
@@ -102,7 +104,7 @@ class MediaPlayerWidget : GlanceAppWidget() {
 @Composable
 private fun CompactLayout(state: MediaWidgetSnapshot, modifier: GlanceModifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Artwork(state.artworkPath, 48.dp)
+        Artwork(state.artworkPath, 48.dp, Color(state.accentColor))
         Column(
             GlanceModifier.defaultWeight().padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -110,7 +112,7 @@ private fun CompactLayout(state: MediaWidgetSnapshot, modifier: GlanceModifier) 
             Text(
                 text = state.title,
                 maxLines = 1,
-                style = TextStyle(color = ColorProvider(WidgetWhiteText), fontWeight = FontWeight.Bold)
+                style = TextStyle(color = ColorProvider(WidgetPrimaryText), fontWeight = FontWeight.Bold)
             )
             Text(
                 text = state.subtitle.ifBlank { "Audio lokal" },
@@ -126,7 +128,7 @@ private fun CompactLayout(state: MediaWidgetSnapshot, modifier: GlanceModifier) 
 private fun ExpandedLayout(state: MediaWidgetSnapshot, modifier: GlanceModifier) {
     Column(modifier, verticalAlignment = Alignment.CenterVertically) {
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Artwork(state.artworkPath, 64.dp)
+            Artwork(state.artworkPath, 64.dp, Color(state.accentColor))
             Column(
                 GlanceModifier.defaultWeight().padding(start = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -134,7 +136,7 @@ private fun ExpandedLayout(state: MediaWidgetSnapshot, modifier: GlanceModifier)
                 Text(
                     text = state.title,
                     maxLines = 2,
-                    style = TextStyle(color = ColorProvider(WidgetWhiteText), fontWeight = FontWeight.Bold)
+                    style = TextStyle(color = ColorProvider(WidgetPrimaryText), fontWeight = FontWeight.Bold)
                 )
                 Spacer(GlanceModifier.height(4.dp))
                 Text(
@@ -148,7 +150,7 @@ private fun ExpandedLayout(state: MediaWidgetSnapshot, modifier: GlanceModifier)
             Text(
                 text = state.lyricLine,
                 maxLines = 2,
-                style = TextStyle(color = ColorProvider(WidgetWhiteText)),
+                style = TextStyle(color = ColorProvider(WidgetPrimaryText)),
                 modifier = GlanceModifier.fillMaxWidth().padding(top = 9.dp)
             )
         }
@@ -163,57 +165,68 @@ private fun ExpandedLayout(state: MediaWidgetSnapshot, modifier: GlanceModifier)
 }
 
 @Composable
-private fun Artwork(path: String, size: Dp) {
+private fun Artwork(path: String, size: Dp, accent: Color) {
     val bitmap = loadWidgetBitmap(path)
     if (bitmap != null) {
         Image(
             provider = ImageProvider(bitmap),
             contentDescription = "Sampul album",
             contentScale = ContentScale.Crop,
-            modifier = GlanceModifier.size(size).cornerRadius(12.dp)
+            modifier = GlanceModifier.size(size).cornerRadius(13.dp)
         )
     } else {
         Box(
             GlanceModifier
                 .size(size)
-                .background(ColorProvider(WidgetElevatedColor))
-                .cornerRadius(12.dp),
+                .background(ColorProvider(WidgetFallbackElevated))
+                .cornerRadius(13.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text("♫", style = TextStyle(color = ColorProvider(WidgetWhiteText), fontWeight = FontWeight.Bold))
+            Text("♫", style = TextStyle(color = ColorProvider(accent), fontWeight = FontWeight.Bold))
         }
     }
 }
 
 @Composable
 private fun TransportControls(state: MediaWidgetSnapshot) {
+    val accent = Color(state.accentColor)
+    val surface = Color(state.surfaceColor)
     Row(verticalAlignment = Alignment.CenterVertically) {
-        WidgetControl("⏮", actionRunCallback<WidgetPreviousAction>())
+        WidgetControl("⏮", actionRunCallback<WidgetPreviousAction>(), container = surface, content = WidgetPrimaryText)
         Spacer(GlanceModifier.width(4.dp))
+        val onAccent = if (accent.luminance() > 0.36f) WidgetDarkOnAccent else WidgetPrimaryText
         WidgetControl(
             label = if (state.isPlaying) "⏸" else "▶",
             action = actionRunCallback<WidgetPlayPauseAction>(),
-            highlighted = true
+            highlighted = true,
+            container = accent,
+            content = onAccent
         )
         Spacer(GlanceModifier.width(4.dp))
-        WidgetControl("⏭", actionRunCallback<WidgetNextAction>())
+        WidgetControl("⏭", actionRunCallback<WidgetNextAction>(), container = surface, content = WidgetPrimaryText)
     }
 }
 
 @Composable
-private fun WidgetControl(label: String, action: Action, highlighted: Boolean = false) {
+private fun WidgetControl(
+    label: String,
+    action: Action,
+    highlighted: Boolean = false,
+    container: Color,
+    content: Color
+) {
     Box(
         GlanceModifier
             .size(if (highlighted) 38.dp else 32.dp)
-            .background(ColorProvider(if (highlighted) WidgetElevatedColor else WidgetCardColor))
-            .cornerRadius(12.dp)
+            .background(ColorProvider(container))
+            .cornerRadius(13.dp)
             .clickable(action),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = label,
             style = TextStyle(
-                color = ColorProvider(WidgetWhiteText),
+                color = ColorProvider(content),
                 fontWeight = FontWeight.Bold
             )
         )

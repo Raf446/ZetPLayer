@@ -60,7 +60,6 @@ import com.raf446.zetplayer.data.local.PlaylistWithTracks
 import com.raf446.zetplayer.data.model.FolderGroup
 import com.raf446.zetplayer.data.model.LocalMediaIndex
 import com.raf446.zetplayer.data.model.MediaItemLocal
-import com.raf446.zetplayer.theme.ZetColors
 import com.raf446.zetplayer.ui.components.MediaThumbnail
 
 private enum class LibraryFilter(val label: String) {
@@ -84,6 +83,7 @@ fun LibraryScreen(
     onOpenPlaylist: (Long) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val scheme = MaterialTheme.colorScheme
     var filter by remember { mutableStateOf(LibraryFilter.Audio) }
     var searchVisible by remember { mutableStateOf(false) }
     var searchText by remember { mutableStateOf("") }
@@ -103,7 +103,7 @@ fun LibraryScreen(
         }
     }
 
-    Column(modifier.fillMaxSize().background(ZetColors.Background)) {
+    Column(modifier.fillMaxSize().background(scheme.background)) {
         Row(
             Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 14.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -113,19 +113,19 @@ fun LibraryScreen(
                     text = "Pustaka",
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = ZetColors.TextPrimary
+                    color = scheme.onBackground
                 )
                 Spacer(Modifier.height(6.dp))
                 Surface(
-                    color = ZetColors.Card,
+                    color = scheme.surfaceContainerLow,
                     shape = CircleShape,
-                    border = BorderStroke(1.dp, ZetColors.Border)
+                    border = BorderStroke(1.dp, scheme.outlineVariant)
                 ) {
                     Text(
                         text = "${index.items.size} Lagu • ${index.formattedTotalSize}",
                         modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp),
                         style = MaterialTheme.typography.labelMedium,
-                        color = ZetColors.TextSecondary
+                        color = scheme.onSurfaceVariant
                     )
                 }
             }
@@ -137,7 +137,7 @@ fun LibraryScreen(
                 Icon(
                     imageVector = Icons.Rounded.Search,
                     contentDescription = "Cari audio",
-                    tint = if (searchVisible) ZetColors.Accent else ZetColors.TextPrimary
+                    tint = if (searchVisible) scheme.primary else scheme.onSurface
                 )
             }
             IconButton(onClick = onRescan, enabled = !isScanning) {
@@ -145,13 +145,13 @@ fun LibraryScreen(
                     CircularProgressIndicator(
                         modifier = Modifier.size(18.dp),
                         strokeWidth = 2.dp,
-                        color = ZetColors.Accent
+                        color = scheme.primary
                     )
                 } else {
                     Icon(
                         imageVector = Icons.Rounded.Refresh,
                         contentDescription = "Pindai ulang folder",
-                        tint = ZetColors.TextPrimary
+                        tint = scheme.onSurface
                     )
                 }
             }
@@ -162,18 +162,18 @@ fun LibraryScreen(
                 value = searchText,
                 onValueChange = { searchText = it },
                 singleLine = true,
-                placeholder = { Text("Cari judul, artis, album, atau folder", color = ZetColors.TextSecondary) },
-                leadingIcon = { Icon(Icons.Rounded.Search, null, tint = ZetColors.TextSecondary) },
+                placeholder = { Text("Cari judul, artis, album, atau folder", color = scheme.onSurfaceVariant) },
+                leadingIcon = { Icon(Icons.Rounded.Search, null, tint = scheme.onSurfaceVariant) },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = ZetColors.Card,
-                    unfocusedContainerColor = ZetColors.Card,
-                    focusedBorderColor = ZetColors.Accent,
-                    unfocusedBorderColor = ZetColors.Border,
-                    focusedTextColor = ZetColors.TextPrimary,
-                    unfocusedTextColor = ZetColors.TextPrimary,
-                    cursorColor = ZetColors.Accent
+                    focusedContainerColor = scheme.surfaceContainer,
+                    unfocusedContainerColor = scheme.surfaceContainerLow,
+                    focusedBorderColor = scheme.primary,
+                    unfocusedBorderColor = scheme.outlineVariant,
+                    focusedTextColor = scheme.onSurface,
+                    unfocusedTextColor = scheme.onSurface,
+                    cursorColor = scheme.primary
                 )
             )
         }
@@ -288,14 +288,15 @@ private fun ShuffleAudioCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val scheme = MaterialTheme.colorScheme
     Card(
         modifier = modifier
             .height(132.dp)
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(20.dp))
             .clickable(enabled = trackCount > 0, onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = ZetColors.Card),
-        border = BorderStroke(1.dp, ZetColors.Border)
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = scheme.surfaceContainer),
+        border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.75f))
     ) {
         Column(
             Modifier.fillMaxSize().padding(15.dp),
@@ -307,15 +308,14 @@ private fun ShuffleAudioCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = ZetColors.Elevated,
-                    border = BorderStroke(1.dp, ZetColors.Border)
+                    shape = RoundedCornerShape(12.dp),
+                    color = scheme.primaryContainer
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Shuffle,
                         contentDescription = null,
-                        tint = ZetColors.Accent,
-                        modifier = Modifier.padding(7.dp).size(18.dp)
+                        tint = scheme.onPrimaryContainer,
+                        modifier = Modifier.padding(8.dp).size(18.dp)
                     )
                 }
                 TinyBadge(if (trackCount > 0) "$trackCount lagu" else "Kosong")
@@ -325,14 +325,14 @@ private fun ShuffleAudioCard(
                     text = "Putar Acak",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = ZetColors.TextPrimary,
+                    color = scheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = if (trackCount > 0) "Mulai antrean acak instan" else "Tambahkan audio ke perangkat",
                     style = MaterialTheme.typography.bodySmall,
-                    color = ZetColors.TextSecondary,
+                    color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -348,31 +348,34 @@ private fun FavoritesCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val scheme = MaterialTheme.colorScheme
     Card(
         modifier = modifier
             .height(132.dp)
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(20.dp))
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (selected) ZetColors.Elevated else ZetColors.Card
+            containerColor = if (selected) scheme.secondaryContainer else scheme.surfaceContainer
         ),
-        border = BorderStroke(1.dp, if (selected) ZetColors.Accent else ZetColors.Border)
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (selected) scheme.primary.copy(alpha = 0.6f) else scheme.outlineVariant.copy(alpha = 0.75f)
+        )
     ) {
         Column(
             Modifier.fillMaxSize().padding(15.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Surface(
-                shape = RoundedCornerShape(10.dp),
-                color = ZetColors.Elevated,
-                border = BorderStroke(1.dp, if (selected) ZetColors.Accent.copy(alpha = 0.5f) else ZetColors.Border)
+                shape = RoundedCornerShape(12.dp),
+                color = if (selected) scheme.primaryContainer else scheme.surfaceContainerHigh
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Favorite,
                     contentDescription = null,
-                    tint = ZetColors.Accent,
-                    modifier = Modifier.padding(7.dp).size(18.dp)
+                    tint = if (selected) scheme.onPrimaryContainer else scheme.primary,
+                    modifier = Modifier.padding(8.dp).size(18.dp)
                 )
             }
             Column {
@@ -380,12 +383,12 @@ private fun FavoritesCard(
                     text = "Favorit",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = ZetColors.TextPrimary
+                    color = if (selected) scheme.onSecondaryContainer else scheme.onSurface
                 )
                 Text(
                     text = "$count lagu",
                     style = MaterialTheme.typography.bodySmall,
-                    color = ZetColors.TextSecondary
+                    color = if (selected) scheme.onSecondaryContainer.copy(alpha = 0.8f) else scheme.onSurfaceVariant
                 )
             }
         }
@@ -394,16 +397,20 @@ private fun FavoritesCard(
 
 @Composable
 private fun FilterPill(label: String, selected: Boolean, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
-        color = if (selected) ZetColors.Elevated else ZetColors.Card,
-        border = BorderStroke(1.dp, if (selected) ZetColors.Accent else ZetColors.Border)
+        shape = CircleShape,
+        color = if (selected) scheme.secondaryContainer else scheme.surfaceContainerLow,
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (selected) scheme.outline.copy(alpha = 0.55f) else scheme.outlineVariant
+        )
     ) {
         Text(
             text = label,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            color = if (selected) ZetColors.Accent else ZetColors.TextSecondary,
+            modifier = Modifier.padding(horizontal = 17.dp, vertical = 8.dp),
+            color = if (selected) scheme.onSecondaryContainer else scheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
         )
@@ -413,24 +420,25 @@ private fun FilterPill(label: String, selected: Boolean, onClick: () -> Unit) {
 @Composable
 private fun FolderRow(folder: FolderGroup, onClick: () -> Unit) {
     val context = LocalContext.current
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(18.dp)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(ZetColors.Card)
-            .border(1.dp, ZetColors.Border, RoundedCornerShape(16.dp))
+            .clip(shape)
+            .background(scheme.surfaceContainerLow)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.65f), shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
             modifier = Modifier.size(44.dp),
-            shape = RoundedCornerShape(12.dp),
-            color = ZetColors.Elevated,
-            border = BorderStroke(1.dp, ZetColors.Border)
+            shape = RoundedCornerShape(13.dp),
+            color = scheme.secondaryContainer
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.FolderOpen, null, tint = ZetColors.Accent)
+                Icon(Icons.Rounded.FolderOpen, null, tint = scheme.onSecondaryContainer)
             }
         }
         Column(Modifier.weight(1f).padding(start = 13.dp)) {
@@ -440,12 +448,12 @@ private fun FolderRow(folder: FolderGroup, onClick: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Medium,
-                color = ZetColors.TextPrimary
+                color = scheme.onSurface
             )
             Text(
                 text = "${folder.fileCount} lagu • ${Formatter.formatShortFileSize(context, folder.totalSize)}",
                 style = MaterialTheme.typography.bodySmall,
-                color = ZetColors.TextSecondary
+                color = scheme.onSurfaceVariant
             )
         }
     }
@@ -453,12 +461,14 @@ private fun FolderRow(folder: FolderGroup, onClick: () -> Unit) {
 
 @Composable
 private fun MediaRow(item: MediaItemLocal, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(18.dp)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(ZetColors.Card)
-            .border(1.dp, ZetColors.Border, RoundedCornerShape(16.dp))
+            .clip(shape)
+            .background(scheme.surfaceContainerLow)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.65f), shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -471,14 +481,14 @@ private fun MediaRow(item: MediaItemLocal, onClick: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Medium,
-                color = ZetColors.TextPrimary
+                color = scheme.onSurface
             )
             Text(
                 text = listOfNotNull(item.artist, item.album).joinToString(" • ").ifBlank { item.folderPath },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.bodySmall,
-                color = ZetColors.TextSecondary
+                color = scheme.onSurfaceVariant
             )
             Spacer(Modifier.height(5.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -486,7 +496,7 @@ private fun MediaRow(item: MediaItemLocal, onClick: () -> Unit) {
                 Text(
                     text = formatDuration(item.duration),
                     style = MaterialTheme.typography.labelSmall,
-                    color = ZetColors.TextSecondary
+                    color = scheme.onSurfaceVariant
                 )
             }
         }
@@ -494,7 +504,7 @@ private fun MediaRow(item: MediaItemLocal, onClick: () -> Unit) {
             Icon(
                 imageVector = Icons.Rounded.PlayArrow,
                 contentDescription = "Putar ${item.title}",
-                tint = ZetColors.Accent
+                tint = scheme.primary
             )
         }
     }
@@ -502,24 +512,25 @@ private fun MediaRow(item: MediaItemLocal, onClick: () -> Unit) {
 
 @Composable
 private fun PlaylistRow(playlist: PlaylistWithTracks, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(18.dp)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(ZetColors.Card)
-            .border(1.dp, ZetColors.Border, RoundedCornerShape(16.dp))
+            .clip(shape)
+            .background(scheme.surfaceContainerLow)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.65f), shape)
             .clickable(onClick = onClick)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
             modifier = Modifier.size(42.dp),
-            shape = RoundedCornerShape(12.dp),
-            color = ZetColors.Elevated,
-            border = BorderStroke(1.dp, ZetColors.Border)
+            shape = RoundedCornerShape(13.dp),
+            color = scheme.secondaryContainer
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.MusicNote, null, tint = ZetColors.Accent, modifier = Modifier.size(20.dp))
+                Icon(Icons.Rounded.MusicNote, null, tint = scheme.onSecondaryContainer, modifier = Modifier.size(20.dp))
             }
         }
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
@@ -527,30 +538,31 @@ private fun PlaylistRow(playlist: PlaylistWithTracks, onClick: () -> Unit) {
                 text = playlist.playlist.name,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Medium,
-                color = ZetColors.TextPrimary
+                color = scheme.onSurface
             )
             Text(
                 text = "${playlist.tracks.size} lagu",
                 style = MaterialTheme.typography.bodySmall,
-                color = ZetColors.TextSecondary
+                color = scheme.onSurfaceVariant
             )
         }
-        Icon(Icons.Rounded.PlayArrow, "Buka playlist", tint = ZetColors.Accent)
+        Icon(Icons.Rounded.PlayArrow, "Buka playlist", tint = scheme.primary)
     }
 }
 
 @Composable
 private fun TinyBadge(text: String) {
+    val scheme = MaterialTheme.colorScheme
     Surface(
-        color = ZetColors.Elevated,
-        shape = RoundedCornerShape(6.dp),
-        border = BorderStroke(1.dp, ZetColors.Border)
+        color = scheme.surfaceContainerHigh,
+        shape = RoundedCornerShape(7.dp),
+        border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.8f))
     ) {
         Text(
             text = text,
             modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
             style = MaterialTheme.typography.labelSmall,
-            color = ZetColors.TextSecondary
+            color = scheme.onSurfaceVariant
         )
     }
 }
@@ -562,36 +574,38 @@ private fun EmptyCard(
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null
 ) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(20.dp)
     Column(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(ZetColors.Card)
-            .border(1.dp, ZetColors.Border, RoundedCornerShape(18.dp))
-            .padding(20.dp),
+            .clip(shape)
+            .background(scheme.surfaceContainerLow)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.7f), shape)
+            .padding(22.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             text = title,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
-            color = ZetColors.TextPrimary
+            color = scheme.onSurface
         )
         Spacer(Modifier.height(6.dp))
         Text(
             text = message,
             style = MaterialTheme.typography.bodySmall,
-            color = ZetColors.TextSecondary,
+            color = scheme.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
         if (actionLabel != null && onAction != null) {
             Spacer(Modifier.height(14.dp))
             Button(
                 onClick = onAction,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = ZetColors.Accent,
-                    contentColor = ZetColors.OnAccent
+                    containerColor = scheme.primary,
+                    contentColor = scheme.onPrimary
                 )
             ) {
                 Text(actionLabel, fontWeight = FontWeight.SemiBold)

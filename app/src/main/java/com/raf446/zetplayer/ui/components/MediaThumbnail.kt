@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -25,7 +26,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.raf446.zetplayer.data.model.MediaItemLocal
-import com.raf446.zetplayer.theme.ZetColors
 import com.raf446.zetplayer.theme.extractArtworkBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -46,18 +46,20 @@ fun MediaThumbnail(
         }
     }
 
-    val radius = if (size >= 180.dp) 22.dp else 14.dp
+    val radius = if (size >= 180.dp) 24.dp else 14.dp
     val shape = RoundedCornerShape(radius)
+    val scheme = MaterialTheme.colorScheme
+
     Box(
         modifier = modifier
             .size(size)
             .clip(shape)
-            .background(ZetColors.Elevated)
-            .border(1.dp, ZetColors.Border, shape),
+            .background(scheme.surfaceContainerHigh)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.7f), shape),
         contentAlignment = Alignment.Center
     ) {
         val bitmap = artwork
-        if (bitmap != null) {
+        if (bitmap != null && !bitmap.isRecycled) {
             Image(
                 bitmap = bitmap.asImageBitmap(),
                 contentDescription = null,
@@ -68,7 +70,7 @@ fun MediaThumbnail(
             Icon(
                 imageVector = Icons.Rounded.MusicNote,
                 contentDescription = null,
-                tint = ZetColors.Accent.copy(alpha = 0.85f),
+                tint = scheme.primary.copy(alpha = 0.9f),
                 modifier = Modifier.size(size * 0.36f)
             )
         }

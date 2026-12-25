@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-52:12
-INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-52:12
-INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-52:12
-INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-52:12
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-54:12
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-54:12
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-54:12
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-54:12
 MERGED from [androidx.navigation:navigation-runtime-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4256dec8e5df9729ea7c850d637514bd\transformed\navigation-runtime-release\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.navigation:navigation-common-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\50b8ab317012a60dd26f8d78f8b088c7\transformed\navigation-common-release\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.navigation:navigation-compose-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\fe28ead8e2e08054fb4ba270f2a1baf8\transformed\navigation-compose-release\AndroidManifest.xml:2:1-7:12
@@ -147,8 +147,8 @@ ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:11:5-77
 	android:name
 		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:11:22-74
 application
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:13:5-51:19
-INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:13:5-51:19
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:13:5-53:19
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:13:5-53:19
 MERGED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:22:5-59:19
 MERGED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:22:5-59:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:22:5-26:19
@@ -178,69 +178,73 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Aspire Lite 15\.gr
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:17:9-35
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:19:9-35
 	android:label
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:16:9-34
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:17:9-34
+	android:roundIcon
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:18:9-54
+	android:icon
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:16:9-43
 	android:allowBackup
 		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:15:9-36
 	android:theme
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:18:9-66
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:20:9-66
 	android:name
 		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:14:9-45
 activity#com.raf446.zetplayer.ui.main.MainActivity
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:20:9-30:20
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:22:9-32:20
 	android:launchMode
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:24:13-43
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:26:13-43
 	android:exported
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:23:13-36
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:25:13-36
 	android:resizeableActivity
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:25:13-46
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:27:13-46
 	android:configChanges
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:22:13-91
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:24:13-91
 	android:name
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:21:13-49
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:23:13-49
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:26:13-29:29
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:28:13-31:29
 action#android.intent.action.MAIN
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:27:17-69
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:29:17-69
 	android:name
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:27:25-66
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:29:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:28:17-77
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:30:17-77
 	android:name
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:28:27-74
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:30:27-74
 service#com.raf446.zetplayer.player.PlaybackService
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:32:9-39:19
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:34:9-41:19
 	android:exported
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:34:13-36
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:36:13-36
 	android:foregroundServiceType
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:35:13-58
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:37:13-58
 	android:name
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:33:13-51
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:35:13-51
 intent-filter#action:name:androidx.media3.session.MediaSessionService
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:36:13-38:29
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:38:13-40:29
 action#androidx.media3.session.MediaSessionService
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:37:17-86
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:39:17-86
 	android:name
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:37:25-83
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:39:25-83
 receiver#com.raf446.zetplayer.widget.ZetPlayerWidgetReceiver
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:41:9-50:20
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:43:9-52:20
 	android:exported
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:43:13-36
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:45:13-36
 	android:name
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:42:13-59
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:44:13-59
 intent-filter#action:name:android.appwidget.action.APPWIDGET_UPDATE
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:44:13-46:29
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:46:13-48:29
 action#android.appwidget.action.APPWIDGET_UPDATE
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:45:17-84
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:47:17-84
 	android:name
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:45:25-81
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:47:25-81
 meta-data#android.appwidget.provider
-ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:47:13-49:61
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:49:13-51:61
 	android:resource
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:49:17-58
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:51:17-58
 	android:name
-		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:48:17-58
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:50:17-58
 uses-sdk
 INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml

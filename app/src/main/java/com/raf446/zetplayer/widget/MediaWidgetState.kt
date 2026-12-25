@@ -6,22 +6,29 @@ import android.graphics.BitmapFactory
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.appwidget.updateAll
 import com.raf446.zetplayer.player.PlaybackWidgetState
 import com.raf446.zetplayer.theme.extractArtworkBitmap
+import com.raf446.zetplayer.theme.resolveWidgetAlbumColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+
+internal const val DEFAULT_WIDGET_SURFACE = 0xFF201E1C.toInt()
+internal const val DEFAULT_WIDGET_ACCENT = 0xFFE2C9B0.toInt()
 
 data class MediaWidgetSnapshot(
     val title: String = "",
     val subtitle: String = "",
     val isPlaying: Boolean = false,
     val artworkPath: String = "",
+    val surfaceColor: Int = DEFAULT_WIDGET_SURFACE,
+    val accentColor: Int = DEFAULT_WIDGET_ACCENT,
     val lyricLine: String = ""
 )
 
@@ -29,12 +36,15 @@ private val titleKey = stringPreferencesKey("track_title")
 private val subtitleKey = stringPreferencesKey("track_subtitle")
 private val playingKey = booleanPreferencesKey("is_playing")
 private val artworkKey = stringPreferencesKey("artwork_path")
+private val surfaceColorKey = intPreferencesKey("surface_color")
+private val accentColorKey = intPreferencesKey("accent_color")
 private val lyricKey = stringPreferencesKey("active_lyric")
 
-/** Cache reduced cover art, then push a compact preference snapshot to every Glance widget. */
+/** Cache reduced cover art & tonal dark surface colors, then push snapshot to every Glance widget. */
 suspend fun updateMediaWidgets(context: Context, state: PlaybackWidgetState) {
     val appContext = context.applicationContext
     val track = state.track
+    val (surfaceArgb, accentArgb) = resolveWidgetAlbumColors(appContext, track?.uri)
     val snapshot = withContext(Dispatchers.IO) {
         val bitmap = track?.let { extractArtworkBitmap(appContext, it.uri, maxDimension = 256) }
         val smallBitmap = bitmap?.let { source ->
@@ -70,6 +80,8 @@ suspend fun updateMediaWidgets(context: Context, state: PlaybackWidgetState) {
             subtitle = subtitleText,
             isPlaying = state.isPlaying,
             artworkPath = artFile,
+            surfaceColor = surfaceArgb,
+            accentColor = accentArgb,
             lyricLine = state.activeLyric?.text.orEmpty()
         )
     }
@@ -85,6 +97,8 @@ suspend fun updateMediaWidgets(context: Context, state: MediaWidgetSnapshot) {
             prefs[subtitleKey] = state.subtitle
             prefs[playingKey] = state.isPlaying
             prefs[artworkKey] = state.artworkPath
+            prefs[surfaceColorKey] = state.surfaceColor
+            prefs[accentColorKey] = state.accentColor
             prefs[lyricKey] = state.lyricLine
         }
     }
@@ -96,6 +110,8 @@ internal fun readWidgetSnapshot(prefs: Preferences) = MediaWidgetSnapshot(
     subtitle = prefs[subtitleKey].orEmpty(),
     isPlaying = prefs[playingKey] ?: false,
     artworkPath = prefs[artworkKey].orEmpty(),
+    surfaceColor = prefs[surfaceColorKey] ?: DEFAULT_WIDGET_SURFACE,
+    accentColor = prefs[accentColorKey] ?: DEFAULT_WIDGET_ACCENT,
     lyricLine = prefs[lyricKey].orEmpty()
 )
 

@@ -44,7 +44,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.raf446.zetplayer.data.model.FolderGroup
 import com.raf446.zetplayer.data.model.MediaItemLocal
-import com.raf446.zetplayer.theme.ZetColors
 import com.raf446.zetplayer.ui.components.MediaThumbnail
 import java.text.DecimalFormat
 import java.util.Locale
@@ -57,6 +56,7 @@ fun FolderScreen(
     initialPath: String? = null,
     modifier: Modifier = Modifier
 ) {
+    val scheme = MaterialTheme.colorScheme
     var selectedPath by remember(initialPath) { mutableStateOf(initialPath) }
     BackHandler(enabled = selectedPath != null) { selectedPath = parentPath(selectedPath) }
 
@@ -91,7 +91,7 @@ fun FolderScreen(
     Column(
         modifier
             .fillMaxSize()
-            .background(ZetColors.Background)
+            .background(scheme.background)
             .padding(horizontal = 20.dp)
     ) {
         Row(
@@ -100,7 +100,7 @@ fun FolderScreen(
         ) {
             if (selectedPath != null) {
                 IconButton(onClick = { selectedPath = parentPath(selectedPath) }, modifier = Modifier.size(42.dp)) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Kembali", tint = ZetColors.TextPrimary)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Kembali", tint = scheme.onSurface)
                 }
             }
             Column(Modifier.weight(1f).padding(start = if (selectedPath == null) 2.dp else 8.dp)) {
@@ -108,12 +108,12 @@ fun FolderScreen(
                     text = selectedPath?.substringAfterLast('/') ?: "Folder",
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = ZetColors.TextPrimary
+                    color = scheme.onBackground
                 )
                 Text(
                     text = selectedPath ?: "Jelajahi direktori audio lokal",
                     style = MaterialTheme.typography.bodySmall,
-                    color = ZetColors.TextSecondary,
+                    color = scheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -124,10 +124,10 @@ fun FolderScreen(
             Button(
                 onClick = { onPlayQueue(currentItems, 0) },
                 modifier = Modifier.fillMaxWidth().height(48.dp),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = ZetColors.Accent,
-                    contentColor = ZetColors.OnAccent
+                    containerColor = scheme.primary,
+                    contentColor = scheme.onPrimary
                 )
             ) {
                 Icon(Icons.Rounded.PlayArrow, null)
@@ -151,14 +151,14 @@ fun FolderScreen(
                 item {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        color = ZetColors.Card,
-                        border = BorderStroke(1.dp, ZetColors.Border)
+                        shape = RoundedCornerShape(18.dp),
+                        color = scheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.7f))
                     ) {
                         Text(
                             text = "Folder audio ini kosong",
                             modifier = Modifier.padding(18.dp),
-                            color = ZetColors.TextSecondary
+                            color = scheme.onSurfaceVariant
                         )
                     }
                 }
@@ -169,24 +169,25 @@ fun FolderScreen(
 
 @Composable
 private fun FolderEntry(folder: FolderGroup, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(18.dp)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(ZetColors.Card)
-            .border(1.dp, ZetColors.Border, RoundedCornerShape(16.dp))
+            .clip(shape)
+            .background(scheme.surfaceContainerLow)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.65f), shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Surface(
             modifier = Modifier.size(44.dp),
-            shape = RoundedCornerShape(12.dp),
-            color = ZetColors.Elevated,
-            border = BorderStroke(1.dp, ZetColors.Border)
+            shape = RoundedCornerShape(13.dp),
+            color = scheme.secondaryContainer
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.FolderOpen, null, tint = ZetColors.Accent)
+                Icon(Icons.Rounded.FolderOpen, null, tint = scheme.onSecondaryContainer)
             }
         }
         Column(Modifier.weight(1f).padding(start = 13.dp)) {
@@ -196,12 +197,12 @@ private fun FolderEntry(folder: FolderGroup, onClick: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Medium,
-                color = ZetColors.TextPrimary
+                color = scheme.onSurface
             )
             Text(
                 text = "${folder.fileCount} lagu • ${formatBytes(folder.totalSize)}",
                 style = MaterialTheme.typography.bodySmall,
-                color = ZetColors.TextSecondary
+                color = scheme.onSurfaceVariant
             )
         }
     }
@@ -209,12 +210,14 @@ private fun FolderEntry(folder: FolderGroup, onClick: () -> Unit) {
 
 @Composable
 private fun MediaEntry(item: MediaItemLocal, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(18.dp)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(ZetColors.Card)
-            .border(1.dp, ZetColors.Border, RoundedCornerShape(16.dp))
+            .clip(shape)
+            .background(scheme.surfaceContainerLow)
+            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.65f), shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -227,18 +230,18 @@ private fun MediaEntry(item: MediaItemLocal, onClick: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Medium,
-                color = ZetColors.TextPrimary
+                color = scheme.onSurface
             )
             Text(
                 text = "${item.formatLabel} • ${formatTime(item.duration)}",
                 style = MaterialTheme.typography.bodySmall,
-                color = ZetColors.TextSecondary
+                color = scheme.onSurfaceVariant
             )
         }
         Icon(
             imageVector = Icons.Rounded.PlayArrow,
             contentDescription = "Putar ${item.title}",
-            tint = ZetColors.Accent
+            tint = scheme.primary
         )
     }
 }
