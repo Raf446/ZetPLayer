@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.raf446.zetplayer.app-debug-59:/xml_media_widget_info.xml.flat",
+        "source": "com.raf446.zetplayer.app-main-61:/xml/media_widget_info.xml"
+    },
+    {
+        "merged": "com.raf446.zetplayer.app-debug-59:/xml_zetplayer_widget_info.xml.flat",
+        "source": "com.raf446.zetplayer.app-main-61:/xml/zetplayer_widget_info.xml"
+    }
+]

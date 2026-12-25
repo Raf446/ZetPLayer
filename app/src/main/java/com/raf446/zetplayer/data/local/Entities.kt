@@ -37,18 +37,19 @@ data class PlaylistTrackCrossRef(
     val addedAtEpochMs: Long = System.currentTimeMillis()
 )
 
-@Entity(tableName = "video_progress")
-data class VideoProgressEntity(
-    @PrimaryKey val mediaUri: String,
-    val positionMs: Long,
-    val durationMs: Long,
-    val updatedAtEpochMs: Long = System.currentTimeMillis()
-)
-
 @Entity(tableName = "lyric_preferences")
 data class LyricPreferenceEntity(
     @PrimaryKey val mediaUri: String,
     val lrcUri: String?,
     val offsetMs: Long = 0,
+    val updatedAtEpochMs: Long = System.currentTimeMillis()
+)
+
+@Entity(tableName = "cached_lyrics")
+data class CachedLyricEntity(
+    @PrimaryKey val mediaUri: String,
+    val rawLyrics: String,
+    val isSynced: Boolean,
+    val source: String,
     val updatedAtEpochMs: Long = System.currentTimeMillis()
 )

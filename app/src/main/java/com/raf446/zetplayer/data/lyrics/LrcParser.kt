@@ -15,7 +15,13 @@ import java.nio.ByteOrder
 import java.nio.charset.Charset
 import java.nio.charset.StandardCharsets
 
-data class ParsedLyrics(val lines: List<LyricLine>, val sourceUri: Uri?, val embedded: Boolean)
+data class ParsedLyrics(
+    val lines: List<LyricLine>,
+    val sourceUri: Uri?,
+    val embedded: Boolean,
+    val isSynced: Boolean = true,
+    val sourceLabel: String = "LRC Lokal"
+)
 
 class LrcParser(context: Context) {
     private val resolver: ContentResolver = context.applicationContext.contentResolver
@@ -29,19 +35,39 @@ class LrcParser(context: Context) {
         val lrcUri = preferredLrcUri ?: findMatchingLrc(audioUri, folderPath)
         if (lrcUri != null) {
             val text = runCatching { resolver.openInputStream(lrcUri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } }.getOrNull()
-            if (text != null) return@withContext ParsedLyrics(parse(text, offsetMs), lrcUri, embedded = false)
+            if (text != null) {
+                val synced = parse(text, offsetMs)
+                if (synced.isNotEmpty()) {
+                    return@withContext ParsedLyrics(synced, lrcUri, embedded = false, isSynced = true, sourceLabel = "LRC Lokal")
+                }
+                val plain = parsePlain(text)
+                if (plain.isNotEmpty()) {
+                    return@withContext ParsedLyrics(plain, lrcUri, embedded = false, isSynced = false, sourceLabel = "LRC Lokal")
+                }
+            }
         }
         val embeddedText = runCatching {
             resolver.openInputStream(audioUri)?.use(::extractEmbeddedLyrics)
         }.getOrNull()
-        val embeddedLines = embeddedText?.let { text ->
-            parse(text, offsetMs).ifEmpty {
-                text.lineSequence().map { it.trim() }.filter(String::isNotEmpty)
-                    .map { LyricLine(offsetMs.coerceAtLeast(0), it) }.toList()
+        if (embeddedText != null) {
+            val synced = parse(embeddedText, offsetMs)
+            if (synced.isNotEmpty()) {
+                return@withContext ParsedLyrics(synced, null, embedded = true, isSynced = true, sourceLabel = "Lirik Tertanam")
             }
-        }.orEmpty()
-        ParsedLyrics(embeddedLines, null, embedded = embeddedText != null)
+            val plain = parsePlain(embeddedText)
+            if (plain.isNotEmpty()) {
+                return@withContext ParsedLyrics(plain, null, embedded = true, isSynced = false, sourceLabel = "Lirik Tertanam")
+            }
+        }
+        ParsedLyrics(emptyList(), null, embedded = false, isSynced = true, sourceLabel = "Lirik")
     }
+
+    fun parsePlain(raw: String): List<LyricLine> =
+        raw.lineSequence()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() && !METADATA_TAG_REGEX.matches(it) }
+            .map { LyricLine(-1L, it) }
+            .toList()
 
     fun parse(lrc: String, offsetMs: Long = 0L): List<LyricLine> {
         val timestamp = Regex("\\[(\\d{1,3}):(\\d{2})(?:[.:](\\d{1,3}))?]")
@@ -240,5 +266,9 @@ class LrcParser(context: Context) {
             offset += read
         }
         return result
+    }
+
+    private companion object {
+        val METADATA_TAG_REGEX = Regex("^\\[[a-zA-Z]+:.*]$")
     }
 }

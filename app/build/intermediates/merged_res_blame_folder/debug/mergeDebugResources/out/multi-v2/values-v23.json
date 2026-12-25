@@ -1,0 +1,36 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.raf446.zetplayer.app-mergeDebugResources-57:/values-v23/values-v23.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\Aspire Lite 15\\.gradle\\caches\\8.13\\transforms\\cff12a7eadf0f0b4af52785ad22faa2c\\transformed\\work-runtime-2.7.1\\res\\values-v23\\values-v23.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,121",
+                        "endColumns": "65,62",
+                        "endOffsets": "116,179"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Aspire Lite 15\\.gradle\\caches\\8.13\\transforms\\114e0a5d6820a8a3b4c562545f346a92\\transformed\\glance-appwidget-1.1.1\\res\\values-v23\\values-v23.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "55",
+                        "endOffsets": "106"
+                    },
+                    "to": {
+                        "startLines": "4",
+                        "startColumns": "4",
+                        "startOffsets": "184",
+                        "endColumns": "55",
+                        "endOffsets": "235"
+                    }
+                }
+            ]
+        }
+    ]
+}

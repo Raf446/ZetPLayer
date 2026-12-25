@@ -20,11 +20,7 @@ class LocalMediaScanner(context: Context) {
     private val resolver: ContentResolver = appContext.contentResolver
 
     suspend fun scan(): LocalMediaIndex = withContext(Dispatchers.IO) {
-        val subtitles = querySidecars(setOf("srt", "ass", "ssa"))
-            .associateBy { it.folder to it.baseName }
-        val audio = queryAudio()
-        val videos = queryVideos(subtitles)
-        val items = (audio + videos).sortedBy { it.title.lowercase(Locale.ROOT) }
+        val items = queryAudio().sortedBy { it.title.lowercase(Locale.ROOT) }
         val folders = items.groupBy { it.folderPath }.map { (path, files) ->
             FolderGroup(
                 name = path.trimEnd('/', '\\').substringAfterLast('/').substringAfterLast('\\')
@@ -54,8 +50,10 @@ class LocalMediaScanner(context: Context) {
         )
         if (Build.VERSION.SDK_INT >= 29) projection += MediaStore.Audio.Media.RELATIVE_PATH
         if (Build.VERSION.SDK_INT >= 30) projection += MediaStore.Audio.Media.BITRATE
-        if (Build.VERSION.SDK_INT >= 36) projection += MediaStore.Audio.Media.SAMPLERATE
-        if (Build.VERSION.SDK_INT >= 36) projection += MediaStore.Audio.Media.BITS_PER_SAMPLE
+        if (Build.VERSION.SDK_INT >= 36) {
+            projection += MediaStore.Audio.Media.SAMPLERATE
+            projection += MediaStore.Audio.Media.BITS_PER_SAMPLE
+        }
         return safeQuery(collection, projection.toTypedArray()).use { cursor ->
             if (cursor == null) return@use emptyList()
             buildList {
@@ -63,90 +61,27 @@ class LocalMediaScanner(context: Context) {
                     val id = cursor.long(MediaStore.Audio.Media._ID) ?: continue
                     val uri = ContentUris.withAppendedId(collection, id)
                     val mime = cursor.string(MediaStore.Audio.Media.MIME_TYPE)
-                    val title = cursor.string(MediaStore.Audio.Media.TITLE)
-                        ?: cursor.string(MediaStore.Audio.Media.DISPLAY_NAME)?.substringBeforeLast('.')
+                    val displayName = cursor.string(MediaStore.Audio.Media.DISPLAY_NAME)
+                    val title = cursor.string(MediaStore.Audio.Media.TITLE)?.takeIf { it.isNotBlank() }
+                        ?: displayName?.substringBeforeLast('.')?.takeIf { it.isNotBlank() }
                         ?: "Audio $id"
-                    add(MediaItemLocal(
-                        id = id, uri = uri, title = title,
-                        artist = cursor.string(MediaStore.Audio.Media.ARTIST).notUnknown(),
-                        album = cursor.string(MediaStore.Audio.Media.ALBUM).notUnknown(),
-                        duration = cursor.long(MediaStore.Audio.Media.DURATION) ?: 0L,
-                        size = cursor.long(MediaStore.Audio.Media.SIZE) ?: 0L,
-                        mimeType = mime, formatLabel = formatLabel(mime, cursor.string(MediaStore.Audio.Media.DISPLAY_NAME)),
-                        bitrate = cursor.int(MediaStore.Audio.Media.BITRATE),
-                        sampleRate = if (Build.VERSION.SDK_INT >= 36) cursor.int(MediaStore.Audio.Media.SAMPLERATE) else null,
-                        resolution = null,
-                        folderPath = folderPath(cursor), isVideo = false,
-                        hasSubtitle = false, subtitleUri = null,
-                        bitsPerSample = if (Build.VERSION.SDK_INT >= 36) cursor.int(MediaStore.Audio.Media.BITS_PER_SAMPLE) else null
-                    ))
-                }
-            }
-        }
-    }
-
-    private fun queryVideos(subtitles: Map<Pair<String, String>, Sidecar>): List<MediaItemLocal> {
-        val collection = MediaStore.Video.Media.EXTERNAL_CONTENT_URI
-        val projection = mutableListOf(
-            MediaStore.Video.Media._ID,
-            MediaStore.Video.Media.DISPLAY_NAME,
-            MediaStore.Video.Media.TITLE,
-            MediaStore.Video.Media.DURATION,
-            MediaStore.Video.Media.SIZE,
-            MediaStore.Video.Media.MIME_TYPE,
-            MediaStore.Video.Media.DATA,
-            MediaStore.Video.Media.WIDTH,
-            MediaStore.Video.Media.HEIGHT
-        )
-        if (Build.VERSION.SDK_INT >= 29) projection += MediaStore.Video.Media.RELATIVE_PATH
-        if (Build.VERSION.SDK_INT >= 30) projection += MediaStore.Video.Media.BITRATE
-        return safeQuery(collection, projection.toTypedArray()).use { cursor ->
-            if (cursor == null) return@use emptyList()
-            buildList {
-                while (cursor.moveToNext()) {
-                    val id = cursor.long(MediaStore.Video.Media._ID) ?: continue
-                    val uri = ContentUris.withAppendedId(collection, id)
-                    val displayName = cursor.string(MediaStore.Video.Media.DISPLAY_NAME)
-                    val folder = folderPath(cursor)
-                    val sidecar = subtitles[folder to baseName(displayName.orEmpty())]
-                    val width = cursor.int(MediaStore.Video.Media.WIDTH)
-                    val height = cursor.int(MediaStore.Video.Media.HEIGHT)
-                    add(MediaItemLocal(
-                        id = id, uri = uri,
-                        title = cursor.string(MediaStore.Video.Media.TITLE)
-                            ?: displayName?.substringBeforeLast('.') ?: "Video $id",
-                        artist = null, album = null,
-                        duration = cursor.long(MediaStore.Video.Media.DURATION) ?: 0L,
-                        size = cursor.long(MediaStore.Video.Media.SIZE) ?: 0L,
-                        mimeType = cursor.string(MediaStore.Video.Media.MIME_TYPE),
-                        formatLabel = formatLabel(cursor.string(MediaStore.Video.Media.MIME_TYPE), displayName),
-                        bitrate = cursor.int(MediaStore.Video.Media.BITRATE), sampleRate = null,
-                        resolution = if (width != null && height != null && width > 0 && height > 0) "${width}×$height" else null,
-                        folderPath = folder, isVideo = true,
-                        hasSubtitle = sidecar != null, subtitleUri = sidecar?.uri
-                    ))
-                }
-            }
-        }
-    }
-
-    private fun querySidecars(extensions: Set<String>): List<Sidecar> {
-        val collection = MediaStore.Files.getContentUri("external")
-        val projection = mutableListOf(
-            MediaStore.Files.FileColumns._ID,
-            MediaStore.Files.FileColumns.DISPLAY_NAME,
-            MediaStore.Files.FileColumns.DATA
-        )
-        if (Build.VERSION.SDK_INT >= 29) projection += MediaStore.Files.FileColumns.RELATIVE_PATH
-        return safeQuery(collection, projection.toTypedArray()).use { cursor ->
-            if (cursor == null) return@use emptyList()
-            buildList {
-                while (cursor.moveToNext()) {
-                    val name = cursor.string(MediaStore.Files.FileColumns.DISPLAY_NAME) ?: continue
-                    val ext = name.substringAfterLast('.', "").lowercase(Locale.ROOT)
-                    if (ext !in extensions) continue
-                    val id = cursor.long(MediaStore.Files.FileColumns._ID) ?: continue
-                    add(Sidecar(folderPath(cursor), baseName(name), ContentUris.withAppendedId(collection, id)))
+                    add(
+                        MediaItemLocal(
+                            id = id,
+                            uri = uri,
+                            title = title,
+                            artist = cursor.string(MediaStore.Audio.Media.ARTIST).notUnknown(),
+                            album = cursor.string(MediaStore.Audio.Media.ALBUM).notUnknown(),
+                            duration = cursor.long(MediaStore.Audio.Media.DURATION) ?: 0L,
+                            size = cursor.long(MediaStore.Audio.Media.SIZE) ?: 0L,
+                            mimeType = mime,
+                            formatLabel = formatLabel(mime, displayName),
+                            bitrate = if (Build.VERSION.SDK_INT >= 30) cursor.int(MediaStore.Audio.Media.BITRATE) else null,
+                            sampleRate = if (Build.VERSION.SDK_INT >= 36) cursor.int(MediaStore.Audio.Media.SAMPLERATE) else null,
+                            folderPath = folderPath(cursor),
+                            bitsPerSample = if (Build.VERSION.SDK_INT >= 36) cursor.int(MediaStore.Audio.Media.BITS_PER_SAMPLE) else null
+                        )
+                    )
                 }
             }
         }
@@ -161,8 +96,10 @@ class LocalMediaScanner(context: Context) {
     }
 
     private fun folderPath(cursor: Cursor): String {
-        val relative = cursor.string(MediaStore.MediaColumns.RELATIVE_PATH)
-        if (!relative.isNullOrBlank()) return relative.trimEnd('/')
+        if (Build.VERSION.SDK_INT >= 29) {
+            val relative = cursor.string(MediaStore.MediaColumns.RELATIVE_PATH)
+            if (!relative.isNullOrBlank()) return relative.trimEnd('/')
+        }
         val data = cursor.string(MediaStore.MediaColumns.DATA)
         return data?.substringBeforeLast('/', "")?.ifBlank { "Penyimpanan utama" } ?: "Penyimpanan utama"
     }
@@ -173,15 +110,14 @@ class LocalMediaScanner(context: Context) {
         return when (mimeType?.lowercase(Locale.ROOT)) {
             "audio/mpeg" -> "MP3"
             "audio/flac", "audio/x-flac" -> "FLAC"
-            "video/x-matroska" -> "MKV"
-            else -> mimeType?.substringAfter('/')?.uppercase(Locale.ROOT) ?: "MEDIA"
+            "audio/mp4", "audio/aac" -> "AAC"
+            "audio/wav", "audio/x-wav" -> "WAV"
+            "audio/ogg" -> "OGG"
+            else -> mimeType?.substringAfter('/')?.uppercase(Locale.ROOT) ?: "AUDIO"
         }
     }
 
-    private fun baseName(name: String): String = name.substringBeforeLast('.', name).lowercase(Locale.ROOT)
     private fun String?.notUnknown(): String? = this?.takeUnless { it.isBlank() || it.equals("<unknown>", true) }
-
-    private data class Sidecar(val folder: String, val baseName: String, val uri: Uri)
 
     private fun Cursor.string(column: String): String? = getColumnIndex(column).takeIf { it >= 0 && !isNull(it) }?.let { getString(it) }
     private fun Cursor.long(column: String): Long? = getColumnIndex(column).takeIf { it >= 0 && !isNull(it) }?.let { getLong(it) }

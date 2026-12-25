@@ -7,13 +7,11 @@ import android.os.SystemClock
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
-import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
-import com.raf446.zetplayer.data.local.VideoProgressEntity
 import com.raf446.zetplayer.data.model.LyricLine
 import com.raf446.zetplayer.data.model.MediaItemLocal
 import com.raf446.zetplayer.data.repository.MediaRepository
@@ -24,19 +22,20 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.util.concurrent.Executor
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.util.concurrent.ExecutionException
+import java.util.concurrent.Executor
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
-enum class PlaybackMode { Audio, Video }
 enum class PlaybackRepeatMode { Off, One, All }
 
 data class PlaybackWidgetState(
@@ -52,13 +51,15 @@ class PlayerController(
 ) {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val connectMutex = Mutex()
     private var mediaController: MediaController? = null
     private var controllerFuture: ListenableFuture<MediaController>? = null
     private var tickerJob: Job? = null
+    private var lyricsJob: Job? = null
     private var sleepTimerJob: Job? = null
     private var sleepTimerDeadlineElapsedMs: Long? = null
-    private var lastVideoSaveElapsedMs = 0L
     private var lastWidgetState: PlaybackWidgetState? = null
+    private var _lyricsSourceUri: Uri? = null
     private val equalizer = SafeEqualizer()
 
     private val _currentTrack = MutableStateFlow<MediaItemLocal?>(null)
@@ -72,9 +73,6 @@ class PlayerController(
 
     private val _durationMs = MutableStateFlow(0L)
     val durationMs: StateFlow<Long> = _durationMs.asStateFlow()
-
-    private val _playbackMode = MutableStateFlow(PlaybackMode.Audio)
-    val playbackMode: StateFlow<PlaybackMode> = _playbackMode.asStateFlow()
 
     private val _queue = MutableStateFlow<List<MediaItemLocal>>(emptyList())
     val queue: StateFlow<List<MediaItemLocal>> = _queue.asStateFlow()
@@ -91,6 +89,15 @@ class PlayerController(
     private val _lyrics = MutableStateFlow<List<LyricLine>>(emptyList())
     val lyrics: StateFlow<List<LyricLine>> = _lyrics.asStateFlow()
 
+    private val _lyricsSynced = MutableStateFlow(true)
+    val lyricsSynced: StateFlow<Boolean> = _lyricsSynced.asStateFlow()
+
+    private val _lyricsSourceLabel = MutableStateFlow("Lirik")
+    val lyricsSourceLabel: StateFlow<String> = _lyricsSourceLabel.asStateFlow()
+
+    private val _lyricsLoading = MutableStateFlow(false)
+    val lyricsLoading: StateFlow<Boolean> = _lyricsLoading.asStateFlow()
+
     private val _lyricOffsetMs = MutableStateFlow(0L)
     val lyricOffsetMs: StateFlow<Long> = _lyricOffsetMs.asStateFlow()
 
@@ -100,22 +107,16 @@ class PlayerController(
     private val _equalizerState = MutableStateFlow<SafeEqualizer.EqualizerState>(SafeEqualizer.EqualizerState.Unavailable)
     val equalizerState: StateFlow<SafeEqualizer.EqualizerState> = _equalizerState.asStateFlow()
 
-    /** Shared session player for Media3 Android views such as PlayerView. */
-    val media3Player: Player? get() = mediaController
-
-    /** Called when the track, playing state, or active lyric changes. Always delivered on the main thread. */
     var onWidgetStateChanged: ((PlaybackWidgetState) -> Unit)? = null
 
     private val playerListener = object : Player.Listener {
         override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
-            saveVideoPosition(_currentTrack.value, _positionMs.value, _durationMs.value)
             syncFromController()
             loadCurrentLyrics()
         }
 
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             _isPlaying.value = isPlaying
-            if (!isPlaying) saveVideoPosition(_currentTrack.value, _positionMs.value, _durationMs.value)
             emitWidgetStateIfChanged()
         }
 
@@ -138,8 +139,8 @@ class PlayerController(
         }
     }
 
-    suspend fun connect() {
-        if (mediaController != null) return
+    suspend fun connect(): MediaController = connectMutex.withLock {
+        mediaController?.let { return@withLock it }
         val future = withContext(Dispatchers.Main.immediate) {
             val token = SessionToken(appContext, ComponentName(appContext, PlaybackService::class.java))
             MediaController.Builder(appContext, token).buildAsync().also { controllerFuture = it }
@@ -147,11 +148,11 @@ class PlayerController(
         val connected = future.awaitCancellable()
         withContext(Dispatchers.Main.immediate) {
             if (!scope.isActive) {
-                connected.release()
-                return@withContext
+                MediaController.releaseFuture(future)
+                controllerFuture = null
+                throw IllegalStateException("PlayerController sudah ditutup")
             }
             mediaController?.removeListener(playerListener)
-            mediaController?.release()
             mediaController = connected
             connected.addListener(playerListener)
             _repeatMode.value = connected.repeatMode.toRepeatMode()
@@ -161,64 +162,56 @@ class PlayerController(
             tickerJob?.cancel()
             tickerJob = scope.launch { runTicker() }
             _equalizerState.value = equalizer.bind(connected.audioSessionId)
+            connected
+        }
+    }
+
+    private inline fun withController(crossinline action: (MediaController) -> Unit) {
+        val existing = mediaController
+        if (existing != null) {
+            action(existing)
+        } else {
+            scope.launch {
+                val connected = runCatching { connect() }.getOrNull() ?: return@launch
+                action(connected)
+            }
         }
     }
 
     fun playQueue(items: List<MediaItemLocal>, startIndex: Int = 0) {
-        require(items.isNotEmpty()) { "Antrean tidak boleh kosong" }
-        require(startIndex in items.indices) { "Indeks mulai di luar antrean" }
-        val controller = requireController()
-        saveVideoPosition(_currentTrack.value, _positionMs.value, _durationMs.value)
+        if (items.isEmpty() || startIndex !in items.indices) return
         _queue.value = items.toList()
-        controller.setMediaItems(items.map(::toMediaItem), startIndex, C.TIME_UNSET)
-        controller.prepare()
-        controller.play()
-        syncFromController()
-        loadCurrentLyrics()
+        withController { controller ->
+            controller.setMediaItems(items.map(::toMediaItem), startIndex, C.TIME_UNSET)
+            controller.prepare()
+            controller.play()
+            syncFromController()
+            loadCurrentLyrics()
+        }
     }
 
     fun play(item: MediaItemLocal) = playQueue(listOf(item))
-    fun selectQueueItem(index: Int) {
-        val controller = requireController()
+
+    fun selectQueueItem(index: Int) = withController { controller ->
         if (index in 0 until controller.mediaItemCount) controller.seekTo(index, C.TIME_UNSET)
     }
 
-    fun setPlaybackMode(mode: PlaybackMode) {
-        val track = _currentTrack.value ?: return
-        _playbackMode.value = if (mode == PlaybackMode.Video && track.isVideo) PlaybackMode.Video else PlaybackMode.Audio
-    }
-
-    fun setVideoSubtitle(subtitleUri: Uri) {
-        val controller = requireController()
-        val track = _currentTrack.value?.takeIf { it.isVideo } ?: return
-        val index = controller.currentMediaItemIndex
-        if (index == C.INDEX_UNSET) return
-        val updated = track.copy(hasSubtitle = true, subtitleUri = subtitleUri)
-        val updatedQueue = _queue.value.toMutableList()
-        if (index in updatedQueue.indices) updatedQueue[index] = updated
-        _queue.value = updatedQueue
-        controller.replaceMediaItem(index, toMediaItem(updated))
-        _currentTrack.value = updated
-    }
-
-    fun play() = requireController().play()
-    fun pause() = requireController().pause()
-    fun togglePlayPause() {
-        val controller = requireController()
+    fun play() = withController { it.play() }
+    fun pause() = withController { it.pause() }
+    fun togglePlayPause() = withController { controller ->
         if (controller.isPlaying) controller.pause() else controller.play()
     }
 
-    fun seekTo(positionMs: Long) = requireController().seekTo(positionMs.coerceAtLeast(0L))
-    fun seekToNext() = requireController().seekToNext()
-    fun seekToPrevious() = requireController().seekToPrevious()
+    fun seekTo(positionMs: Long) = withController { it.seekTo(positionMs.coerceAtLeast(0L)) }
+    fun seekToNext() = withController { it.seekToNext() }
+    fun seekToPrevious() = withController { it.seekToPrevious() }
 
-    fun setShuffleEnabled(enabled: Boolean) {
-        requireController().shuffleModeEnabled = enabled
+    fun setShuffleEnabled(enabled: Boolean) = withController { controller ->
+        controller.shuffleModeEnabled = enabled
         _shuffleEnabled.value = enabled
     }
 
-    fun cycleRepeatMode() {
-        val controller = requireController()
+    fun cycleRepeatMode() = withController { controller ->
         controller.repeatMode = when (controller.repeatMode) {
             Player.REPEAT_MODE_OFF -> Player.REPEAT_MODE_ONE
             Player.REPEAT_MODE_ONE -> Player.REPEAT_MODE_ALL
@@ -226,12 +219,12 @@ class PlayerController(
         }
     }
 
-    fun setRepeatMode(mode: PlaybackRepeatMode) {
-        requireController().repeatMode = mode.toPlayerRepeatMode()
+    fun setRepeatMode(mode: PlaybackRepeatMode) = withController { controller ->
+        controller.repeatMode = mode.toPlayerRepeatMode()
     }
 
     fun startSleepTimer(durationMs: Long) {
-        require(durationMs > 0) { "Durasi timer harus lebih dari nol" }
+        if (durationMs <= 0) return
         sleepTimerJob?.cancel()
         sleepTimerDeadlineElapsedMs = SystemClock.elapsedRealtime() + durationMs
         sleepTimerJob = scope.launch {
@@ -267,6 +260,26 @@ class PlayerController(
         if (_currentTrack.value?.uri == trackUri) loadCurrentLyrics()
     }
 
+    fun searchOnlineLyrics(title: String, artist: String?) {
+        val track = _currentTrack.value ?: return
+        lyricsJob?.cancel()
+        lyricsJob = scope.launch {
+            _lyricsLoading.value = true
+            try {
+                val offset = _lyricOffsetMs.value
+                val loaded = repository.searchOnlineLyrics(track.uri, title, artist, offset)
+                if (_currentTrack.value?.uri != track.uri) return@launch
+                _lyrics.value = loaded.lines
+                _lyricsSynced.value = loaded.isSynced
+                _lyricsSourceLabel.value = loaded.sourceLabel
+                _lyricsSourceUri = loaded.sourceUri
+                updateActiveLyric()
+            } finally {
+                if (_currentTrack.value?.uri == track.uri) _lyricsLoading.value = false
+            }
+        }
+    }
+
     fun applyEqualizerPreset(index: Int) {
         _equalizerState.value = equalizer.usePreset(index)
     }
@@ -279,18 +292,15 @@ class PlayerController(
         _equalizerState.value = equalizer.setEnabled(enabled)
     }
 
-    suspend fun getSavedVideoProgress(uri: Uri): VideoProgressEntity? =
-        repository.getVideoProgress(uri)
-
     suspend fun disconnect() = withContext(Dispatchers.Main.immediate) {
-        saveVideoPosition(_currentTrack.value, _positionMs.value, _durationMs.value)
         tickerJob?.cancel()
         tickerJob = null
+        lyricsJob?.cancel()
+        lyricsJob = null
         cancelSleepTimer()
         mediaController?.removeListener(playerListener)
-        mediaController?.release()
         mediaController = null
-        controllerFuture?.cancel(false)
+        controllerFuture?.let { MediaController.releaseFuture(it) }
         controllerFuture = null
         equalizer.release()
         _equalizerState.value = SafeEqualizer.EqualizerState.Unavailable
@@ -304,14 +314,6 @@ class PlayerController(
         while (scope.isActive) {
             syncFromController()
             updateActiveLyric()
-            val track = _currentTrack.value
-            if (track?.isVideo == true && _isPlaying.value) {
-                val now = SystemClock.elapsedRealtime()
-                if (now - lastVideoSaveElapsedMs >= VIDEO_SAVE_INTERVAL_MS) {
-                    lastVideoSaveElapsedMs = now
-                    saveVideoPosition(track, _positionMs.value, _durationMs.value)
-                }
-            }
             delay(POSITION_POLL_INTERVAL_MS)
         }
     }
@@ -325,9 +327,6 @@ class PlayerController(
         _isPlaying.value = controller.isPlaying
         _positionMs.value = controller.currentPosition.coerceAtLeast(0L)
         _durationMs.value = controller.duration.takeIf { it != C.TIME_UNSET }?.coerceAtLeast(0L) ?: 0L
-        if (oldUri != track?.uri) {
-            _playbackMode.value = if (track?.isVideo == true) PlaybackMode.Video else PlaybackMode.Audio
-        }
         _shuffleEnabled.value = controller.shuffleModeEnabled
         _repeatMode.value = controller.repeatMode.toRepeatMode()
         if (oldUri != track?.uri) {
@@ -338,37 +337,43 @@ class PlayerController(
     }
 
     private fun loadCurrentLyrics() {
+        lyricsJob?.cancel()
         val track = _currentTrack.value ?: run {
             _lyrics.value = emptyList()
+            _lyricsSynced.value = true
+            _lyricsSourceLabel.value = "Lirik"
+            _lyricsLoading.value = false
             _lyricOffsetMs.value = 0L
             _lyricsSourceUri = null
             updateActiveLyric()
             return
         }
-        if (track.isVideo) {
-            _lyrics.value = emptyList()
-            _lyricOffsetMs.value = 0L
-            _lyricsSourceUri = null
-            updateActiveLyric()
-            return
-        }
-        scope.launch {
-            val preference = repository.getLyricPreference(track.uri)
-            val loaded = repository.loadLyrics(track.uri, track.folderPath)
-            if (_currentTrack.value?.uri != track.uri) return@launch
-            _lyrics.value = loaded.lines
-            _lyricsSourceUri = loaded.sourceUri ?: preference?.lrcUri?.let { Uri.parse(it) }
-            _lyricOffsetMs.value = preference?.offsetMs ?: 0L
-            updateActiveLyric()
+        lyricsJob = scope.launch {
+            _lyricsLoading.value = true
+            try {
+                val preference = repository.getLyricPreference(track.uri)
+                val loaded = repository.loadLyrics(track.uri, track.folderPath, track.title, track.artist)
+                if (_currentTrack.value?.uri != track.uri) return@launch
+                _lyrics.value = loaded.lines
+                _lyricsSynced.value = loaded.isSynced
+                _lyricsSourceLabel.value = loaded.sourceLabel
+                _lyricsSourceUri = loaded.sourceUri ?: preference?.lrcUri?.let { Uri.parse(it) }
+                _lyricOffsetMs.value = preference?.offsetMs ?: 0L
+                updateActiveLyric()
+            } finally {
+                if (_currentTrack.value?.uri == track.uri) _lyricsLoading.value = false
+            }
         }
     }
 
-    private var _lyricsSourceUri: Uri? = null
-
     private fun updateActiveLyric() {
         val lines = _lyrics.value
-        val position = _positionMs.value
-        val index = lines.indexOfLast { it.timeMs <= position }
+        val index = if (!_lyricsSynced.value || lines.isEmpty()) {
+            -1
+        } else {
+            val position = _positionMs.value
+            lines.indexOfLast { it.timeMs in 0..position }
+        }
         if (index != _activeLyricIndex.value) {
             _activeLyricIndex.value = index
             emitWidgetStateIfChanged()
@@ -388,13 +393,6 @@ class PlayerController(
         }
     }
 
-    private fun saveVideoPosition(track: MediaItemLocal?, positionMs: Long, durationMs: Long) {
-        if (track?.isVideo != true) return
-        scope.launch(Dispatchers.IO) {
-            runCatching { repository.saveVideoProgress(track.uri, positionMs, durationMs) }
-        }
-    }
-
     private fun toMediaItem(item: MediaItemLocal): MediaItem {
         val builder = MediaItem.Builder()
             .setMediaId(item.uri.toString())
@@ -407,20 +405,7 @@ class PlayerController(
                     .build()
             )
         item.mimeType?.let(builder::setMimeType)
-        if (item.isVideo && item.subtitleUri != null) {
-            val subtitle = MediaItem.SubtitleConfiguration.Builder(item.subtitleUri)
-                .setMimeType(subtitleMimeType(item.subtitleUri))
-                .setLanguage("id")
-                .setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
-                .build()
-            builder.setSubtitleConfigurations(listOf(subtitle))
-        }
         return builder.build()
-    }
-
-    private fun subtitleMimeType(uri: Uri): String = when (uri.lastPathSegment.orEmpty().substringAfterLast('.', "").lowercase()) {
-        "ass", "ssa" -> MimeTypes.TEXT_SSA
-        else -> MimeTypes.APPLICATION_SUBRIP
     }
 
     private fun toLocalMediaItem(item: MediaItem): MediaItemLocal {
@@ -429,26 +414,18 @@ class PlayerController(
             ?: MediaItemLocal(
                 id = uri.lastPathSegment?.toLongOrNull() ?: 0L,
                 uri = uri,
-                title = item.mediaMetadata.title?.toString() ?: "Media lokal",
+                title = item.mediaMetadata.title?.toString() ?: "Audio lokal",
                 artist = item.mediaMetadata.artist?.toString(),
                 album = item.mediaMetadata.albumTitle?.toString(),
                 duration = 0L,
                 size = 0L,
                 mimeType = item.localConfiguration?.mimeType,
-                formatLabel = item.localConfiguration?.mimeType?.substringAfter('/')?.uppercase() ?: "MEDIA",
+                formatLabel = item.localConfiguration?.mimeType?.substringAfter('/')?.uppercase() ?: "AUDIO",
                 bitrate = null,
                 sampleRate = null,
-                resolution = null,
-                folderPath = "Penyimpanan utama",
-                isVideo = item.localConfiguration?.mimeType?.startsWith("video/") == true ||
-                    item.localConfiguration?.subtitleConfigurations?.isNotEmpty() == true,
-                hasSubtitle = item.localConfiguration?.subtitleConfigurations?.isNotEmpty() == true,
-                subtitleUri = item.localConfiguration?.subtitleConfigurations?.firstOrNull()?.uri
+                folderPath = "Penyimpanan utama"
             )
     }
-
-    private fun requireController(): MediaController =
-        checkNotNull(mediaController) { "Pemutar belum terhubung. Panggil connect() terlebih dahulu." }
 
     private fun Int.toRepeatMode(): PlaybackRepeatMode = when (this) {
         Player.REPEAT_MODE_ONE -> PlaybackRepeatMode.One
@@ -477,7 +454,6 @@ class PlayerController(
 
     private companion object {
         const val POSITION_POLL_INTERVAL_MS = 250L
-        const val VIDEO_SAVE_INTERVAL_MS = 5_000L
         val DIRECT_EXECUTOR = Executor { it.run() }
     }
 }

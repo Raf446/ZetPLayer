@@ -1,6 +1,7 @@
 package com.raf446.zetplayer.data.local
 
 import androidx.room.Dao
+import androidx.room.Embedded
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -24,7 +25,7 @@ interface FavoriteDao {
 }
 
 data class PlaylistWithTracks(
-    @androidx.room.Embedded val playlist: PlaylistEntity,
+    @Embedded val playlist: PlaylistEntity,
     @Relation(parentColumn = "playlistId", entityColumn = "playlistId")
     val tracks: List<PlaylistTrackCrossRef>
 )
@@ -64,24 +65,6 @@ interface PlaylistDao {
 }
 
 @Dao
-interface VideoProgressDao {
-    @Query("SELECT * FROM video_progress WHERE mediaUri = :mediaUri LIMIT 1")
-    fun observe(mediaUri: String): Flow<VideoProgressEntity?>
-
-    @Query("SELECT * FROM video_progress WHERE mediaUri = :mediaUri LIMIT 1")
-    suspend fun get(mediaUri: String): VideoProgressEntity?
-
-    @Query("SELECT * FROM video_progress ORDER BY updatedAtEpochMs DESC")
-    fun observeAll(): Flow<List<VideoProgressEntity>>
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun save(progress: VideoProgressEntity)
-
-    @Query("DELETE FROM video_progress WHERE mediaUri = :mediaUri")
-    suspend fun remove(mediaUri: String)
-}
-
-@Dao
 interface LyricPreferenceDao {
     @Query("SELECT * FROM lyric_preferences WHERE mediaUri = :mediaUri LIMIT 1")
     fun observe(mediaUri: String): Flow<LyricPreferenceEntity?>
@@ -93,5 +76,17 @@ interface LyricPreferenceDao {
     suspend fun save(preference: LyricPreferenceEntity)
 
     @Query("DELETE FROM lyric_preferences WHERE mediaUri = :mediaUri")
+    suspend fun remove(mediaUri: String)
+}
+
+@Dao
+interface CachedLyricDao {
+    @Query("SELECT * FROM cached_lyrics WHERE mediaUri = :mediaUri LIMIT 1")
+    suspend fun get(mediaUri: String): CachedLyricEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun save(lyric: CachedLyricEntity)
+
+    @Query("DELETE FROM cached_lyrics WHERE mediaUri = :mediaUri")
     suspend fun remove(mediaUri: String)
 }

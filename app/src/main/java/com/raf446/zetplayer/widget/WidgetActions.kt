@@ -28,7 +28,7 @@ abstract class WidgetPlayerAction : ActionCallback {
         val controller = try {
             future.awaitController()
         } catch (_: Exception) {
-            future.cancel(false)
+            MediaController.releaseFuture(future)
             return
         }
         try {
@@ -37,7 +37,7 @@ abstract class WidgetPlayerAction : ActionCallback {
             val local = media?.localConfiguration?.uri?.let { uri ->
                 val mime = media.localConfiguration?.mimeType
                 val title = media.mediaMetadata.title?.toString() ?: uri.lastPathSegment.orEmpty()
-                val format = uri.lastPathSegment.orEmpty().substringAfterLast('.', "MEDIA").uppercase()
+                val format = uri.lastPathSegment.orEmpty().substringAfterLast('.', "AUDIO").uppercase()
                 MediaItemLocal(
                     id = uri.lastPathSegment?.toLongOrNull() ?: 0L,
                     uri = uri,
@@ -50,11 +50,7 @@ abstract class WidgetPlayerAction : ActionCallback {
                     formatLabel = format,
                     bitrate = null,
                     sampleRate = null,
-                    resolution = null,
-                    folderPath = "Penyimpanan utama",
-                    isVideo = mime?.startsWith("video/") == true,
-                    hasSubtitle = media.localConfiguration?.subtitleConfigurations?.isNotEmpty() == true,
-                    subtitleUri = media.localConfiguration?.subtitleConfigurations?.firstOrNull()?.uri
+                    folderPath = "Penyimpanan utama"
                 )
             }
             updateMediaWidgets(context, PlaybackWidgetState(local, controller.isPlaying, null))

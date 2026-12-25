@@ -1,0 +1,879 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-52:12
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-52:12
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-52:12
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:1-52:12
+MERGED from [androidx.navigation:navigation-runtime-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4256dec8e5df9729ea7c850d637514bd\transformed\navigation-runtime-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-common-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\50b8ab317012a60dd26f8d78f8b088c7\transformed\navigation-common-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-compose-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\fe28ead8e2e08054fb4ba270f2a1baf8\transformed\navigation-compose-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.glance:glance:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\618254be13b9c5df741cbd8bf1f1420c\transformed\glance-1.1.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.glance:glance-material3:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\900d4f3a3e994f3f3384784086db413e\transformed\glance-material3-1.1.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:17:1-61:12
+MERGED from [androidx.compose.material3:material3-android:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\13469a333132122a49ad943029e7edf6\transformed\material3\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.material:material-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\75ce47a22779d54ce4e02f7d9667c241\transformed\material\AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\720f1070483681ed945a335ac8b37a85\transformed\coil-compose-release\AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5a4204473c98cbb106971b2db730a03f\transformed\coil-compose-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\caf36872108be0e94ac522c58cb73e25\transformed\foundation-layout\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4980e0feb51ff24e3c812c5ae8f3eff7\transformed\material-ripple\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\573bf359f68653b5efebf0697d403fea\transformed\foundation\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1af19b1e413d9b99af6c648e102c80b8\transformed\animation\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a802d23643e590cdf36b4ec5a7e74e64\transformed\animation-core\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4336085a734caec3662d0f2434e194d8\transformed\ui-tooling-data\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5221aca260378dca39a443e0c46531dc\transformed\ui-geometry\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\66aae08f1089238432cc3b6adce82e57\transformed\ui-util\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6de545800a177b4dac2aca53f4bff1e4\transformed\ui-text\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\630a642367e7c87a613584a679632a58\transformed\ui-unit\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8fd193577db874ece4865cfb2323a673\transformed\ui-graphics\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\749e569cb10e92ee1bc2e0ec13bbee39\transformed\ui-tooling-preview\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:17:1-28:12
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ad3fd79916880265e991797977133364\transformed\navigationevent\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.0.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\eb8a5252e3c22e794e8a98427d59c62c\transformed\navigationevent-compose\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1849e804342a22c35155b7c31d95845f\transformed\runtime-annotation\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\12944b9665424046878f9402600d9463\transformed\runtime-retain\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.media3:media3-session:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\803ce7167e76ba4c9eaac56a970cc1dd\transformed\media3-session-1.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-ui:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5861dfd72b670fb4fdbe0c786db49976\transformed\media3-ui-1.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-extractor:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8183238891209428554d7ef14c74f2ac\transformed\media3-extractor-1.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-container:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\47dca164086a36161bc669a30210988d\transformed\media3-container-1.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-datasource:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\16f62b421ebf19d63d686c5a83b5b13a\transformed\media3-datasource-1.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-decoder:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\093944277381f08a8ba86bfc9b44146f\transformed\media3-decoder-1.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-database:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c66edca512ed01786859b7d969358f6a\transformed\media3-database-1.9.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-common:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6d324c8af498b10948037601ee6dcea1\transformed\media3-common-1.9.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.media3:media3-exoplayer:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\87f8a8dcdc07acb8e7a416232165892d\transformed\media3-exoplayer-1.9.0\AndroidManifest.xml:17:1-25:12
+MERGED from [androidx.media:media:1.7.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\634687317e2de5dd9ff284e01bdf5ab8\transformed\media-1.7.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.recyclerview:recyclerview:1.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5bd4c12bd30528bca2416f7671a40352\transformed\recyclerview-1.3.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.palette:palette-ktx:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1d95aa6019a21b28592e5a6f210f67c4\transformed\palette-ktx-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.palette:palette:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1742313d8c0384020f3c6bb16e85d3bb\transformed\palette-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\00f03bde78fc31c9b325f9e75d85e1f6\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
+MERGED from [io.coil-kt.coil3:coil-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\275839f3e8160b4aa66d9e4e94d69526\transformed\coil-release\AndroidManifest.xml:2:1-7:12
+MERGED from [io.coil-kt.coil3:coil-core-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\66925c40003a5a3841500a2ee333320d\transformed\coil-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core-ktx:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\adf189b855037e3330a57950893ae687\transformed\core-ktx-1.16.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3298c5499a194b871c492aea0c565eb2\transformed\customview-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.transition:transition:1.6.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\921d982ae6445c45e2fd8adfe75ac3ea\transformed\transition-1.6.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ea3020a667e41074e233da613ea1b8a9\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\bb677e716ca16cab02ee7d1d57601e9d\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.work:work-runtime-ktx:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8e10dab06efe9baeb4b523d6d0451d24\transformed\work-runtime-ktx-2.7.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:17:1-145:12
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\da1430101e91076ac363fbf8387ae885\transformed\autofill-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.window:window-core-android:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b0d5104ccde8c328205798269f5e4645\transformed\window-core\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\33b06cd9ef46f3de32a9c7fdbf755480\transformed\loader-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c0ae66ef03fbb57e8a3bf1ea715a36ec\transformed\graphics-path-1.0.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.appcompat:appcompat-resources:1.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\fa5b892e91469586549b07723a78414a\transformed\appcompat-resources-1.7.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\79dd001b6f3ee2bc5339309c84d62c5f\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\dbe352434d76f1e462eb2141a6f7c41a\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6db31a9373c23b6c2e94489e67082764\transformed\lifecycle-livedata-core-ktx-2.10.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a00958e3e2a80d19c843fbead48a94c3\transformed\lifecycle-livedata-core-2.10.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-service:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b693df5f5681030b0007c4b54898f81a\transformed\lifecycle-service-2.10.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ee640a9f68bdc2863947600b7107a912\transformed\lifecycle-livedata-2.10.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b6092c85dab991b67e0b150d23d71ecb\transformed\lifecycle-runtime-ktx\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\d26e67d91e09a552f6253d065bb1b969\transformed\lifecycle-viewmodel-2.10.0\AndroidManifest.xml:2:1-5:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3e85e7d6c074eb9b569cc981f4f1bba7\transformed\lifecycle-viewmodel\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2603f5b4be33afdd91ca108538116e84\transformed\lifecycle-runtime\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\7a19fecb29e35e5b2370a99edd6731b4\transformed\lifecycle-viewmodel-ktx-2.10.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ba4ac6d627b60b09733f4f12d1ef23fe\transformed\lifecycle-viewmodel-savedstate\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\fdf94870fb72946e5aaf94658c3d0092\transformed\savedstate-ktx-1.4.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate-android:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8b194e4ddb35ea7ce4041b5cd071a92d\transformed\savedstate\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-compose-android:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\122e03fa67a49a5a418df381f21398f3\transformed\savedstate-compose\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4232e6720f12131898078f9dbf994ae8\transformed\runtime\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cae2a43191fa140c86619f9f834fd97e\transformed\runtime-saveable\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\808ebb6fe1e0ce5d50ace22540956d94\transformed\lifecycle-runtime-compose\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\efa3301cdcfe3f3d636aca7d69e90b84\transformed\lifecycle-viewmodel-compose\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2075376f48e540f68fb07330ff8827d4\transformed\material-icons-extended-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cca433712ff62dec553abfab95d97f53\transformed\material-icons-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e1ac884b343e0094596a1ec4f2bf2e43\transformed\accompanist-drawablepainter-0.37.3\AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.compose.ui:ui-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\32013468300af074034422a55592a4f2\transformed\ui\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.12.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b931490ea17a890058b4270ade73df45\transformed\activity-ktx-1.12.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity:1.12.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\81c1b816d9543f997cc430a1d09a4604\transformed\activity-1.12.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.activity:activity-compose:1.12.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\bd80cd7a7f9510197daa98c271b2b6d9\transformed\activity-compose-1.12.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.room:room-ktx:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\35585fc9fa246ec7ed0db22de4e2bc29\transformed\room-ktx-2.8.4\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore-core-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\eaf1f801544cd8d1cf89bf2ed2dca6e4\transformed\datastore-core\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-preferences-core-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\06b63abae5dbbc3f7fecbb2a7fd49f42\transformed\datastore-preferences-core\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8e419a3816ccae92024a8e785ff9bb4c\transformed\datastore\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore-preferences-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b6aea120ac1f2c6486afc266e9075077\transformed\datastore-preferences\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e9b7dcc1b699c13ca983e6f6544495fd\transformed\core-viewtree-1.0.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\dc31173a5146818c858d333b9c02b44f\transformed\annotation-experimental-1.5.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3b2eeaa028520a4ddd79ffef561951ba\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\54dfa45fa8dddb10687ac70aab5437af\transformed\documentfile-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0108384d094861a83da6b158f0408cc8\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.print:print:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c4b414b7abff24fd306a58617532240c\transformed\print-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c7aef01d8b459ac6dfac0ad0de98d9a3\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.sqlite:sqlite-framework-android:2.6.2] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3dcc2e1a1a1665b39894a3a31713b34c\transformed\sqlite-framework\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite-android:2.6.2] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c2518350537f4f35e85f85f394d49c10\transformed\sqlite\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\d334e3054475d2fcf69b1d6105ae70f9\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\142c6ddd6b3cd3b338313bbf03e51183\transformed\tracing-1.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\57abb463142df588c461efe116700efa\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.exifinterface:exifinterface:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\77a8490fc57537254e6a684e46a225f6\transformed\exifinterface-1.4.1\AndroidManifest.xml:2:1-7:12
+	package
+		INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml
+	android:versionCode
+		INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:4:5-67
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:4:22-64
+uses-permission#android.permission.READ_MEDIA_AUDIO
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:5:5-75
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:5:22-72
+uses-permission#android.permission.READ_EXTERNAL_STORAGE
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:6:5-8:38
+	android:maxSdkVersion
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:8:9-35
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:7:9-64
+uses-permission#android.permission.FOREGROUND_SERVICE
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:9:5-77
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:28:5-77
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:28:5-77
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:9:22-74
+uses-permission#android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:10:5-92
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:10:22-89
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:11:5-77
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:11:22-74
+application
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:13:5-51:19
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:13:5-51:19
+MERGED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:22:5-59:19
+MERGED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:22:5-59:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:22:5-26:19
+MERGED from [androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:23:5-28:19
+MERGED from [androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:23:5-28:19
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:30:5-143:19
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:30:5-143:19
+MERGED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:22:5-29:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c7aef01d8b459ac6dfac0ad0de98d9a3\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c7aef01d8b459ac6dfac0ad0de98d9a3\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\d334e3054475d2fcf69b1d6105ae70f9\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\d334e3054475d2fcf69b1d6105ae70f9\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+	android:extractNativeLibs
+		INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:17:9-35
+	android:label
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:16:9-34
+	android:allowBackup
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:15:9-36
+	android:theme
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:18:9-66
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:14:9-45
+activity#com.raf446.zetplayer.ui.main.MainActivity
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:20:9-30:20
+	android:launchMode
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:24:13-43
+	android:exported
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:23:13-36
+	android:resizeableActivity
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:25:13-46
+	android:configChanges
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:22:13-91
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:21:13-49
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:26:13-29:29
+action#android.intent.action.MAIN
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:27:17-69
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:27:25-66
+category#android.intent.category.LAUNCHER
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:28:17-77
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:28:27-74
+service#com.raf446.zetplayer.player.PlaybackService
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:32:9-39:19
+	android:exported
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:34:13-36
+	android:foregroundServiceType
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:35:13-58
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:33:13-51
+intent-filter#action:name:androidx.media3.session.MediaSessionService
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:36:13-38:29
+action#androidx.media3.session.MediaSessionService
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:37:17-86
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:37:25-83
+receiver#com.raf446.zetplayer.widget.ZetPlayerWidgetReceiver
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:41:9-50:20
+	android:exported
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:43:13-36
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:42:13-59
+intent-filter#action:name:android.appwidget.action.APPWIDGET_UPDATE
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:44:13-46:29
+action#android.appwidget.action.APPWIDGET_UPDATE
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:45:17-84
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:45:25-81
+meta-data#android.appwidget.provider
+ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:47:13-49:61
+	android:resource
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:49:17-58
+	android:name
+		ADDED from C:\ZetPLayer\app\src\main\AndroidManifest.xml:48:17-58
+uses-sdk
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml
+INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml
+MERGED from [androidx.navigation:navigation-runtime-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4256dec8e5df9729ea7c850d637514bd\transformed\navigation-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4256dec8e5df9729ea7c850d637514bd\transformed\navigation-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\50b8ab317012a60dd26f8d78f8b088c7\transformed\navigation-common-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\50b8ab317012a60dd26f8d78f8b088c7\transformed\navigation-common-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-compose-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\fe28ead8e2e08054fb4ba270f2a1baf8\transformed\navigation-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-compose-android:2.9.6] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\fe28ead8e2e08054fb4ba270f2a1baf8\transformed\navigation-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.glance:glance:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\618254be13b9c5df741cbd8bf1f1420c\transformed\glance-1.1.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.glance:glance:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\618254be13b9c5df741cbd8bf1f1420c\transformed\glance-1.1.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.glance:glance-material3:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\900d4f3a3e994f3f3384784086db413e\transformed\glance-material3-1.1.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.glance:glance-material3:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\900d4f3a3e994f3f3384784086db413e\transformed\glance-material3-1.1.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\13469a333132122a49ad943029e7edf6\transformed\material3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\13469a333132122a49ad943029e7edf6\transformed\material3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material:material-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\75ce47a22779d54ce4e02f7d9667c241\transformed\material\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\75ce47a22779d54ce4e02f7d9667c241\transformed\material\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\720f1070483681ed945a335ac8b37a85\transformed\coil-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\720f1070483681ed945a335ac8b37a85\transformed\coil-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5a4204473c98cbb106971b2db730a03f\transformed\coil-compose-core-release\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-compose-core-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5a4204473c98cbb106971b2db730a03f\transformed\coil-compose-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\caf36872108be0e94ac522c58cb73e25\transformed\foundation-layout\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\caf36872108be0e94ac522c58cb73e25\transformed\foundation-layout\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4980e0feb51ff24e3c812c5ae8f3eff7\transformed\material-ripple\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4980e0feb51ff24e3c812c5ae8f3eff7\transformed\material-ripple\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\573bf359f68653b5efebf0697d403fea\transformed\foundation\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\573bf359f68653b5efebf0697d403fea\transformed\foundation\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1af19b1e413d9b99af6c648e102c80b8\transformed\animation\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1af19b1e413d9b99af6c648e102c80b8\transformed\animation\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a802d23643e590cdf36b4ec5a7e74e64\transformed\animation-core\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a802d23643e590cdf36b4ec5a7e74e64\transformed\animation-core\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4336085a734caec3662d0f2434e194d8\transformed\ui-tooling-data\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-data-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4336085a734caec3662d0f2434e194d8\transformed\ui-tooling-data\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5221aca260378dca39a443e0c46531dc\transformed\ui-geometry\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5221aca260378dca39a443e0c46531dc\transformed\ui-geometry\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\66aae08f1089238432cc3b6adce82e57\transformed\ui-util\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\66aae08f1089238432cc3b6adce82e57\transformed\ui-util\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6de545800a177b4dac2aca53f4bff1e4\transformed\ui-text\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6de545800a177b4dac2aca53f4bff1e4\transformed\ui-text\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\630a642367e7c87a613584a679632a58\transformed\ui-unit\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\630a642367e7c87a613584a679632a58\transformed\ui-unit\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8fd193577db874ece4865cfb2323a673\transformed\ui-graphics\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8fd193577db874ece4865cfb2323a673\transformed\ui-graphics\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\749e569cb10e92ee1bc2e0ec13bbee39\transformed\ui-tooling-preview\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\749e569cb10e92ee1bc2e0ec13bbee39\transformed\ui-tooling-preview\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ad3fd79916880265e991797977133364\transformed\navigationevent\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-android:1.0.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ad3fd79916880265e991797977133364\transformed\navigationevent\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.0.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\eb8a5252e3c22e794e8a98427d59c62c\transformed\navigationevent-compose\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigationevent:navigationevent-compose-android:1.0.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\eb8a5252e3c22e794e8a98427d59c62c\transformed\navigationevent-compose\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1849e804342a22c35155b7c31d95845f\transformed\runtime-annotation\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-annotation-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1849e804342a22c35155b7c31d95845f\transformed\runtime-annotation\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\12944b9665424046878f9402600d9463\transformed\runtime-retain\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-retain-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\12944b9665424046878f9402600d9463\transformed\runtime-retain\AndroidManifest.xml:5:5-44
+MERGED from [androidx.media3:media3-session:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\803ce7167e76ba4c9eaac56a970cc1dd\transformed\media3-session-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-session:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\803ce7167e76ba4c9eaac56a970cc1dd\transformed\media3-session-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-ui:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5861dfd72b670fb4fdbe0c786db49976\transformed\media3-ui-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-ui:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5861dfd72b670fb4fdbe0c786db49976\transformed\media3-ui-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-extractor:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8183238891209428554d7ef14c74f2ac\transformed\media3-extractor-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-extractor:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8183238891209428554d7ef14c74f2ac\transformed\media3-extractor-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-container:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\47dca164086a36161bc669a30210988d\transformed\media3-container-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-container:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\47dca164086a36161bc669a30210988d\transformed\media3-container-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-datasource:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\16f62b421ebf19d63d686c5a83b5b13a\transformed\media3-datasource-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-datasource:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\16f62b421ebf19d63d686c5a83b5b13a\transformed\media3-datasource-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-decoder:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\093944277381f08a8ba86bfc9b44146f\transformed\media3-decoder-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-decoder:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\093944277381f08a8ba86bfc9b44146f\transformed\media3-decoder-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-database:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c66edca512ed01786859b7d969358f6a\transformed\media3-database-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-database:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c66edca512ed01786859b7d969358f6a\transformed\media3-database-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-common:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6d324c8af498b10948037601ee6dcea1\transformed\media3-common-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-common:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6d324c8af498b10948037601ee6dcea1\transformed\media3-common-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\87f8a8dcdc07acb8e7a416232165892d\transformed\media3-exoplayer-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\87f8a8dcdc07acb8e7a416232165892d\transformed\media3-exoplayer-1.9.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.media:media:1.7.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\634687317e2de5dd9ff284e01bdf5ab8\transformed\media-1.7.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.media:media:1.7.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\634687317e2de5dd9ff284e01bdf5ab8\transformed\media-1.7.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5bd4c12bd30528bca2416f7671a40352\transformed\recyclerview-1.3.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\5bd4c12bd30528bca2416f7671a40352\transformed\recyclerview-1.3.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.palette:palette-ktx:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1d95aa6019a21b28592e5a6f210f67c4\transformed\palette-ktx-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.palette:palette-ktx:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1d95aa6019a21b28592e5a6f210f67c4\transformed\palette-ktx-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.palette:palette:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1742313d8c0384020f3c6bb16e85d3bb\transformed\palette-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.palette:palette:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\1742313d8c0384020f3c6bb16e85d3bb\transformed\palette-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\00f03bde78fc31c9b325f9e75d85e1f6\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\00f03bde78fc31c9b325f9e75d85e1f6\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [io.coil-kt.coil3:coil-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\275839f3e8160b4aa66d9e4e94d69526\transformed\coil-release\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\275839f3e8160b4aa66d9e4e94d69526\transformed\coil-release\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-core-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\66925c40003a5a3841500a2ee333320d\transformed\coil-core-release\AndroidManifest.xml:5:5-44
+MERGED from [io.coil-kt.coil3:coil-core-android:3.3.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\66925c40003a5a3841500a2ee333320d\transformed\coil-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\adf189b855037e3330a57950893ae687\transformed\core-ktx-1.16.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\adf189b855037e3330a57950893ae687\transformed\core-ktx-1.16.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3298c5499a194b871c492aea0c565eb2\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3298c5499a194b871c492aea0c565eb2\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.transition:transition:1.6.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\921d982ae6445c45e2fd8adfe75ac3ea\transformed\transition-1.6.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.transition:transition:1.6.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\921d982ae6445c45e2fd8adfe75ac3ea\transformed\transition-1.6.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ea3020a667e41074e233da613ea1b8a9\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ea3020a667e41074e233da613ea1b8a9\transformed\dynamicanimation-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\bb677e716ca16cab02ee7d1d57601e9d\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\bb677e716ca16cab02ee7d1d57601e9d\transformed\legacy-support-core-utils-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.work:work-runtime-ktx:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8e10dab06efe9baeb4b523d6d0451d24\transformed\work-runtime-ktx-2.7.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.work:work-runtime-ktx:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8e10dab06efe9baeb4b523d6d0451d24\transformed\work-runtime-ktx-2.7.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\da1430101e91076ac363fbf8387ae885\transformed\autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\da1430101e91076ac363fbf8387ae885\transformed\autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.window:window-core-android:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b0d5104ccde8c328205798269f5e4645\transformed\window-core\AndroidManifest.xml:5:5-44
+MERGED from [androidx.window:window-core-android:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b0d5104ccde8c328205798269f5e4645\transformed\window-core\AndroidManifest.xml:5:5-44
+MERGED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\33b06cd9ef46f3de32a9c7fdbf755480\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\33b06cd9ef46f3de32a9c7fdbf755480\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c0ae66ef03fbb57e8a3bf1ea715a36ec\transformed\graphics-path-1.0.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c0ae66ef03fbb57e8a3bf1ea715a36ec\transformed\graphics-path-1.0.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\fa5b892e91469586549b07723a78414a\transformed\appcompat-resources-1.7.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\fa5b892e91469586549b07723a78414a\transformed\appcompat-resources-1.7.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\79dd001b6f3ee2bc5339309c84d62c5f\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\79dd001b6f3ee2bc5339309c84d62c5f\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\dbe352434d76f1e462eb2141a6f7c41a\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\dbe352434d76f1e462eb2141a6f7c41a\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6db31a9373c23b6c2e94489e67082764\transformed\lifecycle-livedata-core-ktx-2.10.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6db31a9373c23b6c2e94489e67082764\transformed\lifecycle-livedata-core-ktx-2.10.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a00958e3e2a80d19c843fbead48a94c3\transformed\lifecycle-livedata-core-2.10.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a00958e3e2a80d19c843fbead48a94c3\transformed\lifecycle-livedata-core-2.10.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b693df5f5681030b0007c4b54898f81a\transformed\lifecycle-service-2.10.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-service:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b693df5f5681030b0007c4b54898f81a\transformed\lifecycle-service-2.10.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ee640a9f68bdc2863947600b7107a912\transformed\lifecycle-livedata-2.10.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ee640a9f68bdc2863947600b7107a912\transformed\lifecycle-livedata-2.10.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b6092c85dab991b67e0b150d23d71ecb\transformed\lifecycle-runtime-ktx\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b6092c85dab991b67e0b150d23d71ecb\transformed\lifecycle-runtime-ktx\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\d26e67d91e09a552f6253d065bb1b969\transformed\lifecycle-viewmodel-2.10.0\AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\d26e67d91e09a552f6253d065bb1b969\transformed\lifecycle-viewmodel-2.10.0\AndroidManifest.xml:4:5-43
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3e85e7d6c074eb9b569cc981f4f1bba7\transformed\lifecycle-viewmodel\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3e85e7d6c074eb9b569cc981f4f1bba7\transformed\lifecycle-viewmodel\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2603f5b4be33afdd91ca108538116e84\transformed\lifecycle-runtime\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2603f5b4be33afdd91ca108538116e84\transformed\lifecycle-runtime\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\7a19fecb29e35e5b2370a99edd6731b4\transformed\lifecycle-viewmodel-ktx-2.10.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\7a19fecb29e35e5b2370a99edd6731b4\transformed\lifecycle-viewmodel-ktx-2.10.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ba4ac6d627b60b09733f4f12d1ef23fe\transformed\lifecycle-viewmodel-savedstate\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\ba4ac6d627b60b09733f4f12d1ef23fe\transformed\lifecycle-viewmodel-savedstate\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\fdf94870fb72946e5aaf94658c3d0092\transformed\savedstate-ktx-1.4.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\fdf94870fb72946e5aaf94658c3d0092\transformed\savedstate-ktx-1.4.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8b194e4ddb35ea7ce4041b5cd071a92d\transformed\savedstate\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-android:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8b194e4ddb35ea7ce4041b5cd071a92d\transformed\savedstate\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-compose-android:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\122e03fa67a49a5a418df381f21398f3\transformed\savedstate-compose\AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate-compose-android:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\122e03fa67a49a5a418df381f21398f3\transformed\savedstate-compose\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4232e6720f12131898078f9dbf994ae8\transformed\runtime\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\4232e6720f12131898078f9dbf994ae8\transformed\runtime\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cae2a43191fa140c86619f9f834fd97e\transformed\runtime-saveable\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cae2a43191fa140c86619f9f834fd97e\transformed\runtime-saveable\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\808ebb6fe1e0ce5d50ace22540956d94\transformed\lifecycle-runtime-compose\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\808ebb6fe1e0ce5d50ace22540956d94\transformed\lifecycle-runtime-compose\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\efa3301cdcfe3f3d636aca7d69e90b84\transformed\lifecycle-viewmodel-compose\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\efa3301cdcfe3f3d636aca7d69e90b84\transformed\lifecycle-viewmodel-compose\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2075376f48e540f68fb07330ff8827d4\transformed\material-icons-extended-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.8] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2075376f48e540f68fb07330ff8827d4\transformed\material-icons-extended-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cca433712ff62dec553abfab95d97f53\transformed\material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.8] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cca433712ff62dec553abfab95d97f53\transformed\material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e1ac884b343e0094596a1ec4f2bf2e43\transformed\accompanist-drawablepainter-0.37.3\AndroidManifest.xml:21:5-44
+MERGED from [com.google.accompanist:accompanist-drawablepainter:0.37.3] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e1ac884b343e0094596a1ec4f2bf2e43\transformed\accompanist-drawablepainter-0.37.3\AndroidManifest.xml:21:5-44
+MERGED from [androidx.compose.ui:ui-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\32013468300af074034422a55592a4f2\transformed\ui\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\32013468300af074034422a55592a4f2\transformed\ui\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.12.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b931490ea17a890058b4270ade73df45\transformed\activity-ktx-1.12.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.12.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b931490ea17a890058b4270ade73df45\transformed\activity-ktx-1.12.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity:1.12.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\81c1b816d9543f997cc430a1d09a4604\transformed\activity-1.12.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.12.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\81c1b816d9543f997cc430a1d09a4604\transformed\activity-1.12.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-compose:1.12.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\bd80cd7a7f9510197daa98c271b2b6d9\transformed\activity-compose-1.12.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.12.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\bd80cd7a7f9510197daa98c271b2b6d9\transformed\activity-compose-1.12.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-ktx:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\35585fc9fa246ec7ed0db22de4e2bc29\transformed\room-ktx-2.8.4\AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-ktx:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\35585fc9fa246ec7ed0db22de4e2bc29\transformed\room-ktx-2.8.4\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\eaf1f801544cd8d1cf89bf2ed2dca6e4\transformed\datastore-core\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\eaf1f801544cd8d1cf89bf2ed2dca6e4\transformed\datastore-core\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-preferences-core-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\06b63abae5dbbc3f7fecbb2a7fd49f42\transformed\datastore-preferences-core\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-preferences-core-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\06b63abae5dbbc3f7fecbb2a7fd49f42\transformed\datastore-preferences-core\AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8e419a3816ccae92024a8e785ff9bb4c\transformed\datastore\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8e419a3816ccae92024a8e785ff9bb4c\transformed\datastore\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b6aea120ac1f2c6486afc266e9075077\transformed\datastore-preferences\AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.2.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\b6aea120ac1f2c6486afc266e9075077\transformed\datastore-preferences\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e9b7dcc1b699c13ca983e6f6544495fd\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-viewtree:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e9b7dcc1b699c13ca983e6f6544495fd\transformed\core-viewtree-1.0.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\dc31173a5146818c858d333b9c02b44f\transformed\annotation-experimental-1.5.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\dc31173a5146818c858d333b9c02b44f\transformed\annotation-experimental-1.5.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3b2eeaa028520a4ddd79ffef561951ba\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3b2eeaa028520a4ddd79ffef561951ba\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\54dfa45fa8dddb10687ac70aab5437af\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.documentfile:documentfile:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\54dfa45fa8dddb10687ac70aab5437af\transformed\documentfile-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0108384d094861a83da6b158f0408cc8\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0108384d094861a83da6b158f0408cc8\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c4b414b7abff24fd306a58617532240c\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.print:print:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c4b414b7abff24fd306a58617532240c\transformed\print-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c7aef01d8b459ac6dfac0ad0de98d9a3\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c7aef01d8b459ac6dfac0ad0de98d9a3\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.sqlite:sqlite-framework-android:2.6.2] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3dcc2e1a1a1665b39894a3a31713b34c\transformed\sqlite-framework\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework-android:2.6.2] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\3dcc2e1a1a1665b39894a3a31713b34c\transformed\sqlite-framework\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-android:2.6.2] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c2518350537f4f35e85f85f394d49c10\transformed\sqlite\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-android:2.6.2] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\c2518350537f4f35e85f85f394d49c10\transformed\sqlite\AndroidManifest.xml:20:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\d334e3054475d2fcf69b1d6105ae70f9\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\d334e3054475d2fcf69b1d6105ae70f9\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\142c6ddd6b3cd3b338313bbf03e51183\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\142c6ddd6b3cd3b338313bbf03e51183\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\57abb463142df588c461efe116700efa\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\57abb463142df588c461efe116700efa\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\77a8490fc57537254e6a684e46a225f6\transformed\exifinterface-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\77a8490fc57537254e6a684e46a225f6\transformed\exifinterface-1.4.1\AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\ZetPLayer\app\src\main\AndroidManifest.xml
+activity#androidx.glance.appwidget.action.ActionTrampolineActivity
+ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:23:9-28:62
+	android:enabled
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:25:13-35
+	android:excludeFromRecents
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:26:13-46
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:27:13-37
+	android:theme
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:28:13-59
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:24:13-85
+activity#androidx.glance.appwidget.action.InvisibleActionTrampolineActivity
+ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:29:9-36:81
+	android:enabled
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:31:13-35
+	android:launchMode
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:33:13-48
+	android:noHistory
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:34:13-37
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:32:13-37
+	android:theme
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:36:13-78
+	android:taskAffinity
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:35:13-91
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:30:13-94
+receiver#androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver
+ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:38:9-41:40
+	android:enabled
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:40:13-35
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:41:13-37
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:39:13-92
+receiver#androidx.glance.appwidget.UnmanagedSessionReceiver
+ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:42:9-45:40
+	android:enabled
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:44:13-35
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:45:13-37
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:43:13-78
+receiver#androidx.glance.appwidget.MyPackageReplacedReceiver
+ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:46:9-53:20
+	android:enabled
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:48:13-35
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:49:13-37
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:47:13-79
+intent-filter#action:name:android.intent.action.MY_PACKAGE_REPLACED
+ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:50:13-52:29
+action#android.intent.action.MY_PACKAGE_REPLACED
+ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:51:17-84
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:51:25-81
+service#androidx.glance.appwidget.GlanceRemoteViewsService
+ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:55:9-58:72
+	android:exported
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:57:13-36
+	android:permission
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:58:13-69
+	android:name
+		ADDED from [androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:56:13-78
+activity#androidx.compose.ui.tooling.PreviewActivity
+ADDED from [androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
+	android:exported
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:25:13-36
+	android:name
+		ADDED from [androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:24:13-71
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from [androidx.media3:media3-common:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6d324c8af498b10948037601ee6dcea1\transformed\media3-common-1.9.0\AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-exoplayer:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\87f8a8dcdc07acb8e7a416232165892d\transformed\media3-exoplayer-1.9.0\AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-exoplayer:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\87f8a8dcdc07acb8e7a416232165892d\transformed\media3-exoplayer-1.9.0\AndroidManifest.xml:22:5-79
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:26:5-79
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:26:5-79
+	android:name
+		ADDED from [androidx.media3:media3-common:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6d324c8af498b10948037601ee6dcea1\transformed\media3-common-1.9.0\AndroidManifest.xml:22:22-76
+uses-permission#android.permission.WAKE_LOCK
+ADDED from [androidx.media3:media3-exoplayer:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\87f8a8dcdc07acb8e7a416232165892d\transformed\media3-exoplayer-1.9.0\AndroidManifest.xml:23:5-68
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:25:5-68
+MERGED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:25:5-68
+	android:name
+		ADDED from [androidx.media3:media3-exoplayer:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\87f8a8dcdc07acb8e7a416232165892d\transformed\media3-exoplayer-1.9.0\AndroidManifest.xml:23:22-65
+service#androidx.core.widget.RemoteViewsCompatService
+ADDED from [androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:24:9-27:63
+	tools:ignore
+		ADDED from [androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:27:13-60
+	android:permission
+		ADDED from [androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:26:13-69
+	android:name
+		ADDED from [androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:25:13-73
+uses-permission#android.permission.RECEIVE_BOOT_COMPLETED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:27:5-81
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:27:22-78
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:31:9-39:20
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\d334e3054475d2fcf69b1d6105ae70f9\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\d334e3054475d2fcf69b1d6105ae70f9\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:35:13-31
+	android:authorities
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:33:13-68
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:34:13-37
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:32:13-67
+meta-data#androidx.work.WorkManagerInitializer
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:36:13-38:52
+	android:value
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:38:17-49
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:37:17-68
+service#androidx.work.impl.background.systemalarm.SystemAlarmService
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:41:9-46:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:44:13-72
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:45:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:46:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:43:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:42:13-88
+service#androidx.work.impl.background.systemjob.SystemJobService
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:47:9-53:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:50:13-70
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:51:13-36
+	android:permission
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:52:13-69
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:53:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:49:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:48:13-84
+service#androidx.work.impl.foreground.SystemForegroundService
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:54:9-59:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:57:13-77
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:58:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:59:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:56:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:55:13-81
+receiver#androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:61:9-66:35
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:64:13-35
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:65:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:66:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:63:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:62:13-88
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:67:9-77:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:70:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:71:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:72:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:69:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:68:13-106
+intent-filter#action:name:android.intent.action.ACTION_POWER_CONNECTED+action:name:android.intent.action.ACTION_POWER_DISCONNECTED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:73:13-76:29
+action#android.intent.action.ACTION_POWER_CONNECTED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:74:17-87
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:74:25-84
+action#android.intent.action.ACTION_POWER_DISCONNECTED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:75:17-90
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:75:25-87
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:78:9-88:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:81:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:82:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:83:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:80:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:79:13-104
+intent-filter#action:name:android.intent.action.BATTERY_LOW+action:name:android.intent.action.BATTERY_OKAY
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:84:13-87:29
+action#android.intent.action.BATTERY_OKAY
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:85:17-77
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:85:25-74
+action#android.intent.action.BATTERY_LOW
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:86:17-76
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:86:25-73
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:89:9-99:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:92:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:93:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:94:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:91:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:90:13-104
+intent-filter#action:name:android.intent.action.DEVICE_STORAGE_LOW+action:name:android.intent.action.DEVICE_STORAGE_OK
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:95:13-98:29
+action#android.intent.action.DEVICE_STORAGE_LOW
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:96:17-83
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:96:25-80
+action#android.intent.action.DEVICE_STORAGE_OK
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:97:17-82
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:97:25-79
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:100:9-109:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:103:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:104:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:105:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:102:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:101:13-103
+intent-filter#action:name:android.net.conn.CONNECTIVITY_CHANGE
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:106:13-108:29
+action#android.net.conn.CONNECTIVITY_CHANGE
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:107:17-79
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:107:25-76
+receiver#androidx.work.impl.background.systemalarm.RescheduleReceiver
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:110:9-121:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:113:13-36
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:114:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:115:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:112:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:111:13-88
+intent-filter#action:name:android.intent.action.BOOT_COMPLETED+action:name:android.intent.action.TIMEZONE_CHANGED+action:name:android.intent.action.TIME_SET
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:116:13-120:29
+action#android.intent.action.BOOT_COMPLETED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:117:17-79
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:117:25-76
+action#android.intent.action.TIME_SET
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:118:17-73
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:118:25-70
+action#android.intent.action.TIMEZONE_CHANGED
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:119:17-81
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:119:25-78
+receiver#androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:122:9-131:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:125:13-72
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:126:13-37
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:127:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:124:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:123:13-99
+intent-filter#action:name:androidx.work.impl.background.systemalarm.UpdateProxies
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:128:13-130:29
+action#androidx.work.impl.background.systemalarm.UpdateProxies
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:129:17-98
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:129:25-95
+receiver#androidx.work.impl.diagnostics.DiagnosticsReceiver
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:132:9-142:20
+	android:enabled
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:135:13-35
+	android:exported
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:136:13-36
+	android:permission
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:137:13-57
+	tools:targetApi
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:138:13-32
+	android:directBootAware
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:134:13-44
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:133:13-78
+intent-filter#action:name:androidx.work.diagnostics.REQUEST_DIAGNOSTICS
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:139:13-141:29
+action#androidx.work.diagnostics.REQUEST_DIAGNOSTICS
+ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:140:17-88
+	android:name
+		ADDED from [androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:140:25-85
+uses-library#androidx.window.extensions
+ADDED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
+	android:required
+		ADDED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
+	android:name
+		ADDED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
+uses-library#androidx.window.sidecar
+ADDED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
+	android:required
+		ADDED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
+	android:name
+		ADDED from [androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:23:9-81
+permission#com.raf446.zetplayer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
+uses-permission#com.raf446.zetplayer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:30:17-78
+service#androidx.room.MultiInstanceInvalidationService
+ADDED from [androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:24:9-28:63
+	android:exported
+		ADDED from [androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:28:13-60
+	android:directBootAware
+		ADDED from [androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:26:13-43
+	android:name
+		ADDED from [androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:25:13-74
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:50:25-92

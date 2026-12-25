@@ -3,9 +3,12 @@ package com.raf446.zetplayer.ui.folder
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,10 +18,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Button
@@ -41,7 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.raf446.zetplayer.data.model.FolderGroup
 import com.raf446.zetplayer.data.model.MediaItemLocal
-import com.raf446.zetplayer.theme.DynamicAlbumColors
+import com.raf446.zetplayer.theme.ZetColors
 import com.raf446.zetplayer.ui.components.MediaThumbnail
 import java.text.DecimalFormat
 import java.util.Locale
@@ -50,9 +53,7 @@ import java.util.Locale
 fun FolderScreen(
     folders: List<FolderGroup>,
     mediaItems: List<MediaItemLocal>,
-    accent: DynamicAlbumColors,
-    onPlay: (MediaItemLocal) -> Unit,
-    onPlayAll: (List<MediaItemLocal>) -> Unit,
+    onPlayQueue: (List<MediaItemLocal>, Int) -> Unit,
     initialPath: String? = null,
     modifier: Modifier = Modifier
 ) {
@@ -60,7 +61,7 @@ fun FolderScreen(
     BackHandler(enabled = selectedPath != null) { selectedPath = parentPath(selectedPath) }
 
     val prefix = selectedPath?.trim('/')?.takeIf(String::isNotBlank)?.plus("/").orEmpty()
-    val childFolders = remember(folders, selectedPath) {
+    val childFolders = remember(folders, mediaItems, selectedPath) {
         folders.mapNotNull { folder ->
             val normalized = folder.path.trim('/')
             if (!normalized.startsWith(prefix)) return@mapNotNull null
@@ -87,56 +88,78 @@ fun FolderScreen(
             .sortedBy { it.title.lowercase(Locale.ROOT) }
     }
 
-    Column(modifier.fillMaxSize().padding(horizontal = 20.dp)) {
+    Column(
+        modifier
+            .fillMaxSize()
+            .background(ZetColors.Background)
+            .padding(horizontal = 20.dp)
+    ) {
         Row(
-            Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 18.dp),
+            Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (selectedPath != null) {
                 IconButton(onClick = { selectedPath = parentPath(selectedPath) }, modifier = Modifier.size(42.dp)) {
-                    Icon(Icons.Rounded.ArrowBack, contentDescription = "Kembali")
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Kembali", tint = ZetColors.TextPrimary)
                 }
             }
             Column(Modifier.weight(1f).padding(start = if (selectedPath == null) 2.dp else 8.dp)) {
-                Text(selectedPath?.substringAfterLast('/') ?: "Folder", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.SemiBold)
-                Text(selectedPath ?: "Jelajahi penyimpanan lokal", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    text = selectedPath?.substringAfterLast('/') ?: "Folder",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = ZetColors.TextPrimary
+                )
+                Text(
+                    text = selectedPath ?: "Jelajahi direktori audio lokal",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = ZetColors.TextSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
         }
 
         if (currentItems.isNotEmpty()) {
             Button(
-                onClick = { onPlayAll(currentItems) },
-                modifier = Modifier.fillMaxWidth().height(50.dp),
-                shape = RoundedCornerShape(17.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = accent.accent, contentColor = accent.onAccent)
+                onClick = { onPlayQueue(currentItems, 0) },
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = ZetColors.Accent,
+                    contentColor = ZetColors.OnAccent
+                )
             ) {
                 Icon(Icons.Rounded.PlayArrow, null)
-                Text("Putar Semua", Modifier.padding(start = 7.dp), fontWeight = FontWeight.SemiBold)
+                Text("Putar Semua (${currentItems.size})", Modifier.padding(start = 7.dp), fontWeight = FontWeight.SemiBold)
             }
             Spacer(Modifier.height(12.dp))
         }
 
         LazyColumn(
             modifier = Modifier.weight(1f),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(9.dp)
+            contentPadding = PaddingValues(bottom = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             items(childFolders, key = { "folder-${it.path}" }) { folder ->
                 FolderEntry(folder) { selectedPath = folder.path }
             }
-            items(currentItems, key = { "media-${it.uri}" }) { item ->
-                MediaEntry(item, onClick = { onPlay(item) })
+            itemsIndexed(currentItems, key = { _, item -> "media-${item.uri}" }) { idx, item ->
+                MediaEntry(item, onClick = { onPlayQueue(currentItems, idx) })
             }
             if (childFolders.isEmpty() && currentItems.isEmpty()) {
                 item {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(22.dp),
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
+                        shape = RoundedCornerShape(16.dp),
+                        color = ZetColors.Card,
+                        border = BorderStroke(1.dp, ZetColors.Border)
                     ) {
-                        Text("Folder ini kosong", Modifier.padding(18.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            text = "Folder audio ini kosong",
+                            modifier = Modifier.padding(18.dp),
+                            color = ZetColors.TextSecondary
+                        )
                     }
                 }
             }
@@ -147,19 +170,39 @@ fun FolderScreen(
 @Composable
 private fun FolderEntry(folder: FolderGroup, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.86f))
-            .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp),
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(ZetColors.Card)
+            .border(1.dp, ZetColors.Border, RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Surface(Modifier.size(46.dp), shape = RoundedCornerShape(15.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
-            Column(verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(Icons.Rounded.FolderOpen, null, tint = MaterialTheme.colorScheme.primary)
+        Surface(
+            modifier = Modifier.size(44.dp),
+            shape = RoundedCornerShape(12.dp),
+            color = ZetColors.Elevated,
+            border = BorderStroke(1.dp, ZetColors.Border)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.FolderOpen, null, tint = ZetColors.Accent)
             }
         }
         Column(Modifier.weight(1f).padding(start = 13.dp)) {
-            Text(folder.name, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Medium)
-            Text("${folder.fileCount} berkas · ${formatBytes(folder.totalSize)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                text = folder.name,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Medium,
+                color = ZetColors.TextPrimary
+            )
+            Text(
+                text = "${folder.fileCount} lagu • ${formatBytes(folder.totalSize)}",
+                style = MaterialTheme.typography.bodySmall,
+                color = ZetColors.TextSecondary
+            )
         }
     }
 }
@@ -167,15 +210,36 @@ private fun FolderEntry(folder: FolderGroup, onClick: () -> Unit) {
 @Composable
 private fun MediaEntry(item: MediaItemLocal, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable(onClick = onClick).padding(vertical = 5.dp),
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(ZetColors.Card)
+            .border(1.dp, ZetColors.Border, RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        MediaThumbnail(item)
+        MediaThumbnail(item, size = 48.dp)
         Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-            Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Medium)
-            Text("${item.formatLabel} · ${formatTime(item.duration)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                text = item.title,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Medium,
+                color = ZetColors.TextPrimary
+            )
+            Text(
+                text = "${item.formatLabel} • ${formatTime(item.duration)}",
+                style = MaterialTheme.typography.bodySmall,
+                color = ZetColors.TextSecondary
+            )
         }
-        Icon(Icons.Rounded.PlayArrow, contentDescription = "Putar ${item.title}", tint = MaterialTheme.colorScheme.primary)
+        Icon(
+            imageVector = Icons.Rounded.PlayArrow,
+            contentDescription = "Putar ${item.title}",
+            tint = ZetColors.Accent
+        )
     }
 }
 
@@ -189,7 +253,10 @@ private fun formatBytes(bytes: Long): String {
     val units = listOf("B", "KB", "MB", "GB", "TB")
     var value = bytes.coerceAtLeast(0).toDouble()
     var index = 0
-    while (value >= 1_000 && index < units.lastIndex) { value /= 1_000; index++ }
+    while (value >= 1_000 && index < units.lastIndex) {
+        value /= 1_000
+        index++
+    }
     return if (index == 0) "${value.toLong()} ${units[index]}" else "${DecimalFormat("0.#").format(value)} ${units[index]}"
 }
 

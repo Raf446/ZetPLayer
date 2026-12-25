@@ -3,11 +3,13 @@ package com.raf446.zetplayer.ui.player
 import android.text.format.Formatter
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,20 +19,20 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Shuffle
@@ -44,6 +46,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,16 +57,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.raf446.zetplayer.data.model.MediaItemLocal
-import com.raf446.zetplayer.player.PlaybackMode
 import com.raf446.zetplayer.player.PlaybackRepeatMode
 import com.raf446.zetplayer.player.SafeEqualizer
 import com.raf446.zetplayer.theme.DynamicAlbumColors
+import com.raf446.zetplayer.theme.ZetColors
 import com.raf446.zetplayer.ui.components.MediaThumbnail
 import com.raf446.zetplayer.ui.components.WaveformSeekBar
 
@@ -77,14 +83,12 @@ fun NowPlayingScreen(
     positionMs: Long,
     durationMs: Long,
     isPlaying: Boolean,
-    playbackMode: PlaybackMode,
     shuffleEnabled: Boolean,
     repeatMode: PlaybackRepeatMode,
     isFavorite: Boolean,
     equalizerState: SafeEqualizer.EqualizerState,
     accent: DynamicAlbumColors,
     onCollapse: () -> Unit,
-    onModeSelected: (PlaybackMode) -> Unit,
     onTogglePlay: () -> Unit,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
@@ -99,50 +103,90 @@ fun NowPlayingScreen(
     modifier: Modifier = Modifier
 ) {
     var sheet by remember { mutableStateOf<PlayerSheet?>(null) }
-    Column(modifier.fillMaxSize()) {
+
+    Column(modifier.fillMaxSize().background(ZetColors.Background)) {
         PlayerTopBar(
-            playbackMode = playbackMode,
-            isVideoAvailable = track.isVideo,
             onCollapse = onCollapse,
-            onModeSelected = onModeSelected,
             onEqualizer = { sheet = PlayerSheet.Equalizer }
         )
 
         Column(
-            Modifier.weight(1f).fillMaxWidth().padding(horizontal = 26.dp),
+            Modifier.weight(1f).fillMaxWidth().padding(horizontal = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceEvenly
         ) {
-            MediaThumbnail(track, size = 278.dp)
+            // Very subtle clamped ambient radial gradient (alpha <= 0.20f) strictly behind album art
+            Box(
+                modifier = Modifier.size(316.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .background(
+                            Brush.radialGradient(
+                                colors = listOf(
+                                    accent.ambientGlow.copy(alpha = 0.16f),
+                                    Color.Transparent
+                                )
+                            )
+                        )
+                )
+                MediaThumbnail(track, size = 272.dp)
+            }
 
             Column(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(track.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-                            maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        Text(technicalMetadata(track), style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 5.dp),
-                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            text = track.title,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = ZetColors.TextPrimary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (!track.artist.isNullOrBlank()) {
+                            Text(
+                                text = track.artist,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = ZetColors.TextSecondary,
+                                modifier = Modifier.padding(top = 4.dp),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                        Text(
+                            text = technicalMetadata(track),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = ZetColors.TextSecondary,
+                            modifier = Modifier.padding(top = 4.dp),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                     IconButton(onClick = onFavorite) {
-                        Icon(if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                        Icon(
+                            imageVector = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                             contentDescription = if (isFavorite) "Hapus dari favorit" else "Tambah ke favorit",
-                            tint = if (isFavorite) accent.accent else MaterialTheme.colorScheme.onSurfaceVariant)
+                            tint = if (isFavorite) ZetColors.Accent else ZetColors.TextSecondary
+                        )
                     }
-                }
-                if (!track.artist.isNullOrBlank()) {
-                    Text(track.artist, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
 
-            WaveformSeekBar(positionMs, durationMs, accent.accent, onSeek, Modifier.fillMaxWidth())
+            WaveformSeekBar(
+                positionMs = positionMs,
+                durationMs = durationMs,
+                accent = ZetColors.Accent,
+                onSeek = onSeek,
+                modifier = Modifier.fillMaxWidth()
+            )
 
             PlaybackControls(
                 isPlaying = isPlaying,
                 shuffleEnabled = shuffleEnabled,
                 repeatMode = repeatMode,
-                accent = accent,
                 onTogglePlay = onTogglePlay,
                 onPrevious = onPrevious,
                 onNext = onNext,
@@ -157,17 +201,29 @@ fun NowPlayingScreen(
             onEqualizer = { sheet = PlayerSheet.Equalizer },
             onFileInfo = { sheet = PlayerSheet.FileInfo }
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
     }
 
     when (sheet) {
-        PlayerSheet.Queue -> ModalBottomSheet(onDismissRequest = { sheet = null }, containerColor = MaterialTheme.colorScheme.surface) {
+        PlayerSheet.Queue -> ModalBottomSheet(
+            onDismissRequest = { sheet = null },
+            containerColor = ZetColors.Card,
+            contentColor = ZetColors.TextPrimary
+        ) {
             QueueSheet(queue, track, onQueueItem)
         }
-        PlayerSheet.Equalizer -> ModalBottomSheet(onDismissRequest = { sheet = null }, containerColor = MaterialTheme.colorScheme.surface) {
+        PlayerSheet.Equalizer -> ModalBottomSheet(
+            onDismissRequest = { sheet = null },
+            containerColor = ZetColors.Card,
+            contentColor = ZetColors.TextPrimary
+        ) {
             EqualizerSheet(equalizerState, onEqualizerPreset, onEqualizerGain)
         }
-        PlayerSheet.FileInfo -> ModalBottomSheet(onDismissRequest = { sheet = null }, containerColor = MaterialTheme.colorScheme.surface) {
+        PlayerSheet.FileInfo -> ModalBottomSheet(
+            onDismissRequest = { sheet = null },
+            containerColor = ZetColors.Card,
+            contentColor = ZetColors.TextPrimary
+        ) {
             FileInfoSheet(track)
         }
         null -> Unit
@@ -176,56 +232,33 @@ fun NowPlayingScreen(
 
 @Composable
 fun PlayerTopBar(
-    playbackMode: PlaybackMode,
-    isVideoAvailable: Boolean,
     onCollapse: () -> Unit,
-    onModeSelected: (PlaybackMode) -> Unit,
     onEqualizer: () -> Unit,
     showEqualizer: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     Row(
-        modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 7.dp),
+        modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IconButton(onClick = onCollapse) { Icon(Icons.Rounded.ArrowBack, contentDescription = "Kembali") }
-        ModeSegment(playbackMode, isVideoAvailable, onModeSelected, Modifier.weight(1f))
-        if (showEqualizer) IconButton(onClick = onEqualizer) { Icon(Icons.Rounded.Equalizer, contentDescription = "Ekualiser") }
-    }
-}
-
-@Composable
-private fun ModeSegment(
-    selected: PlaybackMode,
-    isVideoAvailable: Boolean,
-    onModeSelected: (PlaybackMode) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Surface(
-        modifier = modifier,
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.8f))
-    ) {
-        Row(Modifier.padding(3.dp), horizontalArrangement = Arrangement.Center) {
-            ModeChoice("Audio", selected == PlaybackMode.Audio, true, Modifier.weight(1f)) { onModeSelected(PlaybackMode.Audio) }
-            ModeChoice("Video", selected == PlaybackMode.Video, isVideoAvailable, Modifier.weight(1f)) { onModeSelected(PlaybackMode.Video) }
+        IconButton(onClick = onCollapse) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Kembali", tint = ZetColors.TextPrimary)
         }
-    }
-}
-
-@Composable
-private fun ModeChoice(label: String, selected: Boolean, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Surface(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier,
-        shape = CircleShape,
-        color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f) else Color.Transparent
-    ) {
-        Text(label, Modifier.padding(horizontal = 17.dp, vertical = 8.dp),
-            color = when { !enabled -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f); selected -> MaterialTheme.colorScheme.primary; else -> MaterialTheme.colorScheme.onSurfaceVariant },
-            style = MaterialTheme.typography.labelLarge, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium)
+        Text(
+            text = "Sedang Diputar",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = ZetColors.TextPrimary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.weight(1f)
+        )
+        if (showEqualizer) {
+            IconButton(onClick = onEqualizer) {
+                Icon(Icons.Rounded.Equalizer, contentDescription = "Ekualiser", tint = ZetColors.TextPrimary)
+            }
+        } else {
+            Spacer(Modifier.size(48.dp))
+        }
     }
 }
 
@@ -234,87 +267,163 @@ private fun PlaybackControls(
     isPlaying: Boolean,
     shuffleEnabled: Boolean,
     repeatMode: PlaybackRepeatMode,
-    accent: DynamicAlbumColors,
     onTogglePlay: () -> Unit,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onShuffle: () -> Unit,
     onRepeat: () -> Unit
 ) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            IconButton(onClick = onShuffle) {
-                Icon(Icons.Rounded.Shuffle, contentDescription = "Acak antrean",
-                    tint = if (shuffleEnabled) accent.accent else MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            IconButton(onClick = onPrevious, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Rounded.SkipPrevious, contentDescription = "Sebelumnya", modifier = Modifier.size(30.dp))
-            }
-            Button(
-                onClick = onTogglePlay,
-                modifier = Modifier.size(70.dp),
-                shape = RoundedCornerShape(24.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = accent.accent, contentColor = accent.onAccent),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
-            ) {
-                Icon(if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                    contentDescription = if (isPlaying) "Jeda" else "Putar", modifier = Modifier.size(35.dp))
-            }
-            IconButton(onClick = onNext, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Rounded.SkipNext, contentDescription = "Berikutnya", modifier = Modifier.size(30.dp))
-            }
-            IconButton(onClick = onRepeat) {
-                Icon(if (repeatMode == PlaybackRepeatMode.One) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
-                    contentDescription = when (repeatMode) { PlaybackRepeatMode.Off -> "Ulangi mati"; PlaybackRepeatMode.One -> "Ulangi satu lagu"; PlaybackRepeatMode.All -> "Ulangi semua" },
-                    tint = if (repeatMode == PlaybackRepeatMode.Off) MaterialTheme.colorScheme.onSurfaceVariant else accent.accent)
-            }
+    Row(
+        Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        IconButton(onClick = onShuffle) {
+            Icon(
+                imageVector = Icons.Rounded.Shuffle,
+                contentDescription = "Acak antrean",
+                tint = if (shuffleEnabled) ZetColors.Accent else ZetColors.TextSecondary
+            )
+        }
+        IconButton(onClick = onPrevious, modifier = Modifier.size(48.dp)) {
+            Icon(
+                imageVector = Icons.Rounded.SkipPrevious,
+                contentDescription = "Sebelumnya",
+                tint = ZetColors.TextPrimary,
+                modifier = Modifier.size(30.dp)
+            )
+        }
+        Button(
+            onClick = onTogglePlay,
+            modifier = Modifier.size(68.dp),
+            shape = RoundedCornerShape(20.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = ZetColors.Accent,
+                contentColor = ZetColors.OnAccent
+            ),
+            contentPadding = PaddingValues(0.dp)
+        ) {
+            Icon(
+                imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                contentDescription = if (isPlaying) "Jeda" else "Putar",
+                modifier = Modifier.size(34.dp)
+            )
+        }
+        IconButton(onClick = onNext, modifier = Modifier.size(48.dp)) {
+            Icon(
+                imageVector = Icons.Rounded.SkipNext,
+                contentDescription = "Berikutnya",
+                tint = ZetColors.TextPrimary,
+                modifier = Modifier.size(30.dp)
+            )
+        }
+        IconButton(onClick = onRepeat) {
+            Icon(
+                imageVector = if (repeatMode == PlaybackRepeatMode.One) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+                contentDescription = when (repeatMode) {
+                    PlaybackRepeatMode.Off -> "Ulangi mati"
+                    PlaybackRepeatMode.One -> "Ulangi satu lagu"
+                    PlaybackRepeatMode.All -> "Ulangi semua"
+                },
+                tint = if (repeatMode == PlaybackRepeatMode.Off) ZetColors.TextSecondary else ZetColors.Accent
+            )
         }
     }
 }
 
 @Composable
-private fun ActionPills(onQueue: () -> Unit, onLyrics: () -> Unit, onEqualizer: () -> Unit, onFileInfo: () -> Unit) {
+private fun ActionPills(
+    onQueue: () -> Unit,
+    onLyrics: () -> Unit,
+    onEqualizer: () -> Unit,
+    onFileInfo: () -> Unit
+) {
     Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 24.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        ActionPill("Antrean", Icons.Rounded.QueueMusic, onQueue)
-        ActionPill("Lirik", Icons.Rounded.MenuBook, onLyrics)
+        ActionPill("Antrean", Icons.AutoMirrored.Rounded.QueueMusic, onQueue)
+        ActionPill("Lirik", Icons.AutoMirrored.Rounded.MenuBook, onLyrics)
         ActionPill("EQ", Icons.Rounded.Equalizer, onEqualizer)
         ActionPill("Info File", Icons.Rounded.Info, onFileInfo)
     }
 }
 
 @Composable
-private fun ActionPill(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+private fun ActionPill(label: String, icon: ImageVector, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.75f))
+        shape = RoundedCornerShape(12.dp),
+        color = ZetColors.Card,
+        border = BorderStroke(1.dp, ZetColors.Border)
     ) {
-        Row(Modifier.padding(horizontal = 13.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
-            Text(label, Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium)
+        Row(
+            Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(icon, null, modifier = Modifier.size(16.dp), tint = ZetColors.Accent)
+            Text(
+                text = label,
+                modifier = Modifier.padding(start = 6.dp),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Medium,
+                color = ZetColors.TextPrimary
+            )
         }
     }
 }
 
 @Composable
-private fun QueueSheet(queue: List<MediaItemLocal>, current: MediaItemLocal, onQueueItem: (Int) -> Unit) {
-    Column(Modifier.fillMaxWidth().heightIn(max = 560.dp).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
-        Text("Antrean putar", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.height(14.dp))
-        queue.forEachIndexed { index, item ->
-            Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp)).clickable { onQueueItem(index) }.padding(vertical = 7.dp, horizontal = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                MediaThumbnail(item, size = 42.dp)
-                Column(Modifier.weight(1f).padding(start = 11.dp)) {
-                    Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall,
-                        color = if (item.uri == current.uri) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
-                    Text(item.artist ?: item.formatLabel, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun QueueSheet(
+    queue: List<MediaItemLocal>,
+    current: MediaItemLocal,
+    onQueueItem: (Int) -> Unit
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(max = 480.dp)
+            .padding(horizontal = 20.dp)
+            .padding(bottom = 24.dp)
+    ) {
+        Text(
+            text = "Antrean Putar (${queue.size})",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = ZetColors.TextPrimary
+        )
+        Spacer(Modifier.height(12.dp))
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            itemsIndexed(queue, key = { idx, item -> "${item.uri}-$idx" }) { index, item ->
+                val isCurrent = item.uri == current.uri
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(if (isCurrent) ZetColors.Elevated else ZetColors.Card)
+                        .border(1.dp, if (isCurrent) ZetColors.Accent else ZetColors.Border, RoundedCornerShape(14.dp))
+                        .clickable { onQueueItem(index) }
+                        .padding(vertical = 8.dp, horizontal = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    MediaThumbnail(item, size = 42.dp)
+                    Column(Modifier.weight(1f).padding(start = 11.dp)) {
+                        Text(
+                            text = item.title,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Medium,
+                            color = if (isCurrent) ZetColors.Accent else ZetColors.TextPrimary
+                        )
+                        Text(
+                            text = item.artist ?: item.formatLabel,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = ZetColors.TextSecondary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
         }
@@ -328,31 +437,50 @@ private fun EqualizerSheet(
     onGain: (Int, Int) -> Unit
 ) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
-        Text("Ekualiser", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+        Text("Ekualiser", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, color = ZetColors.TextPrimary)
         Spacer(Modifier.height(5.dp))
         when (state) {
-            SafeEqualizer.EqualizerState.Unavailable -> Text("Ekualiser tidak tersedia di perangkat ini.", color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(vertical = 18.dp))
+            SafeEqualizer.EqualizerState.Unavailable -> Text(
+                text = "Ekualiser tidak tersedia atau sedang tidak aktif di perangkat ini.",
+                color = ZetColors.TextSecondary,
+                modifier = Modifier.padding(vertical = 18.dp)
+            )
             is SafeEqualizer.EqualizerState.Available -> {
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 13.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     state.presets.forEachIndexed { index, name ->
+                        val selected = state.selectedPreset == index
                         Surface(
-                            onClick = { onPreset(index) }, shape = CircleShape,
-                            color = if (state.selectedPreset == index) MaterialTheme.colorScheme.primary.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant
+                            onClick = { onPreset(index) },
+                            shape = RoundedCornerShape(10.dp),
+                            color = ZetColors.Elevated,
+                            border = BorderStroke(1.dp, if (selected) ZetColors.Accent else ZetColors.Border)
                         ) {
-                            Text(translatePreset(name), Modifier.padding(horizontal = 12.dp, vertical = 8.dp), style = MaterialTheme.typography.labelMedium)
+                            Text(
+                                text = translatePreset(name),
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = if (selected) ZetColors.Accent else ZetColors.TextPrimary
+                            )
                         }
                     }
                 }
                 val labels = listOf("60 Hz", "250 Hz", "1 kHz", "4 kHz", "12 kHz")
                 labels.forEachIndexed { index, label ->
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(label, Modifier.width(48.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(label, Modifier.width(50.dp), style = MaterialTheme.typography.labelSmall, color = ZetColors.TextSecondary)
                         Slider(
                             value = (state.bandGainsMb.getOrNull(index) ?: 0).toFloat(),
                             onValueChange = { onGain(index, it.toInt()) },
                             valueRange = state.minGainMb.toFloat()..state.maxGainMb.toFloat(),
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier.weight(1f),
+                            colors = SliderDefaults.colors(
+                                thumbColor = ZetColors.Accent,
+                                activeTrackColor = ZetColors.Accent,
+                                inactiveTrackColor = ZetColors.Border
+                            )
                         )
                     }
                 }
@@ -365,16 +493,18 @@ private fun EqualizerSheet(
 private fun FileInfoSheet(item: MediaItemLocal) {
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth().padding(horizontal = 22.dp).padding(bottom = 30.dp)) {
-        Text("Info File", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+        Text("Info File", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, color = ZetColors.TextPrimary)
         Spacer(Modifier.height(14.dp))
+        InfoLine("Judul", item.title)
+        item.artist?.let { InfoLine("Artis", it) }
+        item.album?.let { InfoLine("Album", it) }
         InfoLine("Lokasi", item.folderPath)
         InfoLine("Format", item.formatLabel)
         InfoLine("Ukuran", Formatter.formatShortFileSize(context, item.size))
-        item.mimeType?.let { InfoLine("Jenis media", it) }
-        item.bitrate?.let { InfoLine("Laju bit", "${it / 1_000} kbps") }
-        item.bitsPerSample?.let { InfoLine("Kedalaman bit", "$it-bit") }
-        item.sampleRate?.let { InfoLine("Laju sampel", "${it / 1_000} kHz") }
-        item.resolution?.let { InfoLine("Resolusi", it) }
+        item.mimeType?.let { InfoLine("Jenis Media", it) }
+        item.bitrate?.takeIf { it > 0 }?.let { InfoLine("Laju Bit", "${it / 1_000} kbps") }
+        item.bitsPerSample?.takeIf { it > 0 }?.let { InfoLine("Kedalaman Bit", "$it-bit") }
+        item.sampleRate?.takeIf { it > 0 }?.let { InfoLine("Laju Sampel", "${it / 1_000} kHz") }
         InfoLine("Durasi", formatDuration(item.duration))
     }
 }
@@ -382,9 +512,16 @@ private fun FileInfoSheet(item: MediaItemLocal) {
 @Composable
 private fun InfoLine(label: String, value: String) {
     Row(Modifier.fillMaxWidth().padding(vertical = 7.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+        Text(label, color = ZetColors.TextSecondary, style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.width(16.dp))
-        Text(value, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Medium,
+            color = ZetColors.TextPrimary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
@@ -393,25 +530,24 @@ private fun technicalMetadata(item: MediaItemLocal): String = buildList {
     item.bitsPerSample?.takeIf { it > 0 }?.let { add("${it}-bit") }
     item.sampleRate?.takeIf { it > 0 }?.let { add("${it / 1_000} kHz") }
     item.bitrate?.takeIf { it > 0 }?.let { add("${it / 1_000} kbps") }
-    item.resolution?.let(::add)
 }.joinToString(" • ")
 
 private fun translatePreset(name: String): String = when (name.lowercase()) {
     "classical" -> "Klasik"
     "dance" -> "Dansa"
     "flat" -> "Datar"
-    "folk" -> "Tradisional"
-    "heavy metal" -> "Metal"
-    "hip hop" -> "Hip-hop"
-    "normal" -> "Normal"
+    "folk" -> "Folk"
+    "heavy metal" -> "Metal Berat"
+    "hip hop" -> "Hip Hop"
+    "jazz" -> "Jazz"
     "pop" -> "Pop"
     "rock" -> "Rock"
-    "jazz" -> "Jazz"
+    "normal" -> "Normal"
     else -> name
 }
 
 private fun formatDuration(durationMs: Long): String {
     if (durationMs <= 0L) return "--:--"
-    val seconds = durationMs / 1_000
-    return "%d:%02d".format(seconds / 60, seconds % 60)
+    val totalSeconds = durationMs / 1_000
+    return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
 }

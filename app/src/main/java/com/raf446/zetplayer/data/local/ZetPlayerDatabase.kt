@@ -10,17 +10,17 @@ import androidx.room.RoomDatabase
         FavoriteEntity::class,
         PlaylistEntity::class,
         PlaylistTrackCrossRef::class,
-        VideoProgressEntity::class,
-        LyricPreferenceEntity::class
+        LyricPreferenceEntity::class,
+        CachedLyricEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class ZetPlayerDatabase : RoomDatabase() {
     abstract fun favoriteDao(): FavoriteDao
     abstract fun playlistDao(): PlaylistDao
-    abstract fun videoProgressDao(): VideoProgressDao
     abstract fun lyricPreferenceDao(): LyricPreferenceDao
+    abstract fun cachedLyricDao(): CachedLyricDao
 
     companion object {
         @Volatile private var instance: ZetPlayerDatabase? = null
@@ -30,7 +30,10 @@ abstract class ZetPlayerDatabase : RoomDatabase() {
                 context.applicationContext,
                 ZetPlayerDatabase::class.java,
                 "zetplayer.db"
-            ).build().also { instance = it }
+            )
+                .fallbackToDestructiveMigration(true)
+                .build()
+                .also { instance = it }
         }
     }
 }

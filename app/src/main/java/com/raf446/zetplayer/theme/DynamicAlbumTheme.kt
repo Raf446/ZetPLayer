@@ -5,15 +5,12 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import android.util.LruCache
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -23,132 +20,140 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.palette.graphics.Palette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private val Obsidian = Color(0xFF0E1116)
-private val CardSurface = Color(0xFF161A22)
-private val CoralFallback = Color(0xFFE8835C)
+object ZetColors {
+    val Background = Color(0xFF0B0D11)
+    val Card = Color(0xFF141820)
+    val Elevated = Color(0xFF1C212C)
+    val Border = Color(0xFF262C3A)
+    val TextPrimary = Color(0xFFF4F6FA)
+    val TextSecondary = Color(0xFF949EAE)
+    val Accent = Color(0xFF7C9CFF)
+    val OnAccent = Color(0xFF0B0D11)
+}
+
+private val MatteDarkColorScheme = darkColorScheme(
+    primary = ZetColors.Accent,
+    onPrimary = ZetColors.OnAccent,
+    secondary = ZetColors.Accent,
+    onSecondary = ZetColors.OnAccent,
+    background = ZetColors.Background,
+    onBackground = ZetColors.TextPrimary,
+    surface = ZetColors.Card,
+    onSurface = ZetColors.TextPrimary,
+    surfaceVariant = ZetColors.Elevated,
+    onSurfaceVariant = ZetColors.TextSecondary,
+    outline = ZetColors.Border,
+    outlineVariant = ZetColors.Border
+)
 
 data class DynamicAlbumColors(
-    val accent: Color,
-    val onAccent: Color,
-    val dominant: Color,
-    val muted: Color
+    val accent: Color = ZetColors.Accent,
+    val onAccent: Color = ZetColors.OnAccent,
+    val ambientGlow: Color = ZetColors.Accent
 )
 
 @Composable
 fun DynamicAlbumTheme(
     mediaUri: Uri?,
-    isVideo: Boolean,
     content: @Composable (DynamicAlbumColors) -> Unit
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    var extracted by remember(mediaUri, isVideo) { mutableStateOf(PaletteColors(CoralFallback, CoralFallback, CoralFallback)) }
+    val context = LocalContext.current
+    var targetAmbient by remember(mediaUri) { mutableStateOf(ZetColors.Accent) }
 
-    LaunchedEffect(mediaUri, isVideo) {
-        extracted = if (mediaUri == null) {
-            PaletteColors(CoralFallback, CoralFallback, CoralFallback)
+    LaunchedEffect(mediaUri) {
+        targetAmbient = if (mediaUri == null) {
+            ZetColors.Accent
         } else {
             withContext(Dispatchers.IO) {
-                runCatching { extractPaletteColors(context, mediaUri, isVideo) }
-                    .getOrDefault(PaletteColors(CoralFallback, CoralFallback, CoralFallback))
+                runCatching { extractClampedAmbientColor(context, mediaUri) }
+                    .getOrDefault(ZetColors.Accent)
             }
         }
     }
 
-    val accent by animateColorAsState(extracted.accent, tween(450), label = "Warna aksen sampul")
-    val dominant by animateColorAsState(extracted.dominant, tween(450), label = "Warna dominan sampul")
-    val muted by animateColorAsState(extracted.muted, tween(450), label = "Warna redup sampul")
-    val onAccent = if (accent.luminance() > 0.45f) Color(0xFF121318) else Color.White
-    val colors = remember(accent, onAccent, dominant, muted) {
-        DynamicAlbumColors(accent, onAccent, dominant, muted)
+    val animatedAmbient by animateColorAsState(
+        targetValue = targetAmbient,
+        animationSpec = tween(450),
+        label = "AmbientSampul"
+    )
+    val colors = remember(animatedAmbient) {
+        DynamicAlbumColors(
+            accent = ZetColors.Accent,
+            onAccent = ZetColors.OnAccent,
+            ambientGlow = animatedAmbient
+        )
     }
 
-    MaterialTheme(
-        colorScheme = darkColorScheme(
-            primary = accent,
-            onPrimary = onAccent,
-            secondary = muted,
-            background = Obsidian,
-            onBackground = Color(0xFFF1F3F7),
-            surface = CardSurface,
-            onSurface = Color(0xFFF1F3F7),
-            surfaceVariant = Color(0xFF1D222C),
-            onSurfaceVariant = Color(0xFFADB4C1),
-            outline = Color(0xFF29303B)
-        )
-    ) {
-        Box(Modifier.fillMaxSize().background(Obsidian)) {
-            AmbientAlbumGlow(dominant = dominant, muted = muted)
+    MaterialTheme(colorScheme = MatteDarkColorScheme) {
+        Box(Modifier.fillMaxSize().background(ZetColors.Background)) {
             content(colors)
         }
     }
 }
 
-@Composable
-private fun BoxScope.AmbientAlbumGlow(dominant: Color, muted: Color) {
-    Box(
-        Modifier
-            .align(androidx.compose.ui.Alignment.TopEnd)
-            .offset(x = 90.dp, y = (-120).dp)
-            .size(330.dp)
-            .blur(90.dp)
-            .clip(CircleShape)
-            .background(Brush.radialGradient(listOf(dominant.copy(alpha = 0.22f), Color.Transparent)))
-    )
-    Box(
-        Modifier
-            .align(androidx.compose.ui.Alignment.BottomStart)
-            .offset(x = (-120).dp, y = 90.dp)
-            .size(310.dp)
-            .blur(100.dp)
-            .clip(CircleShape)
-            .background(Brush.radialGradient(listOf(muted.copy(alpha = 0.15f), Color.Transparent)))
-    )
-}
+private val artworkCache = object : LruCache<String, Bitmap>(24) {}
+private val missingArtworkUris = java.util.Collections.synchronizedSet(mutableSetOf<String>())
 
-data class PaletteColors(val accent: Color, val dominant: Color, val muted: Color)
+fun extractArtworkBitmap(context: Context, uri: Uri, maxDimension: Int = 512): Bitmap? {
+    val uriKey = uri.toString()
+    if (uriKey in missingArtworkUris) return null
+    val cacheKey = "$uriKey@$maxDimension"
+    artworkCache.get(cacheKey)?.takeIf { !it.isRecycled }?.let { return it }
 
-fun extractArtworkBitmap(context: Context, uri: Uri, isVideo: Boolean): Bitmap? {
     val retriever = MediaMetadataRetriever()
     return try {
         retriever.setDataSource(context, uri)
-        if (isVideo) {
-            retriever.getFrameAtTime(1_000_000, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
-                ?: retriever.getFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
-        } else {
-            retriever.embeddedPicture?.let { bytes -> BitmapFactory.decodeByteArray(bytes, 0, bytes.size) }
+        val bytes = retriever.embeddedPicture
+        if (bytes == null) {
+            missingArtworkUris += uriKey
+            return null
         }
-    } catch (_: RuntimeException) {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
+            missingArtworkUris += uriKey
+            return null
+        }
+
+        var sampleSize = 1
+        while (bounds.outWidth / sampleSize > maxDimension * 2 || bounds.outHeight / sampleSize > maxDimension * 2) {
+            sampleSize *= 2
+        }
+        val decodeOpts = BitmapFactory.Options().apply {
+            inSampleSize = sampleSize
+            inPreferredConfig = Bitmap.Config.ARGB_8888
+        }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)?.also { decoded ->
+            artworkCache.put(cacheKey, decoded)
+        }
+    } catch (_: Exception) {
+        missingArtworkUris += uriKey
+        null
+    } catch (_: OutOfMemoryError) {
         null
     } finally {
         runCatching { retriever.release() }
     }
 }
 
-private fun extractPaletteColors(context: Context, uri: Uri, isVideo: Boolean): PaletteColors {
-    val bitmap = extractArtworkBitmap(context, uri, isVideo)
-        ?: return PaletteColors(CoralFallback, CoralFallback, CoralFallback)
-    return try {
-        val palette = Palette.from(bitmap).maximumColorCount(16).generate()
-        val accent = palette.vibrantSwatch?.rgb?.let { Color(it) }
-            ?: palette.lightVibrantSwatch?.rgb?.let { Color(it) }
-            ?: palette.dominantSwatch?.rgb?.let { Color(it) }
-            ?: CoralFallback
-        val dominant = palette.dominantSwatch?.rgb?.let { Color(it) } ?: accent
-        val muted = palette.mutedSwatch?.rgb?.let { Color(it) }
-            ?: palette.darkMutedSwatch?.rgb?.let { Color(it) }
-            ?: dominant
-        PaletteColors(accent, dominant, muted)
-    } finally {
-        if (!bitmap.isRecycled) bitmap.recycle()
-    }
+private fun extractClampedAmbientColor(context: Context, uri: Uri): Color {
+    val bitmap = extractArtworkBitmap(context, uri, maxDimension = 192) ?: return ZetColors.Accent
+    val palette = Palette.from(bitmap).maximumColorCount(12).generate()
+    val rawRgb = palette.mutedSwatch?.rgb
+        ?: palette.dominantSwatch?.rgb
+        ?: palette.vibrantSwatch?.rgb
+        ?: return ZetColors.Accent
+
+    val hsv = FloatArray(3)
+    android.graphics.Color.colorToHSV(rawRgb, hsv)
+    // Clamp saturation and brightness so ambient glow stays understated and matte
+    hsv[1] = hsv[1].coerceAtMost(0.45f)
+    hsv[2] = hsv[2].coerceIn(0.28f, 0.58f)
+    return Color(android.graphics.Color.HSVToColor(hsv))
 }

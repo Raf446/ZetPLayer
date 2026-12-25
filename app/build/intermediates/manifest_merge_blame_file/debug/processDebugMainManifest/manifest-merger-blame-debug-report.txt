@@ -1,0 +1,489 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.raf446.zetplayer"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="23"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:4:5-67
+11-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:4:22-64
+12    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+12-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:5:5-75
+12-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:5:22-72
+13    <uses-permission
+13-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:6:5-8:38
+14        android:name="android.permission.READ_EXTERNAL_STORAGE"
+14-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:7:9-64
+15        android:maxSdkVersion="32" />
+15-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:8:9-35
+16    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+16-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:9:5-77
+16-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:9:22-74
+17    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+17-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:10:5-92
+17-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:10:22-89
+18    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+18-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:11:5-77
+18-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:11:22-74
+19    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+19-->[androidx.media3:media3-common:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6d324c8af498b10948037601ee6dcea1\transformed\media3-common-1.9.0\AndroidManifest.xml:22:5-79
+19-->[androidx.media3:media3-common:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\6d324c8af498b10948037601ee6dcea1\transformed\media3-common-1.9.0\AndroidManifest.xml:22:22-76
+20    <uses-permission android:name="android.permission.WAKE_LOCK" />
+20-->[androidx.media3:media3-exoplayer:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\87f8a8dcdc07acb8e7a416232165892d\transformed\media3-exoplayer-1.9.0\AndroidManifest.xml:23:5-68
+20-->[androidx.media3:media3-exoplayer:1.9.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\87f8a8dcdc07acb8e7a416232165892d\transformed\media3-exoplayer-1.9.0\AndroidManifest.xml:23:22-65
+21    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+21-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:27:5-81
+21-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:27:22-78
+22
+23    <permission
+23-->[androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
+24        android:name="com.raf446.zetplayer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+24-->[androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:23:9-81
+25        android:protectionLevel="signature" />
+25-->[androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:24:9-44
+26
+27    <uses-permission android:name="com.raf446.zetplayer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+27-->[androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:26:5-97
+27-->[androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
+28
+29    <application
+29-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:13:5-51:19
+30        android:name="com.raf446.zetplayer.ZetPlayerApplication"
+30-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:14:9-45
+31        android:allowBackup="false"
+31-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:15:9-36
+32        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+32-->[androidx.core:core:1.16.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\f974be4061482c291d7a43fbf3ef190c\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
+33        android:debuggable="true"
+34        android:extractNativeLibs="false"
+35        android:label="ZetPlayer"
+35-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:16:9-34
+36        android:supportsRtl="true"
+36-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:17:9-35
+37        android:theme="@android:style/Theme.Material.NoActionBar" >
+37-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:18:9-66
+38        <activity
+38-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:20:9-30:20
+39            android:name="com.raf446.zetplayer.ui.main.MainActivity"
+39-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:21:13-49
+40            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+40-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:22:13-91
+41            android:exported="true"
+41-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:23:13-36
+42            android:launchMode="singleTop"
+42-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:24:13-43
+43            android:resizeableActivity="true" >
+43-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:25:13-46
+44            <intent-filter>
+44-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:26:13-29:29
+45                <action android:name="android.intent.action.MAIN" />
+45-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:27:17-69
+45-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:27:25-66
+46
+47                <category android:name="android.intent.category.LAUNCHER" />
+47-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:28:17-77
+47-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:28:27-74
+48            </intent-filter>
+49        </activity>
+50
+51        <service
+51-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:32:9-39:19
+52            android:name="com.raf446.zetplayer.player.PlaybackService"
+52-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:33:13-51
+53            android:exported="true"
+53-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:34:13-36
+54            android:foregroundServiceType="mediaPlayback" >
+54-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:35:13-58
+55            <intent-filter>
+55-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:36:13-38:29
+56                <action android:name="androidx.media3.session.MediaSessionService" />
+56-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:37:17-86
+56-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:37:25-83
+57            </intent-filter>
+58        </service>
+59
+60        <receiver
+60-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:41:9-50:20
+61            android:name="com.raf446.zetplayer.widget.ZetPlayerWidgetReceiver"
+61-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:42:13-59
+62            android:exported="true" >
+62-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:43:13-36
+63            <intent-filter>
+63-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:44:13-46:29
+64                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+64-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:45:17-84
+64-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:45:25-81
+65            </intent-filter>
+66
+67            <meta-data
+67-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:47:13-49:61
+68                android:name="android.appwidget.provider"
+68-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:48:17-58
+69                android:resource="@xml/media_widget_info" />
+69-->C:\ZetPLayer\app\src\main\AndroidManifest.xml:49:17-58
+70        </receiver>
+71
+72        <activity
+72-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:23:9-28:62
+73            android:name="androidx.glance.appwidget.action.ActionTrampolineActivity"
+73-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:24:13-85
+74            android:enabled="true"
+74-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:25:13-35
+75            android:excludeFromRecents="true"
+75-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:26:13-46
+76            android:exported="false"
+76-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:27:13-37
+77            android:theme="@android:style/Theme.NoDisplay" />
+77-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:28:13-59
+78        <activity
+78-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:29:9-36:81
+79            android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity"
+79-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:30:13-94
+80            android:enabled="true"
+80-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:31:13-35
+81            android:exported="false"
+81-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:32:13-37
+82            android:launchMode="singleInstance"
+82-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:33:13-48
+83            android:noHistory="true"
+83-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:34:13-37
+84            android:taskAffinity="androidx.glance.appwidget.ListAdapterCallbackTrampoline"
+84-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:35:13-91
+85            android:theme="@style/Widget.Glance.AppWidget.CallbackTrampoline" />
+85-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:36:13-78
+86
+87        <receiver
+87-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:38:9-41:40
+88            android:name="androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver"
+88-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:39:13-92
+89            android:enabled="true"
+89-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:40:13-35
+90            android:exported="false" />
+90-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:41:13-37
+91        <receiver
+91-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:42:9-45:40
+92            android:name="androidx.glance.appwidget.UnmanagedSessionReceiver"
+92-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:43:13-78
+93            android:enabled="true"
+93-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:44:13-35
+94            android:exported="false" />
+94-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:45:13-37
+95        <receiver
+95-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:46:9-53:20
+96            android:name="androidx.glance.appwidget.MyPackageReplacedReceiver"
+96-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:47:13-79
+97            android:enabled="true"
+97-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:48:13-35
+98            android:exported="false" >
+98-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:49:13-37
+99            <intent-filter>
+99-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:50:13-52:29
+100                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+100-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:51:17-84
+100-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:51:25-81
+101            </intent-filter>
+102        </receiver>
+103
+104        <service
+104-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:55:9-58:72
+105            android:name="androidx.glance.appwidget.GlanceRemoteViewsService"
+105-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:56:13-78
+106            android:exported="true"
+106-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:57:13-36
+107            android:permission="android.permission.BIND_REMOTEVIEWS" />
+107-->[androidx.glance:glance-appwidget:1.1.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\114e0a5d6820a8a3b4c562545f346a92\transformed\glance-appwidget-1.1.1\AndroidManifest.xml:58:13-69
+108
+109        <activity
+109-->[androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:23:9-25:39
+110            android:name="androidx.compose.ui.tooling.PreviewActivity"
+110-->[androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:24:13-71
+111            android:exported="true" />
+111-->[androidx.compose.ui:ui-tooling-android:1.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\022570765e93db660a13bb8592b2b455\transformed\ui-tooling\AndroidManifest.xml:25:13-36
+112
+113        <service
+113-->[androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:24:9-27:63
+114            android:name="androidx.core.widget.RemoteViewsCompatService"
+114-->[androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:25:13-73
+115            android:permission="android.permission.BIND_REMOTEVIEWS" />
+115-->[androidx.core:core-remoteviews:1.1.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8ab94e28dff5972e5e476b40f08a84fc\transformed\core-remoteviews-1.1.0\AndroidManifest.xml:26:13-69
+116
+117        <provider
+117-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:31:9-39:20
+118            android:name="androidx.startup.InitializationProvider"
+118-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:32:13-67
+119            android:authorities="com.raf446.zetplayer.androidx-startup"
+119-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:33:13-68
+120            android:exported="false" >
+120-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:34:13-37
+121            <meta-data
+121-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:36:13-38:52
+122                android:name="androidx.work.WorkManagerInitializer"
+122-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:37:17-68
+123                android:value="androidx.startup" />
+123-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:38:17-49
+124            <meta-data
+124-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+125                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+125-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+126                android:value="androidx.startup" />
+126-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\a289c0f256d1e9cca3f83c8e0afd42ba\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+127            <meta-data
+127-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:29:13-31:52
+128                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+128-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:30:17-78
+129                android:value="androidx.startup" />
+129-->[androidx.lifecycle:lifecycle-process:2.10.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\0b3528ecfdebbaa5031449c7c1e7aa76\transformed\lifecycle-process-2.10.0\AndroidManifest.xml:31:17-49
+130            <meta-data
+130-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:29:13-31:52
+131                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+131-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:30:17-85
+132                android:value="androidx.startup" />
+132-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:31:17-49
+133        </provider>
+134
+135        <service
+135-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:41:9-46:35
+136            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+136-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:42:13-88
+137            android:directBootAware="false"
+137-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:43:13-44
+138            android:enabled="@bool/enable_system_alarm_service_default"
+138-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:44:13-72
+139            android:exported="false" />
+139-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:45:13-37
+140        <service
+140-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:47:9-53:35
+141            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+141-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:48:13-84
+142            android:directBootAware="false"
+142-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:49:13-44
+143            android:enabled="@bool/enable_system_job_service_default"
+143-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:50:13-70
+144            android:exported="true"
+144-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:51:13-36
+145            android:permission="android.permission.BIND_JOB_SERVICE" />
+145-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:52:13-69
+146        <service
+146-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:54:9-59:35
+147            android:name="androidx.work.impl.foreground.SystemForegroundService"
+147-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:55:13-81
+148            android:directBootAware="false"
+148-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:56:13-44
+149            android:enabled="@bool/enable_system_foreground_service_default"
+149-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:57:13-77
+150            android:exported="false" />
+150-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:58:13-37
+151
+152        <receiver
+152-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:61:9-66:35
+153            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+153-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:62:13-88
+154            android:directBootAware="false"
+154-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:63:13-44
+155            android:enabled="true"
+155-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:64:13-35
+156            android:exported="false" />
+156-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:65:13-37
+157        <receiver
+157-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:67:9-77:20
+158            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+158-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:68:13-106
+159            android:directBootAware="false"
+159-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:69:13-44
+160            android:enabled="false"
+160-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:70:13-36
+161            android:exported="false" >
+161-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:71:13-37
+162            <intent-filter>
+162-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:73:13-76:29
+163                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+163-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:74:17-87
+163-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:74:25-84
+164                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+164-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:75:17-90
+164-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:75:25-87
+165            </intent-filter>
+166        </receiver>
+167        <receiver
+167-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:78:9-88:20
+168            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+168-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:79:13-104
+169            android:directBootAware="false"
+169-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:80:13-44
+170            android:enabled="false"
+170-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:81:13-36
+171            android:exported="false" >
+171-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:82:13-37
+172            <intent-filter>
+172-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:84:13-87:29
+173                <action android:name="android.intent.action.BATTERY_OKAY" />
+173-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:85:17-77
+173-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:85:25-74
+174                <action android:name="android.intent.action.BATTERY_LOW" />
+174-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:86:17-76
+174-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:86:25-73
+175            </intent-filter>
+176        </receiver>
+177        <receiver
+177-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:89:9-99:20
+178            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+178-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:90:13-104
+179            android:directBootAware="false"
+179-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:91:13-44
+180            android:enabled="false"
+180-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:92:13-36
+181            android:exported="false" >
+181-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:93:13-37
+182            <intent-filter>
+182-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:95:13-98:29
+183                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+183-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:96:17-83
+183-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:96:25-80
+184                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+184-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:97:17-82
+184-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:97:25-79
+185            </intent-filter>
+186        </receiver>
+187        <receiver
+187-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:100:9-109:20
+188            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+188-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:101:13-103
+189            android:directBootAware="false"
+189-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:102:13-44
+190            android:enabled="false"
+190-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:103:13-36
+191            android:exported="false" >
+191-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:104:13-37
+192            <intent-filter>
+192-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:106:13-108:29
+193                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+193-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:107:17-79
+193-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:107:25-76
+194            </intent-filter>
+195        </receiver>
+196        <receiver
+196-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:110:9-121:20
+197            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+197-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:111:13-88
+198            android:directBootAware="false"
+198-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:112:13-44
+199            android:enabled="false"
+199-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:113:13-36
+200            android:exported="false" >
+200-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:114:13-37
+201            <intent-filter>
+201-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:116:13-120:29
+202                <action android:name="android.intent.action.BOOT_COMPLETED" />
+202-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:117:17-79
+202-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:117:25-76
+203                <action android:name="android.intent.action.TIME_SET" />
+203-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:118:17-73
+203-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:118:25-70
+204                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+204-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:119:17-81
+204-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:119:25-78
+205            </intent-filter>
+206        </receiver>
+207        <receiver
+207-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:122:9-131:20
+208            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+208-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:123:13-99
+209            android:directBootAware="false"
+209-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:124:13-44
+210            android:enabled="@bool/enable_system_alarm_service_default"
+210-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:125:13-72
+211            android:exported="false" >
+211-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:126:13-37
+212            <intent-filter>
+212-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:128:13-130:29
+213                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+213-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:129:17-98
+213-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:129:25-95
+214            </intent-filter>
+215        </receiver>
+216        <receiver
+216-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:132:9-142:20
+217            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+217-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:133:13-78
+218            android:directBootAware="false"
+218-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:134:13-44
+219            android:enabled="true"
+219-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:135:13-35
+220            android:exported="true"
+220-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:136:13-36
+221            android:permission="android.permission.DUMP" >
+221-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:137:13-57
+222            <intent-filter>
+222-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:139:13-141:29
+223                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+223-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:140:17-88
+223-->[androidx.work:work-runtime:2.7.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\cff12a7eadf0f0b4af52785ad22faa2c\transformed\work-runtime-2.7.1\AndroidManifest.xml:140:25-85
+224            </intent-filter>
+225        </receiver>
+226
+227        <uses-library
+227-->[androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
+228            android:name="androidx.window.extensions"
+228-->[androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
+229            android:required="false" />
+229-->[androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
+230        <uses-library
+230-->[androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
+231            android:name="androidx.window.sidecar"
+231-->[androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
+232            android:required="false" />
+232-->[androidx.window:window:1.5.0] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\2e4ce3c4662ec94780091c812f4b8b4c\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
+233
+234        <service
+234-->[androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:24:9-28:63
+235            android:name="androidx.room.MultiInstanceInvalidationService"
+235-->[androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:25:13-74
+236            android:directBootAware="true"
+236-->[androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:26:13-43
+237            android:exported="false" />
+237-->[androidx.room:room-runtime-android:2.8.4] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\8f96e24164239513874cf47de31bc63d\transformed\room-runtime\AndroidManifest.xml:27:13-37
+238
+239        <receiver
+239-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:34:9-52:20
+240            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+240-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:35:13-76
+241            android:directBootAware="false"
+241-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:36:13-44
+242            android:enabled="true"
+242-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:37:13-35
+243            android:exported="true"
+243-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:38:13-36
+244            android:permission="android.permission.DUMP" >
+244-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:39:13-57
+245            <intent-filter>
+245-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:40:13-42:29
+246                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+246-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:41:17-91
+246-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:41:25-88
+247            </intent-filter>
+248            <intent-filter>
+248-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:43:13-45:29
+249                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+249-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:44:17-85
+249-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:44:25-82
+250            </intent-filter>
+251            <intent-filter>
+251-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:46:13-48:29
+252                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+252-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:47:17-88
+252-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:47:25-85
+253            </intent-filter>
+254            <intent-filter>
+254-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:49:13-51:29
+255                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+255-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:50:17-95
+255-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\Aspire Lite 15\.gradle\caches\8.13\transforms\e3c0e845dbcc323d97eb113ad94cdbab\transformed\profileinstaller-1.4.1\AndroidManifest.xml:50:25-92
+256            </intent-filter>
+257        </receiver>
+258    </application>
+259
+260</manifest>

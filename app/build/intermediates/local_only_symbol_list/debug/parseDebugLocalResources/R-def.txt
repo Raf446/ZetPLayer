@@ -1,0 +1,6 @@
+R_DEF: Internal format may change without notice
+local
+string app_name
+string widget_description
+xml media_widget_info
+xml zetplayer_widget_info

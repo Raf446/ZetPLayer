@@ -1,6 +1,7 @@
 package com.raf446.zetplayer.data.model
 
 import android.net.Uri
+import java.util.Locale
 
 data class MediaItemLocal(
     val id: Long,
@@ -14,11 +15,7 @@ data class MediaItemLocal(
     val formatLabel: String,
     val bitrate: Int?,
     val sampleRate: Int?,
-    val resolution: String?,
     val folderPath: String,
-    val isVideo: Boolean,
-    val hasSubtitle: Boolean,
-    val subtitleUri: Uri?,
     val bitsPerSample: Int? = null
 )
 
@@ -43,7 +40,7 @@ data class LocalMediaIndex(
                 value /= 1_000
                 unit++
             }
-            val amount = if (unit == 0) value.toLong().toString() else String.format(java.util.Locale.getDefault(), "%.1f", value)
+            val amount = if (unit == 0) value.toLong().toString() else String.format(Locale.getDefault(), "%.1f", value)
             return "$amount ${units[unit]} Lokal"
         }
 }

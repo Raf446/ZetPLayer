@@ -3,22 +3,24 @@ package com.raf446.zetplayer.ui.components
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.raf446.zetplayer.theme.ZetColors
 import kotlin.math.abs
 import kotlin.math.sin
 
@@ -26,7 +28,7 @@ import kotlin.math.sin
 fun WaveformSeekBar(
     positionMs: Long,
     durationMs: Long,
-    accent: Color,
+    accent: Color = ZetColors.Accent,
     onSeek: (Long) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -37,7 +39,7 @@ fun WaveformSeekBar(
 
     Column(modifier) {
         Canvas(
-            Modifier.fillMaxWidth().height(54.dp)
+            Modifier.fillMaxWidth().height(52.dp)
                 .pointerInput(durationMs) {
                     detectTapGestures { offset -> seekAt(offset.x, size.width.toFloat()) }
                 }
@@ -61,17 +63,30 @@ fun WaveformSeekBar(
                 val height = size.height * (0.19f + wave * 0.61f)
                 val x = index * (barWidth + gap)
                 drawLine(
-                    color = if (index < playedCount) accent else Color(0xFF48515E),
+                    color = if (index < playedCount) accent else ZetColors.Border,
                     start = Offset(x, centerY - height / 2f),
                     end = Offset(x, centerY + height / 2f),
                     strokeWidth = barWidth,
-                    cap = androidx.compose.ui.graphics.StrokeCap.Round
+                    cap = StrokeCap.Round
                 )
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 1.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Text(formatClock(positionMs), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Medium)
-            Text(formatClock(durationMs), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(
+            Modifier.fillMaxWidth().padding(top = 2.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = formatClock(positionMs),
+                style = MaterialTheme.typography.labelSmall,
+                color = ZetColors.TextSecondary,
+                fontWeight = FontWeight.Medium
+            )
+            Text(
+                text = formatClock(durationMs),
+                style = MaterialTheme.typography.labelSmall,
+                color = ZetColors.TextSecondary
+            )
         }
     }
 }
