@@ -1,27 +1,39 @@
 # ZetPlayer
 
-**ZetPlayer** (`com.raf446.zetplayer`) is a lightweight, audio-focused Android music player built with **Kotlin**, **Jetpack Compose**, **Media3 / ExoPlayer**, and a **Metrolist-inspired Material 3 Dynamic Album Theme**.
+**ZetPlayer** (`com.raf446.zetplayer`) is an audio-focused local music player for Android built with **Kotlin**, **Jetpack Compose**, **Media3 / ExoPlayer**, and a **Metrolist-inspired Material 3 Expressive Cover-Gradient UI**.
 
 ---
 
 ## Key Features
 
-- **Audio-Only Local Library & Folder Browsing**
-  - Fast `MediaStore.Audio` discovery supporting `MP3`, `FLAC`, `WAV`, `AAC`, `M4A`, `OGG`, and `OPUS` with format, bitrate, bit-depth, and sample-rate inspection.
-  - Hierarchical local directory browser (`Folder`), instant search across title/artist/album/path, one-tap **Shuffle All** (`Putar Acak`), favorites, and local playlists persisted in Room.
-- **Metrolist-Inspired Dynamic Album Theme**
-  - Extracts dominant, vibrant, and muted swatches from embedded album artwork off the main thread (`Dispatchers.Default`) via AndroidX `Palette`, cached per track URI.
-  - Generates a cohesive HSL-clamped **Material 3 Dark `ColorScheme`** (stepped dark tinted surfaces, pastel accents, luminance-verified text contrast, and a warm charcoal/taupe fallback when artwork is absent) with smooth 550 ms color transitions.
-- **Swipeable Expandable Player Sheet**
-  - Floating tonal Mini-Player anchored above the Bottom Navigation Bar that smoothly expands upward into a full-bleed `NowPlayingScreen` via spring physics or vertical swipe gestures—with zero duplicate mini-player or bottom navigation chrome when expanded.
-  - Morphing pill Play/Pause button, responsive scrubbable seekbar with live timestamp preview, built-in 5-band Equalizer, queue sheet, and technical file info sheet.
-- **Immersive Online Synced Lyrics + Offline Room Cache**
-  - Automatic LRC synced lyrics fetching on `Dispatchers.IO` powered by **NetEase Cloud Music** as primary source, with automatic fallback to **Kugou** and **lyrics.ovh**, plus support for local `.lrc` sidecar files and embedded ID3/Vorbis lyrics.
-  - Fetched lyrics are cached per track in Room (`cached_lyrics`) for instant loading and full offline availability after the first fetch.
-  - Expressive Metrolist-style lyrics view featuring active-line scale/alpha animation, top/bottom vertical edge fading, tap-to-seek, manual-scroll pause with floating `"Sinkronkan"` snap pill, millisecond offset tuning, and editable title/artist search (`"Cari Lirik"`).
-- **Glance Home Screen Widget & Background Playback**
-  - Foreground `MediaSessionService` with audio-focus management, noisy-headphone auto-pause, Android 13+ system media controls, and a responsive Jetpack Glance home screen widget synced to the active track's tonal palette.
-  - Adaptive vector launcher icon (`ic_launcher` / `ic_launcher_round`) with Android 13+ monochrome themed icon support.
+- **Dynamic Cover-Gradient Theme Engine (3 Modes)**
+  - Samples full-cover and lower-cover swatches from embedded album artwork off the main thread (`Dispatchers.Default`) via AndroidX `Palette`, cached per track URI.
+  - Drives three user-selectable theme modes persisted in DataStore Preferences with smooth 550 ms color transitions:
+    1. **Cover-Gradient Dark** (`Gradien Sampul Gelap`, default): cover-derived multi-stop player gradients, horizontal mini-player gradient, and ambient top wash over dark tonal Material 3 surfaces.
+    2. **Pure Black AMOLED** (`Hitam Pekat AMOLED`): `#000000` ground surfaces paired with cover-extracted accents and lower player melt.
+    3. **Cover-Tonal Light** (`Tonal Sampul Terang`): high-contrast cover-tinted light surfaces for daytime browsing while keeping the full-bleed player dark-melted.
+
+- **Metrolist Full-Bleed Player & Live Lyric Snippet**
+  - Edge-to-edge upper album artwork (`NowPlayingScreen`) that melts smoothly into the active track's lower cover gradient, with floating top controls and an icon-only split mode toggle (`Artwork` | `Inline Lyrics`).
+  - **1-line live synced lyric snippet** positioned directly above the song title with animated line transitions and one-tap jump into inline lyrics.
+  - **Android 16 Material 3 Expressive Split-Gap Slider** featuring a thick 14 dp rounded track, tall 32 dp vertical bar thumb with side gaps, and right end-stop dot.
+  - Borderless sculpted white transport icons (`Previous`, `Play/Pause`, `Next`), connected Material 3 split-button (`Share` | `Favorite`), and a **5-button Connected Segmented Bottom Dock** (`Queue`, `Sleep Timer`, `Shuffle`, `Inline Lyrics`, `Repeat`) paired with a detached `More` button (`5-Band Equalizer`, `Fullscreen Lyrics`, `Technical File Info`).
+
+- **Floating Capsule Navigation & Circular-Ring Mini-Player**
+  - Floating tonal `Pustaka | Folder` capsule bar accompanied by a detached circular `Search` button that filters tracks, artists, albums, formats, and directories in real time.
+  - Swipeable capsule Mini-Player with horizontal cover-gradient fill, circular album artwork encircled by a live circular progress ring arc, and three circular tactile transport controls (`Previous`, `Play/Pause`, `Next`).
+
+- **Expressive Local Library & Directory Browser**
+  - Fast `MediaStore.Audio` scanner supporting `MP3`, `FLAC`, `WAV`, `AAC`, `M4A`, `OGG`, and `OPUS` with format, bitrate, bit-depth, and sample-rate inspection.
+  - **Speed Dial** (`Pintasan cepat` 3x2 square artwork grid), **Automatic Collection Cover Tiles** (`Disukai`, `Putar acak`, `Hi-Res FLAC`, `Folder lokal`), and category chips (`Semua`, `Artis`, `Album`, `Hi-Res Lossless`, `Disukai`, `Playlist`).
+  - Hierarchical local directory explorer (`FolderScreen`) with cover-gradient summary banner, real sorting (`Nama`, `Ukuran`, `Jumlah`), and `Grid` / `List` layout toggle.
+
+- **Inline & Fullscreen Synced Lyrics + Offline Room Cache**
+  - Automatic LRC synced lyrics fetching on `Dispatchers.IO` powered by **NetEase Cloud Music** first, with automatic fallback to **Kugou** and **lyrics.ovh**, plus support for local `.lrc` files and embedded ID3/Vorbis lyrics.
+  - Cached per track in Room (`cached_lyrics`) for instant offline loading, tap-line-to-seek, manual-scroll pause with floating `"Sinkronkan"` snap pill, millisecond offset adjustment (`-0.2s` / `+0.2s`), and manual title/artist search.
+
+- **Glance Home Screen Widgets & Background Playback**
+  - Foreground `MediaSessionService` with audio-focus handling, headphone-disconnect auto-pause, Android 13+ system media controls, and responsive Jetpack Glance widgets (`4x1` & `4x2`) synced to the active track's tonal palette.
 
 ---
 
@@ -29,9 +41,9 @@
 
 | Layer | Technology |
 | :--- | :--- |
-| **Language & UI** | Kotlin 2.2, Jetpack Compose (BOM `2025.12.01`), Material 3 |
-| **Audio Engine** | AndroidX Media3 (`ExoPlayer` + `MediaSessionService` `1.9.0`), Android `Equalizer` |
-| **Dynamic Color** | AndroidX `Palette` + HSL tonal mapping (`DynamicAlbumTheme`) |
+| **Language & UI** | Kotlin 2.2, Jetpack Compose (BOM `2025.12.01`), Material 3 Expressive |
+| **Audio Engine** | AndroidX Media3 (`ExoPlayer` + `MediaSessionService` `1.9.0`), Android 5-Band `Equalizer` |
+| **Dynamic Color** | AndroidX `Palette` + Multi-Region Cover-Gradient & HSL Tonal Mapping (`DynamicAlbumTheme`) |
 | **Persistence** | AndroidX Room `2.8.4` (KSP) & DataStore Preferences |
 | **Home Widget** | Jetpack Glance AppWidget `1.1.1` |
 | **Concurrency** | Kotlin Coroutines & `StateFlow` |
@@ -47,14 +59,14 @@ com.raf446.zetplayer
 │   ├── repository/   # MediaRepository combining MediaStore, online/cached lyrics, and Room
 │   └── scanner/      # LocalMediaScanner (MediaStore.Audio discovery)
 ├── player            # PlaybackService (MediaSessionService), PlayerController, SafeEqualizer
-├── theme             # DynamicAlbumTheme (Palette extraction & Material 3 dark tonal ColorScheme)
+├── theme             # DynamicAlbumTheme (Cover-gradient extraction, Dark / AMOLED / Light schemes)
 ├── ui
-│   ├── components/   # MiniPlayerBar, ZetBottomNavigationBar, MediaThumbnail, WaveformSeekBar
-│   ├── folder/       # FolderScreen hierarchical audio directory browser
-│   ├── library/      # LibraryScreen (quick cards, filters, search, audio/playlist lists)
-│   ├── lyrics/       # Immersive synced LyricsScreen
-│   ├── main/         # MainActivity & expandable swipeable player sheet host
-│   └── player/       # Metrolist-style NowPlayingScreen, Queue, Equalizer & FileInfo sheets
+│   ├── components/   # Circular-ring MiniPlayerBar, Floating Capsule Nav + Search FAB, ExpressivePlayerSeekBar
+│   ├── folder/       # FolderScreen directory browser with sort & grid/list modes
+│   ├── library/      # LibraryScreen (Speed Dial, Collection Cover Tiles, Artist/Album/FLAC views)
+│   ├── lyrics/       # Fullscreen synced LyricsScreen with offset tuning & LRC picker
+│   ├── main/         # MainActivity & swipeable expandable full-bleed player sheet host
+│   └── player/       # Full-bleed NowPlayingScreen, live lyric snippet, Sleep Timer, Queue, EQ & FileInfo sheets
 └── widget            # Glance MediaPlayerWidget, state snapshotter, and transport ActionCallbacks
 ```
 
@@ -67,7 +79,7 @@ com.raf446.zetplayer
 - **JDK 17+**
 - **Gradle 8.13+**
 - **Android SDK** with `compileSdk = 36` (`targetSdk = 35`, `minSdk = 23`)
-- Connected Android device or emulator (e.g., `ZetPlayerEmu`)
+- Connected Android device or emulator
 
 ### Commands
 

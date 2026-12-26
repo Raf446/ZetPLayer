@@ -23,21 +23,29 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+/**
+ * Android 16 / Metrolist Material 3 Expressive Thick Split-Gap Slider
+ * with tall vertical rounded bar thumb and right end-stop dot.
+ */
 @Composable
-fun WaveformSeekBar(
+fun ExpressivePlayerSeekBar(
     positionMs: Long,
     durationMs: Long,
-    accent: Color = MaterialTheme.colorScheme.primary,
     onSeek: (Long) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    activeColor: Color = Color.White,
+    inactiveColor: Color = Color.White.copy(alpha = 0.24f),
+    timeColor: Color = Color.White.copy(alpha = 0.82f)
 ) {
-    val scheme = MaterialTheme.colorScheme
     val liveProgress = if (durationMs > 0L) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
 
     var isScrubbing by remember { mutableStateOf(false) }
@@ -51,24 +59,25 @@ fun WaveformSeekBar(
     }
 
     val trackHeight by animateDpAsState(
-        targetValue = if (isScrubbing) 7.dp else 4.5.dp,
-        animationSpec = tween(150),
-        label = "seekTrackHeight"
+        targetValue = if (isScrubbing) 16.dp else 14.dp,
+        animationSpec = tween(140),
+        label = "expressiveTrackHeight"
     )
-    val thumbRadius by animateDpAsState(
-        targetValue = if (isScrubbing) 8.5.dp else 6.5.dp,
-        animationSpec = tween(150),
-        label = "seekThumbRadius"
+    val thumbHeight by animateDpAsState(
+        targetValue = if (isScrubbing) 36.dp else 32.dp,
+        animationSpec = tween(140),
+        label = "expressiveThumbHeight"
     )
 
-    val inactiveColor = scheme.surfaceContainerHighest
-    val thumbHaloColor = accent.copy(alpha = 0.22f)
+    val tabularLabelStyle: TextStyle = MaterialTheme.typography.labelMedium.copy(
+        fontFeatureSettings = "tnum"
+    )
 
     Column(modifier) {
         Canvas(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(32.dp)
+                .height(44.dp)
                 .pointerInput(durationMs) {
                     detectTapGestures { offset ->
                         if (durationMs > 0L && size.width > 0) {
@@ -103,47 +112,79 @@ fun WaveformSeekBar(
                     )
                 }
         ) {
-            val strokePx = trackHeight.toPx()
-            val radiusPx = thumbRadius.toPx()
-            val usableWidth = (size.width - radiusPx * 2f).coerceAtLeast(1f)
-            val startX = radiusPx
+            val tHeightPx = trackHeight.toPx()
+            val outerR = CornerRadius(tHeightPx / 2f, tHeightPx / 2f)
+            val innerR = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+            val thumbW = 4.5.dp.toPx()
+            val thumbH = thumbHeight.toPx()
+            val gapPx = 6.5.dp.toPx()
+
+            val padX = thumbW / 2f + 1.dp.toPx()
+            val usableWidth = (size.width - padX * 2f).coerceAtLeast(1f)
             val centerY = size.height / 2f
-            val activeEndX = startX + usableWidth * displayedProgress
-            val corner = CornerRadius(strokePx / 2f, strokePx / 2f)
+            val trackTop = centerY - tHeightPx / 2f
+            val thumbX = padX + usableWidth * displayedProgress
 
-            // Inactive background track
+            // 1. Left active track segment (stops gapPx before vertical bar thumb)
+            val leftEnd = (thumbX - gapPx).coerceAtLeast(padX)
+            val leftWidth = leftEnd - padX
+            if (leftWidth > 1.5f) {
+                val path = Path().apply {
+                    addRoundRect(
+                        RoundRect(
+                            left = padX,
+                            top = trackTop,
+                            right = leftEnd,
+                            bottom = trackTop + tHeightPx,
+                            topLeftCornerRadius = outerR,
+                            bottomLeftCornerRadius = outerR,
+                            topRightCornerRadius = innerR,
+                            bottomRightCornerRadius = innerR
+                        )
+                    )
+                }
+                drawPath(path, color = activeColor)
+            }
+
+            // 2. Right inactive track segment (starts gapPx after vertical bar thumb)
+            val rightStart = (thumbX + gapPx).coerceAtMost(size.width - padX)
+            val rightEnd = size.width - padX
+            val rightWidth = rightEnd - rightStart
+            if (rightWidth > 1.5f) {
+                val path = Path().apply {
+                    addRoundRect(
+                        RoundRect(
+                            left = rightStart,
+                            top = trackTop,
+                            right = rightEnd,
+                            bottom = trackTop + tHeightPx,
+                            topLeftCornerRadius = innerR,
+                            bottomLeftCornerRadius = innerR,
+                            topRightCornerRadius = outerR,
+                            bottomRightCornerRadius = outerR
+                        )
+                    )
+                }
+                drawPath(path, color = inactiveColor)
+
+                // End-stop white dot inside right end of inactive track
+                val dotRadius = 2.dp.toPx()
+                val dotX = rightEnd - 7.dp.toPx()
+                if (dotX > rightStart + dotRadius * 2f) {
+                    drawCircle(
+                        color = activeColor.copy(alpha = 0.88f),
+                        radius = dotRadius,
+                        center = Offset(dotX, centerY)
+                    )
+                }
+            }
+
+            // 3. Tall vertical white pill thumb
             drawRoundRect(
-                color = inactiveColor,
-                topLeft = Offset(startX, centerY - strokePx / 2f),
-                size = Size(usableWidth, strokePx),
-                cornerRadius = corner
-            )
-
-            // Active progress track
-            val activeWidth = (activeEndX - startX).coerceAtLeast(0f)
-            if (activeWidth > 0f) {
-                drawRoundRect(
-                    color = accent,
-                    topLeft = Offset(startX, centerY - strokePx / 2f),
-                    size = Size(activeWidth, strokePx),
-                    cornerRadius = corner
-                )
-            }
-
-            // Subtle thumb halo while scrubbing
-            if (isScrubbing) {
-                drawCircle(
-                    color = thumbHaloColor,
-                    radius = radiusPx * 1.85f,
-                    center = Offset(activeEndX, centerY)
-                )
-            }
-
-            // Thumb
-            drawCircle(
-                color = accent,
-                radius = radiusPx,
-                center = Offset(activeEndX, centerY)
+                color = activeColor,
+                topLeft = Offset(thumbX - thumbW / 2f, centerY - thumbH / 2f),
+                size = Size(thumbW, thumbH),
+                cornerRadius = CornerRadius(thumbW / 2f, thumbW / 2f)
             )
         }
 
@@ -156,17 +197,37 @@ fun WaveformSeekBar(
         ) {
             Text(
                 text = formatClock(displayedPositionMs),
-                style = MaterialTheme.typography.labelSmall,
-                color = if (isScrubbing) scheme.primary else scheme.onSurfaceVariant,
-                fontWeight = FontWeight.Medium
+                style = tabularLabelStyle,
+                color = if (isScrubbing) activeColor else timeColor,
+                fontWeight = FontWeight.SemiBold
             )
             Text(
                 text = formatClock(durationMs),
-                style = MaterialTheme.typography.labelSmall,
-                color = scheme.onSurfaceVariant
+                style = tabularLabelStyle,
+                color = timeColor,
+                fontWeight = FontWeight.SemiBold
             )
         }
     }
+}
+
+@Composable
+fun WaveformSeekBar(
+    positionMs: Long,
+    durationMs: Long,
+    accent: Color = MaterialTheme.colorScheme.primary,
+    onSeek: (Long) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    ExpressivePlayerSeekBar(
+        positionMs = positionMs,
+        durationMs = durationMs,
+        onSeek = onSeek,
+        modifier = modifier,
+        activeColor = accent,
+        inactiveColor = accent.copy(alpha = 0.24f),
+        timeColor = MaterialTheme.colorScheme.onSurfaceVariant
+    )
 }
 
 private fun formatClock(timeMs: Long): String {

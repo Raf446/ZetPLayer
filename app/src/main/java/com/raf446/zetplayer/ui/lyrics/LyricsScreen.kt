@@ -102,8 +102,8 @@ import androidx.compose.ui.unit.sp
 import com.raf446.zetplayer.data.model.LyricLine
 import com.raf446.zetplayer.data.model.MediaItemLocal
 import com.raf446.zetplayer.theme.DynamicAlbumColors
+import com.raf446.zetplayer.ui.components.ExpressivePlayerSeekBar
 import com.raf446.zetplayer.ui.components.MediaThumbnail
-import com.raf446.zetplayer.ui.components.WaveformSeekBar
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -201,9 +201,9 @@ fun LyricsScreen(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        scheme.surfaceContainerHigh,
-                        scheme.surface,
-                        scheme.background
+                        accent.coverGradTop,
+                        accent.coverGradMid,
+                        accent.coverGradDeep
                     )
                 )
             )
@@ -314,6 +314,7 @@ fun LyricsScreen(
                                     line = line,
                                     isSynced = isSynced,
                                     isActive = isSynced && index == activeLyricIndex,
+                                    dimColor = accent.playerLyricsDim,
                                     onClick = {
                                         if (isSynced && line.timeMs >= 0L) {
                                             manualScrollActive = false
@@ -441,7 +442,7 @@ private fun LyricsTopBar(
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                 contentDescription = "Kembali ke pemutar",
-                tint = scheme.onSurface
+                tint = Color.White
             )
         }
 
@@ -455,15 +456,15 @@ private fun LyricsTopBar(
             Text(
                 text = track.title,
                 style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = scheme.onSurface,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
                 maxLines = 1,
                 modifier = Modifier.basicMarquee()
             )
             val subtitle = buildString {
                 append(track.artist ?: "Artis tidak dikenal")
                 if (hasLyrics) {
-                    append(" • ")
+                    append(" · ")
                     append(sourceLabel)
                     if (isSynced) append(" (Sinkron)")
                 }
@@ -471,7 +472,7 @@ private fun LyricsTopBar(
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.labelSmall,
-                color = scheme.onSurfaceVariant,
+                color = Color.White.copy(alpha = 0.78f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -481,7 +482,7 @@ private fun LyricsTopBar(
             Icon(
                 imageVector = Icons.Rounded.Search,
                 contentDescription = "Cari Lirik",
-                tint = scheme.onSurface
+                tint = Color.White
             )
         }
 
@@ -490,7 +491,7 @@ private fun LyricsTopBar(
                 Icon(
                     imageVector = Icons.Rounded.MoreVert,
                     contentDescription = "Opsi lirik",
-                    tint = scheme.onSurface
+                    tint = Color.White
                 )
             }
             DropdownMenu(
@@ -600,25 +601,14 @@ private fun ExpressiveLyricLine(
     line: LyricLine,
     isSynced: Boolean,
     isActive: Boolean,
+    dimColor: Color,
     onClick: () -> Unit
 ) {
-    val scheme = MaterialTheme.colorScheme
-    val targetScale = if (isSynced && isActive) 1.06f else 1.0f
-    val targetAlpha = when {
-        !isSynced -> 0.88f
-        isActive -> 1.0f
-        else -> 0.36f
-    }
-
+    val targetScale = if (isSynced && isActive) 1.05f else 1.0f
     val scale by animateFloatAsState(
         targetValue = targetScale,
-        animationSpec = tween(durationMillis = 280, easing = FastOutSlowInEasing),
-        label = "lyricScale"
-    )
-    val alpha by animateFloatAsState(
-        targetValue = targetAlpha,
         animationSpec = tween(durationMillis = 260, easing = FastOutSlowInEasing),
-        label = "lyricAlpha"
+        label = "lyricScale"
     )
 
     Box(
@@ -638,15 +628,14 @@ private fun ExpressiveLyricLine(
         Text(
             text = line.text,
             style = MaterialTheme.typography.headlineSmall.copy(
-                fontSize = 23.sp,
-                lineHeight = 31.sp
+                fontSize = if (!isSynced || isActive) 24.sp else 19.sp,
+                lineHeight = 32.sp
             ),
-            fontWeight = if (!isSynced || isActive) FontWeight.Bold else FontWeight.SemiBold,
-            color = scheme.onSurface,
+            fontWeight = if (!isSynced || isActive) FontWeight.ExtraBold else FontWeight.Bold,
+            color = if (!isSynced || isActive) Color.White else dimColor,
             modifier = Modifier.graphicsLayer {
                 scaleX = scale
                 scaleY = scale
-                this.alpha = alpha
                 transformOrigin = TransformOrigin(0f, 0.5f)
             }
         )
@@ -676,8 +665,8 @@ private fun LyricsLoadingSkeleton(modifier: Modifier = Modifier) {
         Text(
             text = "Mencari lirik sinkron...",
             style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Medium,
-            color = scheme.primary
+            fontWeight = FontWeight.Bold,
+            color = Color.White
         )
         lineWidths.forEachIndexed { idx, fraction ->
             Box(
@@ -685,7 +674,7 @@ private fun LyricsLoadingSkeleton(modifier: Modifier = Modifier) {
                     .fillMaxWidth(fraction)
                     .height(if (idx == 1) 28.dp else 22.dp)
                     .clip(RoundedCornerShape(9.dp))
-                    .background(scheme.onSurface.copy(alpha = pulseAlpha * if (idx == 1) 1f else 0.72f))
+                    .background(Color.White.copy(alpha = pulseAlpha * if (idx == 1) 1f else 0.72f))
             )
         }
     }
@@ -722,12 +711,12 @@ private fun LyricsEmptyState(
             text = "Lirik belum ditemukan",
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
-            color = scheme.onBackground
+            color = Color.White
         )
         Text(
             text = "Sesuaikan judul atau artis jika metadata berkas kurang rapi, muat ulang dari NetEase/Kugou, atau pilih berkas .lrc lokal.",
             style = MaterialTheme.typography.bodySmall,
-            color = scheme.onSurfaceVariant,
+            color = Color.White.copy(alpha = 0.80f),
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 6.dp)
         )
@@ -737,27 +726,27 @@ private fun LyricsEmptyState(
                 onClick = onOpenSearch,
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = scheme.primary,
-                    contentColor = scheme.onPrimary
+                    containerColor = Color.White,
+                    contentColor = Color(0xFF141418)
                 )
             ) {
                 Icon(Icons.Rounded.Search, null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Cari Lirik", fontWeight = FontWeight.SemiBold)
+                Text("Cari Lirik", fontWeight = FontWeight.Bold)
             }
             OutlinedButton(
                 onClick = onReload,
                 shape = RoundedCornerShape(14.dp),
-                border = BorderStroke(1.dp, scheme.outlineVariant)
+                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
             ) {
-                Icon(Icons.Rounded.Refresh, null, modifier = Modifier.size(18.dp), tint = scheme.onSurface)
+                Icon(Icons.Rounded.Refresh, null, modifier = Modifier.size(18.dp), tint = Color.White)
                 Spacer(Modifier.width(6.dp))
-                Text("Muat Ulang", color = scheme.onSurface)
+                Text("Muat Ulang", color = Color.White)
             }
         }
         Spacer(Modifier.height(8.dp))
         TextButton(onClick = onPickLocalLrc) {
-            Text("Pilih berkas .LRC dari perangkat", color = scheme.primary)
+            Text("Pilih berkas .LRC dari perangkat", color = Color.White.copy(alpha = 0.9f))
         }
     }
 }
@@ -787,11 +776,13 @@ private fun LyricsBottomTransportBar(
             .fillMaxWidth()
             .padding(horizontal = 24.dp, vertical = 10.dp)
     ) {
-        WaveformSeekBar(
+        ExpressivePlayerSeekBar(
             positionMs = positionMs,
             durationMs = durationMs,
-            accent = scheme.primary,
             onSeek = onSeek,
+            activeColor = Color.White,
+            inactiveColor = Color.White.copy(alpha = 0.24f),
+            timeColor = Color.White.copy(alpha = 0.82f),
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(8.dp))
@@ -802,56 +793,56 @@ private fun LyricsBottomTransportBar(
         ) {
             FilledTonalIconButton(
                 onClick = onPrevious,
-                modifier = Modifier.size(44.dp),
+                modifier = Modifier.size(46.dp),
                 shape = CircleShape,
                 colors = IconButtonDefaults.filledTonalIconButtonColors(
-                    containerColor = scheme.surfaceContainerHigh,
-                    contentColor = scheme.onSurface
+                    containerColor = Color.White.copy(alpha = 0.14f),
+                    contentColor = Color.White
                 )
             ) {
                 Icon(
                     imageVector = Icons.Rounded.SkipPrevious,
                     contentDescription = "Sebelumnya",
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.size(25.dp)
                 )
             }
 
-            Spacer(Modifier.width(20.dp))
+            Spacer(Modifier.width(24.dp))
 
             Button(
                 onClick = onTogglePlay,
                 modifier = Modifier
-                    .width(74.dp)
-                    .height(48.dp),
+                    .width(78.dp)
+                    .height(50.dp),
                 shape = RoundedCornerShape(playPillCorner),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = scheme.primary,
-                    contentColor = scheme.onPrimary
+                    containerColor = Color.White,
+                    contentColor = Color(0xFF141418)
                 ),
                 contentPadding = PaddingValues(0.dp)
             ) {
                 Icon(
                     imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                     contentDescription = if (isPlaying) "Jeda" else "Putar",
-                    modifier = Modifier.size(26.dp)
+                    modifier = Modifier.size(28.dp)
                 )
             }
 
-            Spacer(Modifier.width(20.dp))
+            Spacer(Modifier.width(24.dp))
 
             FilledTonalIconButton(
                 onClick = onNext,
-                modifier = Modifier.size(44.dp),
+                modifier = Modifier.size(46.dp),
                 shape = CircleShape,
                 colors = IconButtonDefaults.filledTonalIconButtonColors(
-                    containerColor = scheme.surfaceContainerHigh,
-                    contentColor = scheme.onSurface
+                    containerColor = Color.White.copy(alpha = 0.14f),
+                    contentColor = Color.White
                 )
             ) {
                 Icon(
                     imageVector = Icons.Rounded.SkipNext,
                     contentDescription = "Berikutnya",
-                    modifier = Modifier.size(24.dp)
+                    modifier = Modifier.size(25.dp)
                 )
             }
         }

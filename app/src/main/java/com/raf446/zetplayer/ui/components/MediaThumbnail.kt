@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -34,7 +35,9 @@ import kotlinx.coroutines.withContext
 fun MediaThumbnail(
     item: MediaItemLocal,
     modifier: Modifier = Modifier,
-    size: Dp = 52.dp
+    size: Dp = 52.dp,
+    shape: Shape? = null,
+    showBorder: Boolean = true
 ) {
     val context = LocalContext.current
     val targetPx = if (size >= 180.dp) 768 else 256
@@ -46,16 +49,18 @@ fun MediaThumbnail(
         }
     }
 
-    val radius = if (size >= 180.dp) 24.dp else 14.dp
-    val shape = RoundedCornerShape(radius)
+    val resolvedShape = shape ?: RoundedCornerShape(if (size >= 180.dp) 24.dp else 14.dp)
     val scheme = MaterialTheme.colorScheme
 
     Box(
         modifier = modifier
             .size(size)
-            .clip(shape)
+            .clip(resolvedShape)
             .background(scheme.surfaceContainerHigh)
-            .border(1.dp, scheme.outlineVariant.copy(alpha = 0.7f), shape),
+            .then(
+                if (showBorder) Modifier.border(1.dp, scheme.outlineVariant.copy(alpha = 0.65f), resolvedShape)
+                else Modifier
+            ),
         contentAlignment = Alignment.Center
     ) {
         val bitmap = artwork
@@ -71,7 +76,7 @@ fun MediaThumbnail(
                 imageVector = Icons.Rounded.MusicNote,
                 contentDescription = null,
                 tint = scheme.primary.copy(alpha = 0.9f),
-                modifier = Modifier.size(size * 0.36f)
+                modifier = Modifier.size(size * 0.38f)
             )
         }
     }

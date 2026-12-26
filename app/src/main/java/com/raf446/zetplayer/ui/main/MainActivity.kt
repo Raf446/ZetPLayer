@@ -33,7 +33,7 @@ import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -47,6 +47,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -64,6 +65,9 @@ import com.raf446.zetplayer.data.repository.MediaRepository
 import com.raf446.zetplayer.data.scanner.LocalMediaScanner
 import com.raf446.zetplayer.player.PlayerController
 import com.raf446.zetplayer.theme.DynamicAlbumTheme
+import com.raf446.zetplayer.theme.ZetThemeMode
+import com.raf446.zetplayer.theme.observeThemeMode
+import com.raf446.zetplayer.theme.saveThemeMode
 import com.raf446.zetplayer.ui.components.MainTab
 import com.raf446.zetplayer.ui.components.MiniPlayerBar
 import com.raf446.zetplayer.ui.components.ZetBottomNavigationBar
@@ -91,7 +95,19 @@ class MainActivity : ComponentActivity() {
         if (intent?.getBooleanExtra(EXTRA_OPEN_NOW_PLAYING, false) == true) {
             widgetNavigationRequests.value++
         }
-        setContent { ZetPlayerMain(widgetNavigationRequests.asStateFlow()) }
+        setContent {
+            ZetPlayerMain(
+                widgetNavigationRequests = widgetNavigationRequests.asStateFlow(),
+                onUpdateSystemBars = { useLightIcons ->
+                    val style = if (useLightIcons) {
+                        SystemBarStyle.dark(Color.Transparent.toArgb())
+                    } else {
+                        SystemBarStyle.light(Color.Transparent.toArgb(), Color.Transparent.toArgb())
+                    }
+                    enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                }
+            )
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -109,7 +125,10 @@ class MainActivity : ComponentActivity() {
 
 @UnstableApi
 @Composable
-private fun ZetPlayerMain(widgetNavigationRequests: StateFlow<Int>) {
+private fun ZetPlayerMain(
+    widgetNavigationRequests: StateFlow<Int>,
+    onUpdateSystemBars: (useLightIcons: Boolean) -> Unit
+) {
     val context = LocalContext.current
     val scanner = remember { LocalMediaScanner(context) }
     val database = remember { ZetPlayerDatabase.getInstance(context) }
@@ -127,11 +146,16 @@ private fun ZetPlayerMain(widgetNavigationRequests: StateFlow<Int>) {
     val coroutineScope = rememberCoroutineScope()
     val widgetRequest by widgetNavigationRequests.collectAsState()
 
+    val themeModeFlow = remember(context) { observeThemeMode(context) }
+    val themeMode by themeModeFlow.collectAsState(initial = ZetThemeMode.CoverGradientDark)
+
     var mediaIndex by remember { mutableStateOf(LocalMediaIndex(emptyList(), emptyList(), 0L)) }
     var mediaPermissionGranted by remember { mutableStateOf(false) }
     var selectedTab by remember { mutableStateOf(MainTab.Library) }
     var initialFolderPath by remember { mutableStateOf<String?>(null) }
     var isScanning by remember { mutableStateOf(false) }
+    var searchActive by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
 
     // Expandable player sheet state (0f = collapsed Mini-Player, 1f = full-screen NowPlaying)
     val sheetProgress = remember { Animatable(0f) }
@@ -153,6 +177,7 @@ private fun ZetPlayerMain(widgetNavigationRequests: StateFlow<Int>) {
     val queue by player.queue.collectAsState()
     val shuffleEnabled by player.shuffleEnabled.collectAsState()
     val repeatMode by player.repeatMode.collectAsState()
+    val sleepTimerRemainingMs by player.sleepTimerRemainingMs.collectAsState()
     val lyrics by player.lyrics.collectAsState()
     val lyricsSynced by player.lyricsSynced.collectAsState()
     val lyricsSourceLabel by player.lyricsSourceLabel.collectAsState()
@@ -237,20 +262,31 @@ private fun ZetPlayerMain(widgetNavigationRequests: StateFlow<Int>) {
         onDispose { player.close() }
     }
 
-    DynamicAlbumTheme(mediaUri = currentTrack?.uri) { dynamicColors ->
+    DynamicAlbumTheme(mediaUri = currentTrack?.uri, themeMode = themeMode) { dynamicColors ->
         val scheme = MaterialTheme.colorScheme
         val progress = sheetProgress.value.coerceIn(0f, 1f)
+        val useLightSystemBarIcons = !dynamicColors.isLightTheme || progress > 0.45f
 
-        // Base BackHandler before FolderScreen so FolderScreen's subfolder BackHandler takes priority first
-        BackHandler(enabled = selectedTab == MainTab.Folders && !sheetTargetExpanded && progress < 0.05f) {
+        LaunchedEffect(useLightSystemBarIcons) {
+            onUpdateSystemBars(useLightSystemBarIcons)
+        }
+
+        // Base BackHandlers
+        BackHandler(enabled = selectedTab == MainTab.Folders && !searchActive && !sheetTargetExpanded && progress < 0.05f) {
             selectedTab = MainTab.Library
+        }
+        BackHandler(enabled = searchActive && !sheetTargetExpanded && progress < 0.05f) {
+            searchActive = false
+            searchQuery = ""
         }
 
         val density = LocalDensity.current
         val minSheetDragPx = with(density) { 240.dp.toPx() }
-        val reservedBottomPx = with(density) { 136.dp.toPx() }
+        val reservedBottomPx = with(density) { 150.dp.toPx() }
         var containerHeightPx by remember { mutableFloatStateOf(with(density) { 780.dp.toPx() }) }
         val maxDragPx = (containerHeightPx - reservedBottomPx).coerceAtLeast(minSheetDragPx)
+
+        val bottomReservedPadding = if (currentTrack != null) 174.dp else 102.dp
 
         Box(
             modifier = Modifier
@@ -275,71 +311,96 @@ private fun ZetPlayerMain(widgetNavigationRequests: StateFlow<Int>) {
                 if (shouldExpand) expandPlayerSheet() else collapsePlayerSheet()
             }
 
-            // Main Scaffold Layer: Tab Content + Floating Mini-Player + Bottom Nav
+            // Main Full-Bleed Tab Content (Scrolls behind floating Mini-Player & Floating Capsule Nav)
+            AnimatedContent(
+                targetState = selectedTab,
+                modifier = Modifier.fillMaxSize(),
+                transitionSpec = {
+                    val forward = targetState.ordinal > initialState.ordinal
+                    val offset = { fullWidth: Int -> (fullWidth * 0.07f).toInt() }
+                    (fadeIn(tween(230, easing = FastOutSlowInEasing)) +
+                        slideInHorizontally(tween(250, easing = FastOutSlowInEasing)) { width ->
+                            if (forward) offset(width) else -offset(width)
+                        })
+                        .togetherWith(
+                            fadeOut(tween(160)) +
+                                slideOutHorizontally(tween(220, easing = FastOutSlowInEasing)) { width ->
+                                    if (forward) -offset(width) else offset(width)
+                                }
+                        )
+                },
+                label = "TabContentTransition"
+            ) { tab ->
+                when (tab) {
+                    MainTab.Library -> LibraryScreen(
+                        index = mediaIndex,
+                        favoriteUris = favoriteUris,
+                        playlists = playlists,
+                        currentTrackUri = currentTrack?.uri?.toString(),
+                        isPlaying = isPlaying,
+                        accent = dynamicColors,
+                        themeMode = themeMode,
+                        searchVisible = searchActive,
+                        searchQuery = searchQuery,
+                        bottomReservedPadding = bottomReservedPadding,
+                        mediaPermissionGranted = mediaPermissionGranted,
+                        isScanning = isScanning,
+                        onCycleTheme = {
+                            val nextMode = themeMode.next()
+                            coroutineScope.launch { saveThemeMode(context, nextMode) }
+                        },
+                        onSearchQueryChange = { searchQuery = it },
+                        onClearSearch = { searchQuery = "" },
+                        onRequestPermission = { requestMediaPermission() },
+                        onRescan = { rescan() },
+                        onOpenFoldersTab = {
+                            initialFolderPath = null
+                            selectedTab = MainTab.Folders
+                        },
+                        onPlayQueue = { items, startIdx -> player.playQueue(items, startIdx) },
+                        onShuffleAll = {
+                            if (mediaIndex.items.isNotEmpty()) {
+                                val shuffled = mediaIndex.items.shuffled()
+                                player.playQueue(shuffled, 0)
+                                player.setShuffleEnabled(true)
+                            }
+                        },
+                        onToggleFavorite = { media ->
+                            coroutineScope.launch {
+                                if (media.uri.toString() in favoriteUris) repository.removeFavorite(media.uri)
+                                else repository.addFavorite(media.uri)
+                            }
+                        },
+                        onOpenPlaylist = { playlistId ->
+                            val playlist = playlists.firstOrNull { it.playlist.playlistId == playlistId }
+                            val items = playlist?.tracks.orEmpty().sortedBy { it.position }
+                                .mapNotNull { ref -> mediaIndex.items.firstOrNull { it.uri.toString() == ref.mediaUri } }
+                            if (items.isNotEmpty()) player.playQueue(items, 0)
+                        }
+                    )
+
+                    MainTab.Folders -> FolderScreen(
+                        folders = mediaIndex.folders,
+                        mediaItems = mediaIndex.items,
+                        currentTrackUri = currentTrack?.uri?.toString(),
+                        accent = dynamicColors,
+                        searchVisible = searchActive,
+                        searchQuery = searchQuery,
+                        bottomReservedPadding = bottomReservedPadding,
+                        onSearchQueryChange = { searchQuery = it },
+                        onClearSearch = { searchQuery = "" },
+                        initialPath = initialFolderPath,
+                        onPlayQueue = { items, startIdx -> player.playQueue(items, startIdx) }
+                    )
+                }
+            }
+
+            // Metrolist Floating Bottom Chrome: Expressive Capsule Mini-Player + Floating Capsule Nav + Search FAB
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .background(scheme.background)
+                    .fillMaxWidth()
+                    .align(Alignment.BottomCenter)
             ) {
-                AnimatedContent(
-                    targetState = selectedTab,
-                    modifier = Modifier
-                        .weight(1f)
-                        .statusBarsPadding(),
-                    transitionSpec = {
-                        val forward = targetState.ordinal > initialState.ordinal
-                        val offset = { fullWidth: Int -> (fullWidth * 0.07f).toInt() }
-                        (fadeIn(tween(230, easing = FastOutSlowInEasing)) +
-                            slideInHorizontally(tween(250, easing = FastOutSlowInEasing)) { width ->
-                                if (forward) offset(width) else -offset(width)
-                            })
-                            .togetherWith(
-                                fadeOut(tween(160)) +
-                                    slideOutHorizontally(tween(220, easing = FastOutSlowInEasing)) { width ->
-                                        if (forward) -offset(width) else offset(width)
-                                    }
-                            )
-                    },
-                    label = "TabContentTransition"
-                ) { tab ->
-                    when (tab) {
-                        MainTab.Library -> LibraryScreen(
-                            index = mediaIndex,
-                            favoriteUris = favoriteUris,
-                            playlists = playlists,
-                            mediaPermissionGranted = mediaPermissionGranted,
-                            isScanning = isScanning,
-                            onRequestPermission = { requestMediaPermission() },
-                            onRescan = { rescan() },
-                            onOpenFolder = { path ->
-                                initialFolderPath = path
-                                selectedTab = MainTab.Folders
-                            },
-                            onPlayQueue = { items, startIdx -> player.playQueue(items, startIdx) },
-                            onShuffleAll = {
-                                if (mediaIndex.items.isNotEmpty()) {
-                                    val shuffled = mediaIndex.items.shuffled()
-                                    player.playQueue(shuffled, 0)
-                                    player.setShuffleEnabled(true)
-                                }
-                            },
-                            onOpenPlaylist = { playlistId ->
-                                val playlist = playlists.firstOrNull { it.playlist.playlistId == playlistId }
-                                val items = playlist?.tracks.orEmpty().sortedBy { it.position }
-                                    .mapNotNull { ref -> mediaIndex.items.firstOrNull { it.uri.toString() == ref.mediaUri } }
-                                if (items.isNotEmpty()) player.playQueue(items, 0)
-                            }
-                        )
-
-                        MainTab.Folders -> FolderScreen(
-                            folders = mediaIndex.folders,
-                            mediaItems = mediaIndex.items,
-                            initialPath = initialFolderPath,
-                            onPlayQueue = { items, startIdx -> player.playQueue(items, startIdx) }
-                        )
-                    }
-                }
-
                 currentTrack?.let { activeTrack ->
                     MiniPlayerBar(
                         currentTrack = activeTrack,
@@ -347,9 +408,11 @@ private fun ZetPlayerMain(widgetNavigationRequests: StateFlow<Int>) {
                         durationMs = durationMs,
                         isPlaying = isPlaying,
                         expansionProgress = progress,
+                        accent = dynamicColors,
                         dragState = sheetDragState,
                         onDragStopped = onSheetDragStopped,
                         onExpand = { expandPlayerSheet() },
+                        onPrevious = player::seekToPrevious,
                         onTogglePlayPause = player::togglePlayPause,
                         onNext = player::seekToNext
                     )
@@ -357,27 +420,32 @@ private fun ZetPlayerMain(widgetNavigationRequests: StateFlow<Int>) {
 
                 ZetBottomNavigationBar(
                     selectedTab = selectedTab,
+                    searchActive = searchActive,
                     expansionProgress = progress,
                     onSelectTab = { nextTab ->
                         if (nextTab == MainTab.Folders && selectedTab != MainTab.Folders) {
                             initialFolderPath = null
                         }
                         selectedTab = nextTab
+                    },
+                    onToggleSearch = {
+                        val next = !searchActive
+                        searchActive = next
+                        if (!next) searchQuery = ""
                     }
                 )
             }
 
-            // Expandable Full-Screen Player & Lyrics Sheet Overlay
+            // Expandable Full-Screen Bleed Player & Cinema Lyrics Sheet Overlay
             val track = currentTrack
             if (track != null && progress > 0.001f) {
-                // Dimming scrim over underlying library as sheet rises
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color.Black.copy(alpha = (progress * 0.45f).coerceIn(0f, 0.45f)))
+                        .background(Color.Black.copy(alpha = (progress * 0.50f).coerceIn(0f, 0.50f)))
                 )
 
-                val topCorner = ((1f - progress) * 28f).dp
+                val topCorner = ((1f - progress) * 30f).dp
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -448,6 +516,13 @@ private fun ZetPlayerMain(widgetNavigationRequests: StateFlow<Int>) {
                                 shuffleEnabled = shuffleEnabled,
                                 repeatMode = repeatMode,
                                 isFavorite = track.uri.toString() in favoriteUris,
+                                lyrics = lyrics,
+                                isLyricsSynced = lyricsSynced,
+                                activeLyricIndex = activeLyricIndex,
+                                lyricsLoading = lyricsLoading,
+                                lyricsSourceLabel = lyricsSourceLabel,
+                                lyricOffsetMs = lyricOffsetMs,
+                                sleepTimerRemainingMs = sleepTimerRemainingMs,
                                 equalizerState = equalizerState,
                                 accent = dynamicColors,
                                 onCollapse = { collapsePlayerSheet() },
@@ -465,6 +540,9 @@ private fun ZetPlayerMain(widgetNavigationRequests: StateFlow<Int>) {
                                 },
                                 onQueueItem = player::selectQueueItem,
                                 onLyrics = { showLyrics = true },
+                                onOffsetChange = { offset -> coroutineScope.launch { player.setLyricOffset(offset) } },
+                                onStartSleepTimer = player::startSleepTimer,
+                                onCancelSleepTimer = player::cancelSleepTimer,
                                 onEqualizerPreset = player::applyEqualizerPreset,
                                 onEqualizerGain = player::setEqualizerBandGain
                             )
@@ -473,7 +551,6 @@ private fun ZetPlayerMain(widgetNavigationRequests: StateFlow<Int>) {
                 }
             }
 
-            // BackHandlers for sheet & lyrics (composed last so they override base tab back navigation)
             BackHandler(enabled = (sheetTargetExpanded || progress > 0.05f) && !showLyrics) {
                 collapsePlayerSheet()
             }

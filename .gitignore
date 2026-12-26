@@ -1,0 +1,48 @@
+# Prototype & standalone HTML files (never commit HTML prototypes)
+*.html
+*.htm
+*prototype*
+
+# Gradle & Kotlin build outputs
+.gradle/
+.kotlin/
+build/
+**/build/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# Local SDK & environment configuration
+local.properties
+*.properties
+!gradle.properties
+!**/gradle-wrapper.properties
+
+# Android Studio / IntelliJ IDEA / VS Code
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+captures/
+.navigation/
+
+# Native & KSP / generated caches
+.externalNativeBuild/
+.cxx/
+
+# Compiled binaries & signing keys
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.jks
+*.keystore
+
+# Local audit scratch reports & OS metadata
+anti-slop/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

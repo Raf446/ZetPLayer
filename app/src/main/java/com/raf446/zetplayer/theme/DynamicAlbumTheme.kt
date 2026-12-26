@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -28,12 +29,45 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.graphics.ColorUtils
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
 import androidx.palette.graphics.Palette
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.util.Collections
 
 private const val THEME_TRANSITION_MS = 550
+private val Context.uiThemeDataStore by preferencesDataStore(name = "zetplayer_ui_theme")
+private val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
+
+enum class ZetThemeMode(val storageKey: String, val label: String) {
+    CoverGradientDark("dark", "Gradien Sampul Gelap"),
+    AmoledBlack("amoled", "Hitam Pekat AMOLED"),
+    CoverTonalLight("light", "Tonal Sampul Terang");
+
+    fun next(): ZetThemeMode = when (this) {
+        CoverGradientDark -> AmoledBlack
+        AmoledBlack -> CoverTonalLight
+        CoverTonalLight -> CoverGradientDark
+    }
+
+    companion object {
+        fun fromKey(key: String?): ZetThemeMode =
+            entries.firstOrNull { it.storageKey == key } ?: CoverGradientDark
+    }
+}
+
+fun observeThemeMode(context: Context): Flow<ZetThemeMode> =
+    context.uiThemeDataStore.data.map { prefs -> ZetThemeMode.fromKey(prefs[KEY_THEME_MODE]) }
+
+suspend fun saveThemeMode(context: Context, mode: ZetThemeMode) {
+    context.uiThemeDataStore.edit { prefs ->
+        prefs[KEY_THEME_MODE] = mode.storageKey
+    }
+}
 
 @Stable
 data class DynamicAlbumColors(
@@ -42,7 +76,33 @@ data class DynamicAlbumColors(
     val dominant: Color,
     val vibrant: Color,
     val muted: Color,
-    val ambientGlow: Color
+    val ambientGlow: Color,
+    val coverGradTop: Color,
+    val coverGradMid: Color,
+    val coverGradDeep: Color,
+    val appTopWash: Color,
+    val miniGradStart: Color,
+    val miniGradEnd: Color,
+    val playerSnippetText: Color,
+    val playerSnippetAccent: Color,
+    val playerLyricsDim: Color,
+    val isLightTheme: Boolean
+)
+
+@Stable
+internal data class ExtractedCoverSeed(
+    val primaryHue: Float,
+    val secondaryHue: Float,
+    val rawSat: Float,
+    val isAchromatic: Boolean,
+    val darkPalette: AlbumTonalPalette,
+    val lightPalette: AlbumTonalPalette,
+    val coverGradTopDark: Color,
+    val coverGradMidDark: Color,
+    val coverGradDeepDark: Color,
+    val playerSnippetText: Color,
+    val playerSnippetAccent: Color,
+    val playerLyricsDim: Color
 )
 
 @Stable
@@ -74,90 +134,85 @@ internal data class AlbumTonalPalette(
     val outlineVariant: Color,
     val dominantSwatch: Color,
     val vibrantSwatch: Color,
-    val mutedSwatch: Color
+    val mutedSwatch: Color,
+    val appTopWash: Color,
+    val miniGradStart: Color,
+    val miniGradEnd: Color
 )
 
-/** Warm charcoal & taupe fallback scheme used when no track or embedded album art is present. */
-internal val WarmNeutralFallbackPalette: AlbumTonalPalette = run {
-    val primary = Color(0xFFE2C9B0)
-    val primaryContainer = Color(0xFF3F3226)
-    val secondary = Color(0xFFCFC3B8)
-    val secondaryContainer = Color(0xFF352F2A)
-    val tertiary = Color(0xFFD7C4B8)
-    val tertiaryContainer = Color(0xFF3B302A)
+/** Warm charcoal & taupe fallback seed used when no track or embedded album art is present. */
+internal val WarmNeutralFallbackSeed: ExtractedCoverSeed = buildSeedFromHues(
+    primaryHue = 28f,
+    secondaryHue = 24f,
+    seedSat = 0.36f,
+    secSat = 0.24f,
+    isAchromatic = false
+)
 
-    AlbumTonalPalette(
-        background = Color(0xFF121110),
-        onBackground = Color(0xFFF3EFEA),
-        surface = Color(0xFF121110),
-        onSurface = Color(0xFFF3EFEA),
-        surfaceVariant = Color(0xFF2A2724),
-        onSurfaceVariant = Color(0xFFB8AFA7),
-        surfaceContainerLowest = Color(0xFF0D0C0B),
-        surfaceContainerLow = Color(0xFF191716),
-        surfaceContainer = Color(0xFF201E1C),
-        surfaceContainerHigh = Color(0xFF282523),
-        surfaceContainerHighest = Color(0xFF322E2B),
-        primary = primary,
-        onPrimary = contrastOn(primary, darkTone = Color(0xFF241A11), lightTone = Color(0xFFF9F4EE)),
-        primaryContainer = primaryContainer,
-        onPrimaryContainer = contrastOn(primaryContainer, darkTone = Color(0xFF20170F), lightTone = Color(0xFFF6E3CF)),
-        secondary = secondary,
-        onSecondary = contrastOn(secondary, darkTone = Color(0xFF231D18), lightTone = Color(0xFFF7F3EE)),
-        secondaryContainer = secondaryContainer,
-        onSecondaryContainer = contrastOn(secondaryContainer, darkTone = Color(0xFF1F1A16), lightTone = Color(0xFFEDE2D8)),
-        tertiary = tertiary,
-        onTertiary = contrastOn(tertiary, darkTone = Color(0xFF251B16), lightTone = Color(0xFFF8F2EE)),
-        tertiaryContainer = tertiaryContainer,
-        onTertiaryContainer = contrastOn(tertiaryContainer, darkTone = Color(0xFF211813), lightTone = Color(0xFFF2E1D7)),
-        outline = Color(0xFF4A443E),
-        outlineVariant = Color(0xFF332F2B),
-        dominantSwatch = Color(0xFF3A332D),
-        vibrantSwatch = primary,
-        mutedSwatch = Color(0xFF5C5249)
-    )
-}
+internal val WarmNeutralFallbackPalette: AlbumTonalPalette
+    get() = WarmNeutralFallbackSeed.darkPalette
 
-private val artworkCache = object : LruCache<String, Bitmap>(28) {}
-private val tonalPaletteCache = object : LruCache<String, AlbumTonalPalette>(40) {}
+private val artworkCache = object : LruCache<String, Bitmap>(32) {}
+private val coverSeedCache = object : LruCache<String, ExtractedCoverSeed>(44) {}
 private val missingArtworkUris = Collections.synchronizedSet(mutableSetOf<String>())
 
 @Composable
 fun DynamicAlbumTheme(
     mediaUri: Uri?,
+    themeMode: ZetThemeMode = ZetThemeMode.CoverGradientDark,
     content: @Composable (DynamicAlbumColors) -> Unit
 ) {
     val context = LocalContext.current
-    val initialPalette = remember(mediaUri) {
-        mediaUri?.toString()?.let { tonalPaletteCache.get(it) } ?: WarmNeutralFallbackPalette
+    val initialSeed = remember(mediaUri) {
+        mediaUri?.toString()?.let { coverSeedCache.get(it) } ?: WarmNeutralFallbackSeed
     }
-    var targetPalette by remember { mutableStateOf(initialPalette) }
+    var targetSeed by remember { mutableStateOf(initialSeed) }
 
     LaunchedEffect(mediaUri) {
         if (mediaUri == null) {
-            targetPalette = WarmNeutralFallbackPalette
+            targetSeed = WarmNeutralFallbackSeed
             return@LaunchedEffect
         }
         val key = mediaUri.toString()
-        val cached = tonalPaletteCache.get(key)
+        val cached = coverSeedCache.get(key)
         if (cached != null) {
-            targetPalette = cached
+            targetSeed = cached
             return@LaunchedEffect
         }
         val bitmap = withContext(Dispatchers.IO) {
             extractArtworkBitmap(context, mediaUri, maxDimension = 192)
         }
         val resolved = if (bitmap == null) {
-            WarmNeutralFallbackPalette
+            WarmNeutralFallbackSeed
         } else {
             withContext(Dispatchers.Default) {
-                runCatching { buildDynamicTonalPalette(bitmap) }
-                    .getOrDefault(WarmNeutralFallbackPalette)
-                    .also { tonalPaletteCache.put(key, it) }
+                runCatching { buildDynamicCoverSeed(bitmap) }
+                    .getOrDefault(WarmNeutralFallbackSeed)
+                    .also { coverSeedCache.put(key, it) }
             }
         }
-        targetPalette = resolved
+        targetSeed = resolved
     }
+
+    val targetPalette = remember(targetSeed, themeMode) {
+        when (themeMode) {
+            ZetThemeMode.CoverGradientDark -> targetSeed.darkPalette
+            ZetThemeMode.CoverTonalLight -> targetSeed.lightPalette
+            ZetThemeMode.AmoledBlack -> targetSeed.darkPalette.copy(
+                background = Color(0xFF000000),
+                surface = Color(0xFF050507),
+                surfaceContainerLowest = Color(0xFF000000),
+                surfaceContainerLow = Color(0xFF0D0D11),
+                surfaceContainer = Color(0xFF131318),
+                surfaceContainerHigh = Color(0xFF1B1B22),
+                miniGradEnd = Color(0xFF09090C)
+            )
+        }
+    }
+
+    val targetCoverGradTop = targetSeed.coverGradTopDark
+    val targetCoverGradMid = if (themeMode == ZetThemeMode.AmoledBlack) Color(0xFF141418) else targetSeed.coverGradMidDark
+    val targetCoverGradDeep = if (themeMode == ZetThemeMode.AmoledBlack) Color(0xFF000000) else targetSeed.coverGradDeepDark
 
     val background by animateThemeColor(targetPalette.background, "bg")
     val onBackground by animateThemeColor(targetPalette.onBackground, "onBg")
@@ -188,8 +243,20 @@ fun DynamicAlbumTheme(
     val dominant by animateThemeColor(targetPalette.dominantSwatch, "dominant")
     val vibrant by animateThemeColor(targetPalette.vibrantSwatch, "vibrant")
     val muted by animateThemeColor(targetPalette.mutedSwatch, "muted")
+    val coverGradTop by animateThemeColor(targetCoverGradTop, "coverGradTop")
+    val coverGradMid by animateThemeColor(targetCoverGradMid, "coverGradMid")
+    val coverGradDeep by animateThemeColor(targetCoverGradDeep, "coverGradDeep")
+    val appTopWash by animateThemeColor(targetPalette.appTopWash, "appTopWash")
+    val miniGradStart by animateThemeColor(targetPalette.miniGradStart, "miniGradStart")
+    val miniGradEnd by animateThemeColor(targetPalette.miniGradEnd, "miniGradEnd")
+    val playerSnippetText by animateThemeColor(targetSeed.playerSnippetText, "playerSnippetText")
+    val playerSnippetAccent by animateThemeColor(targetSeed.playerSnippetAccent, "playerSnippetAccent")
+    val playerLyricsDim by animateThemeColor(targetSeed.playerLyricsDim, "playerLyricsDim")
+
+    val isLight = themeMode == ZetThemeMode.CoverTonalLight
 
     val colorScheme: ColorScheme = remember(
+        isLight,
         background, onBackground, surface, onSurface, surfaceVariant, onSurfaceVariant,
         surfaceContainerLowest, surfaceContainerLow, surfaceContainer, surfaceContainerHigh, surfaceContainerHighest,
         primary, onPrimary, primaryContainer, onPrimaryContainer,
@@ -197,44 +264,90 @@ fun DynamicAlbumTheme(
         tertiary, onTertiary, tertiaryContainer, onTertiaryContainer,
         outline, outlineVariant
     ) {
-        darkColorScheme(
-            primary = primary,
-            onPrimary = onPrimary,
-            primaryContainer = primaryContainer,
-            onPrimaryContainer = onPrimaryContainer,
-            secondary = secondary,
-            onSecondary = onSecondary,
-            secondaryContainer = secondaryContainer,
-            onSecondaryContainer = onSecondaryContainer,
-            tertiary = tertiary,
-            onTertiary = onTertiary,
-            tertiaryContainer = tertiaryContainer,
-            onTertiaryContainer = onTertiaryContainer,
-            background = background,
-            onBackground = onBackground,
-            surface = surface,
-            onSurface = onSurface,
-            surfaceVariant = surfaceVariant,
-            onSurfaceVariant = onSurfaceVariant,
-            surfaceTint = primary,
-            outline = outline,
-            outlineVariant = outlineVariant,
-            surfaceContainerLowest = surfaceContainerLowest,
-            surfaceContainerLow = surfaceContainerLow,
-            surfaceContainer = surfaceContainer,
-            surfaceContainerHigh = surfaceContainerHigh,
-            surfaceContainerHighest = surfaceContainerHighest
-        )
+        if (isLight) {
+            lightColorScheme(
+                primary = primary,
+                onPrimary = onPrimary,
+                primaryContainer = primaryContainer,
+                onPrimaryContainer = onPrimaryContainer,
+                secondary = secondary,
+                onSecondary = onSecondary,
+                secondaryContainer = secondaryContainer,
+                onSecondaryContainer = onSecondaryContainer,
+                tertiary = tertiary,
+                onTertiary = onTertiary,
+                tertiaryContainer = tertiaryContainer,
+                onTertiaryContainer = onTertiaryContainer,
+                background = background,
+                onBackground = onBackground,
+                surface = surface,
+                onSurface = onSurface,
+                surfaceVariant = surfaceVariant,
+                onSurfaceVariant = onSurfaceVariant,
+                surfaceTint = primary,
+                outline = outline,
+                outlineVariant = outlineVariant,
+                surfaceContainerLowest = surfaceContainerLowest,
+                surfaceContainerLow = surfaceContainerLow,
+                surfaceContainer = surfaceContainer,
+                surfaceContainerHigh = surfaceContainerHigh,
+                surfaceContainerHighest = surfaceContainerHighest
+            )
+        } else {
+            darkColorScheme(
+                primary = primary,
+                onPrimary = onPrimary,
+                primaryContainer = primaryContainer,
+                onPrimaryContainer = onPrimaryContainer,
+                secondary = secondary,
+                onSecondary = onSecondary,
+                secondaryContainer = secondaryContainer,
+                onSecondaryContainer = onSecondaryContainer,
+                tertiary = tertiary,
+                onTertiary = onTertiary,
+                tertiaryContainer = tertiaryContainer,
+                onTertiaryContainer = onTertiaryContainer,
+                background = background,
+                onBackground = onBackground,
+                surface = surface,
+                onSurface = onSurface,
+                surfaceVariant = surfaceVariant,
+                onSurfaceVariant = onSurfaceVariant,
+                surfaceTint = primary,
+                outline = outline,
+                outlineVariant = outlineVariant,
+                surfaceContainerLowest = surfaceContainerLowest,
+                surfaceContainerLow = surfaceContainerLow,
+                surfaceContainer = surfaceContainer,
+                surfaceContainerHigh = surfaceContainerHigh,
+                surfaceContainerHighest = surfaceContainerHighest
+            )
+        }
     }
 
-    val albumColors = remember(primary, onPrimary, dominant, vibrant, muted) {
+    val albumColors = remember(
+        primary, onPrimary, dominant, vibrant, muted,
+        coverGradTop, coverGradMid, coverGradDeep,
+        appTopWash, miniGradStart, miniGradEnd,
+        playerSnippetText, playerSnippetAccent, playerLyricsDim, isLight
+    ) {
         DynamicAlbumColors(
             accent = primary,
             onAccent = onPrimary,
             dominant = dominant,
             vibrant = vibrant,
             muted = muted,
-            ambientGlow = vibrant
+            ambientGlow = vibrant,
+            coverGradTop = coverGradTop,
+            coverGradMid = coverGradMid,
+            coverGradDeep = coverGradDeep,
+            appTopWash = appTopWash,
+            miniGradStart = miniGradStart,
+            miniGradEnd = miniGradEnd,
+            playerSnippetText = playerSnippetText,
+            playerSnippetAccent = playerSnippetAccent,
+            playerLyricsDim = playerLyricsDim,
+            isLightTheme = isLight
         )
     }
 
@@ -294,28 +407,36 @@ fun extractArtworkBitmap(context: Context, uri: Uri, maxDimension: Int = 512): B
     }
 }
 
-/** Extracts cohesive dark surface & accent colors for widgets or non-Compose surfaces. */
+/** Extracts cohesive dark surface & accent colors for locked Glance widgets. */
 suspend fun resolveWidgetAlbumColors(context: Context, uri: Uri?): Pair<Int, Int> {
     if (uri == null) {
         return WarmNeutralFallbackPalette.surfaceContainerHigh.toArgb() to WarmNeutralFallbackPalette.primary.toArgb()
     }
     val key = uri.toString()
-    tonalPaletteCache.get(key)?.let { cached ->
-        return cached.surfaceContainerHigh.toArgb() to cached.primary.toArgb()
+    coverSeedCache.get(key)?.let { cached ->
+        return cached.darkPalette.surfaceContainerHigh.toArgb() to cached.darkPalette.primary.toArgb()
     }
     val bitmap = withContext(Dispatchers.IO) { extractArtworkBitmap(context, uri, maxDimension = 192) }
         ?: return WarmNeutralFallbackPalette.surfaceContainerHigh.toArgb() to WarmNeutralFallbackPalette.primary.toArgb()
 
     val generated = withContext(Dispatchers.Default) {
-        runCatching { buildDynamicTonalPalette(bitmap) }
-            .getOrDefault(WarmNeutralFallbackPalette)
-            .also { tonalPaletteCache.put(key, it) }
+        runCatching { buildDynamicCoverSeed(bitmap) }
+            .getOrDefault(WarmNeutralFallbackSeed)
+            .also { coverSeedCache.put(key, it) }
     }
-    return generated.surfaceContainerHigh.toArgb() to generated.primary.toArgb()
+    return generated.darkPalette.surfaceContainerHigh.toArgb() to generated.darkPalette.primary.toArgb()
 }
 
-internal fun buildDynamicTonalPalette(bitmap: Bitmap): AlbumTonalPalette {
+internal fun buildDynamicCoverSeed(bitmap: Bitmap): ExtractedCoverSeed {
     val palette = Palette.from(bitmap).maximumColorCount(24).generate()
+
+    // Also sample lower half of cover so full-bleed bottom melt seamlessly matches the cover's lower hues
+    val bottomPalette = runCatching {
+        Palette.from(bitmap)
+            .setRegion(0, (bitmap.height * 0.52f).toInt(), bitmap.width, bitmap.height)
+            .maximumColorCount(16)
+            .generate()
+    }.getOrNull()
 
     val dominantRgb = palette.dominantSwatch?.rgb
     val vibrantRgb = palette.vibrantSwatch?.rgb
@@ -324,9 +445,12 @@ internal fun buildDynamicTonalPalette(bitmap: Bitmap): AlbumTonalPalette {
     val mutedRgb = palette.mutedSwatch?.rgb
         ?: palette.darkMutedSwatch?.rgb
         ?: palette.lightMutedSwatch?.rgb
+    val bottomDominantRgb = bottomPalette?.dominantSwatch?.rgb
+        ?: bottomPalette?.darkVibrantSwatch?.rgb
+        ?: bottomPalette?.darkMutedSwatch?.rgb
 
-    val seedRgb = vibrantRgb ?: dominantRgb ?: mutedRgb ?: return WarmNeutralFallbackPalette
-    val secondarySeedRgb = mutedRgb ?: dominantRgb ?: seedRgb
+    val seedRgb = vibrantRgb ?: dominantRgb ?: mutedRgb ?: return WarmNeutralFallbackSeed
+    val secondarySeedRgb = bottomDominantRgb ?: mutedRgb ?: dominantRgb ?: seedRgb
 
     val seedHsl = FloatArray(3)
     ColorUtils.colorToHSL(seedRgb, seedHsl)
@@ -335,117 +459,207 @@ internal fun buildDynamicTonalPalette(bitmap: Bitmap): AlbumTonalPalette {
 
     val rawSat = maxOf(seedHsl[1], secHsl[1])
     val isAchromatic = rawSat < 0.08f
+    val primaryHue = if (isAchromatic) 240f else seedHsl[0]
+    val secondaryHue = if (isAchromatic) 240f else blendHue(primaryHue, secHsl[0], 0.42f)
 
-    val primaryHue = if (isAchromatic) 30f else seedHsl[0]
-    val secondaryHue = if (isAchromatic) 30f else blendHue(primaryHue, secHsl[0], 0.35f)
+    return buildSeedFromHues(
+        primaryHue = primaryHue,
+        secondaryHue = secondaryHue,
+        seedSat = seedHsl[1],
+        secSat = secHsl[1],
+        isAchromatic = isAchromatic,
+        dominantRgb = dominantRgb,
+        vibrantRgb = vibrantRgb,
+        mutedRgb = mutedRgb
+    )
+}
+
+private fun buildSeedFromHues(
+    primaryHue: Float,
+    secondaryHue: Float,
+    seedSat: Float,
+    secSat: Float,
+    isAchromatic: Boolean,
+    dominantRgb: Int? = null,
+    vibrantRgb: Int? = null,
+    mutedRgb: Int? = null
+): ExtractedCoverSeed {
+    val rawSat = maxOf(seedSat, secSat)
     val tertiaryHue = (primaryHue + 28f) % 360f
 
-    // Base dark surface saturation ~12-22% (or 5-8% for monochrome covers)
-    val baseSurfSat = if (isAchromatic) {
-        0.06f
-    } else {
-        (0.12f + rawSat * 0.10f).coerceIn(0.12f, 0.22f)
-    }
+    // 1. DARK COVER-GRADIENT PALETTE
+    val darkSurfSat = if (isAchromatic) 0.06f else (0.14f + rawSat * 0.14f).coerceIn(0.14f, 0.28f)
+    val darkBg = hslColor(primaryHue, darkSurfSat, 0.065f)
+    val darkSurface = hslColor(primaryHue, darkSurfSat, 0.072f)
+    val darkLowest = hslColor(primaryHue, (darkSurfSat * 0.85f).coerceIn(0.05f, 0.22f), 0.048f)
+    val darkLow = hslColor(primaryHue, darkSurfSat, 0.100f)
+    val darkContainer = hslColor(primaryHue, (darkSurfSat * 1.08f).coerceIn(0.06f, 0.30f), 0.128f)
+    val darkHigh = hslColor(primaryHue, (darkSurfSat * 1.15f).coerceIn(0.07f, 0.32f), 0.162f)
+    val darkHighest = hslColor(primaryHue, (darkSurfSat * 1.22f).coerceIn(0.08f, 0.35f), 0.205f)
+    val darkVariant = hslColor(secondaryHue, (darkSurfSat * 1.15f).coerceIn(0.08f, 0.30f), 0.175f)
 
-    // Background & surface lightness ~7.5% (strictly within 6-9%)
-    val background = hslColor(primaryHue, baseSurfSat, 0.074f)
-    val surface = hslColor(primaryHue, baseSurfSat, 0.076f)
-
-    // Stepped dark tinted elevation containers
-    val surfaceContainerLowest = hslColor(primaryHue, (baseSurfSat * 0.85f).coerceIn(0.05f, 0.18f), 0.055f)
-    val surfaceContainerLow = hslColor(primaryHue, baseSurfSat, 0.102f)
-    val surfaceContainer = hslColor(primaryHue, (baseSurfSat * 1.06f).coerceIn(0.06f, 0.23f), 0.128f)
-    val surfaceContainerHigh = hslColor(primaryHue, (baseSurfSat * 1.12f).coerceIn(0.07f, 0.25f), 0.160f)
-    val surfaceContainerHighest = hslColor(primaryHue, (baseSurfSat * 1.18f).coerceIn(0.08f, 0.26f), 0.195f)
-    val surfaceVariant = hslColor(secondaryHue, (baseSurfSat * 1.15f).coerceIn(0.08f, 0.25f), 0.175f)
-
-    // Tasteful pastel primary & rich tonal primaryContainer
-    val primarySat = if (isAchromatic) 0.18f else (seedHsl[1] * 0.82f).coerceIn(0.42f, 0.72f)
-    val primary = hslColor(primaryHue, primarySat, 0.77f)
-    val onPrimary = contrastOn(
-        background = primary,
-        darkTone = hslColor(primaryHue, (primarySat * 0.65f).coerceIn(0.15f, 0.45f), 0.11f),
-        lightTone = hslColor(primaryHue, 0.20f, 0.96f)
+    val darkPrimarySat = if (isAchromatic) 0.14f else (seedSat * 0.86f).coerceIn(0.46f, 0.78f)
+    val darkPrimary = hslColor(primaryHue, darkPrimarySat, 0.80f)
+    val darkOnPrimary = contrastOn(
+        background = darkPrimary,
+        darkTone = hslColor(primaryHue, (darkPrimarySat * 0.70f).coerceIn(0.12f, 0.48f), 0.10f),
+        lightTone = hslColor(primaryHue, 0.18f, 0.96f)
     )
+    val darkPrimaryContainerSat = if (isAchromatic) 0.12f else (seedSat * 0.68f).coerceIn(0.32f, 0.56f)
+    val darkPrimaryContainer = hslColor(primaryHue, darkPrimaryContainerSat, 0.24f)
+    val darkOnPrimaryContainer = hslColor(primaryHue, (darkPrimarySat * 0.95f).coerceIn(0.18f, 0.82f), 0.92f)
 
-    val primaryContainerSat = if (isAchromatic) 0.14f else (seedHsl[1] * 0.65f).coerceIn(0.28f, 0.50f)
-    val primaryContainer = hslColor(primaryHue, primaryContainerSat, 0.24f)
-    val onPrimaryContainer = contrastOn(
-        background = primaryContainer,
-        darkTone = hslColor(primaryHue, 0.30f, 0.10f),
-        lightTone = hslColor(primaryHue, (primarySat * 0.95f).coerceIn(0.22f, 0.76f), 0.90f)
-    )
+    val darkSecondarySat = if (isAchromatic) 0.10f else (secSat * 0.60f).coerceIn(0.26f, 0.48f)
+    val darkSecondary = hslColor(secondaryHue, darkSecondarySat, 0.76f)
+    val darkOnSecondary = hslColor(secondaryHue, 0.24f, 0.11f)
+    val darkSecondaryContainer = hslColor(secondaryHue, (darkSecondarySat * 0.85f).coerceIn(0.10f, 0.42f), 0.21f)
+    val darkOnSecondaryContainer = hslColor(secondaryHue, (darkSecondarySat * 1.05f).coerceIn(0.14f, 0.62f), 0.91f)
 
-    // Soft tinted secondary & secondaryContainer for nav pills and active chips
-    val secondarySat = if (isAchromatic) 0.12f else (secHsl[1] * 0.58f).coerceIn(0.24f, 0.44f)
-    val secondary = hslColor(secondaryHue, secondarySat, 0.74f)
-    val onSecondary = contrastOn(
-        background = secondary,
-        darkTone = hslColor(secondaryHue, 0.25f, 0.12f),
-        lightTone = hslColor(secondaryHue, 0.15f, 0.95f)
-    )
+    val darkTertiarySat = if (isAchromatic) 0.12f else (darkPrimarySat * 0.75f).coerceIn(0.28f, 0.56f)
+    val darkTertiary = hslColor(tertiaryHue, darkTertiarySat, 0.78f)
+    val darkOnTertiary = hslColor(tertiaryHue, 0.26f, 0.11f)
+    val darkTertiaryContainer = hslColor(tertiaryHue, (darkTertiarySat * 0.75f).coerceIn(0.12f, 0.44f), 0.22f)
+    val darkOnTertiaryContainer = hslColor(tertiaryHue, darkTertiarySat, 0.91f)
 
-    val secondaryContainerSat = if (isAchromatic) 0.10f else (secHsl[1] * 0.52f).coerceIn(0.20f, 0.38f)
-    val secondaryContainer = hslColor(secondaryHue, secondaryContainerSat, 0.22f)
-    val onSecondaryContainer = contrastOn(
-        background = secondaryContainer,
-        darkTone = hslColor(secondaryHue, 0.25f, 0.11f),
-        lightTone = hslColor(secondaryHue, (secondarySat * 1.1f).coerceIn(0.18f, 0.56f), 0.89f)
-    )
+    val darkOnBg = hslColor(primaryHue, if (isAchromatic) 0.05f else 0.16f, 0.95f)
+    val darkOnSurfaceVariant = hslColor(secondaryHue, if (isAchromatic) 0.06f else 0.18f, 0.78f)
+    val darkOutline = hslColor(secondaryHue, if (isAchromatic) 0.07f else 0.20f, 0.34f)
+    val darkOutlineVariant = hslColor(secondaryHue, if (isAchromatic) 0.06f else 0.16f, 0.23f)
 
-    val tertiarySat = if (isAchromatic) 0.14f else (primarySat * 0.75f).coerceIn(0.28f, 0.55f)
-    val tertiary = hslColor(tertiaryHue, tertiarySat, 0.76f)
-    val onTertiary = contrastOn(
-        background = tertiary,
-        darkTone = hslColor(tertiaryHue, 0.28f, 0.12f),
-        lightTone = hslColor(tertiaryHue, 0.15f, 0.95f)
-    )
-    val tertiaryContainer = hslColor(tertiaryHue, (tertiarySat * 0.75f).coerceIn(0.14f, 0.42f), 0.23f)
-    val onTertiaryContainer = contrastOn(
-        background = tertiaryContainer,
-        darkTone = hslColor(tertiaryHue, 0.25f, 0.11f),
-        lightTone = hslColor(tertiaryHue, tertiarySat, 0.90f)
-    )
+    val darkAppTopWash = hslColor(primaryHue, if (isAchromatic) 0.10f else (darkPrimarySat * 0.85f).coerceIn(0.35f, 0.68f), 0.32f)
+        .copy(alpha = 0.34f)
+    val darkMiniStart = hslColor(primaryHue, if (isAchromatic) 0.10f else (darkPrimaryContainerSat * 1.05f).coerceIn(0.28f, 0.54f), 0.19f)
+    val darkMiniEnd = hslColor(secondaryHue, if (isAchromatic) 0.08f else (darkSurfSat * 1.25f).coerceIn(0.18f, 0.38f), 0.11f)
 
-    val onBackground = hslColor(primaryHue, if (isAchromatic) 0.05f else 0.14f, 0.94f)
-    val onSurface = onBackground
-    val onSurfaceVariant = hslColor(secondaryHue, if (isAchromatic) 0.06f else 0.13f, 0.71f)
-    val outline = hslColor(secondaryHue, if (isAchromatic) 0.07f else 0.16f, 0.29f)
-    val outlineVariant = hslColor(secondaryHue, if (isAchromatic) 0.06f else 0.14f, 0.21f)
+    val dominantSwatch = dominantRgb?.let { clampSwatchForAmbient(it) } ?: darkPrimaryContainer
+    val vibrantSwatch = vibrantRgb?.let { clampSwatchForAmbient(it) } ?: darkPrimary
+    val mutedSwatch = mutedRgb?.let { clampSwatchForAmbient(it) } ?: darkSecondaryContainer
 
-    val dominantSwatch = dominantRgb?.let { clampSwatchForAmbient(it) } ?: primaryContainer
-    val vibrantSwatch = vibrantRgb?.let { clampSwatchForAmbient(it) } ?: primary
-    val mutedSwatch = mutedRgb?.let { clampSwatchForAmbient(it) } ?: secondaryContainer
-
-    return AlbumTonalPalette(
-        background = background,
-        onBackground = onBackground,
-        surface = surface,
-        onSurface = onSurface,
-        surfaceVariant = surfaceVariant,
-        onSurfaceVariant = onSurfaceVariant,
-        surfaceContainerLowest = surfaceContainerLowest,
-        surfaceContainerLow = surfaceContainerLow,
-        surfaceContainer = surfaceContainer,
-        surfaceContainerHigh = surfaceContainerHigh,
-        surfaceContainerHighest = surfaceContainerHighest,
-        primary = primary,
-        onPrimary = onPrimary,
-        primaryContainer = primaryContainer,
-        onPrimaryContainer = onPrimaryContainer,
-        secondary = secondary,
-        onSecondary = onSecondary,
-        secondaryContainer = secondaryContainer,
-        onSecondaryContainer = onSecondaryContainer,
-        tertiary = tertiary,
-        onTertiary = onTertiary,
-        tertiaryContainer = tertiaryContainer,
-        onTertiaryContainer = onTertiaryContainer,
-        outline = outline,
-        outlineVariant = outlineVariant,
+    val darkPalette = AlbumTonalPalette(
+        background = darkBg,
+        onBackground = darkOnBg,
+        surface = darkSurface,
+        onSurface = darkOnBg,
+        surfaceVariant = darkVariant,
+        onSurfaceVariant = darkOnSurfaceVariant,
+        surfaceContainerLowest = darkLowest,
+        surfaceContainerLow = darkLow,
+        surfaceContainer = darkContainer,
+        surfaceContainerHigh = darkHigh,
+        surfaceContainerHighest = darkHighest,
+        primary = darkPrimary,
+        onPrimary = darkOnPrimary,
+        primaryContainer = darkPrimaryContainer,
+        onPrimaryContainer = darkOnPrimaryContainer,
+        secondary = darkSecondary,
+        onSecondary = darkOnSecondary,
+        secondaryContainer = darkSecondaryContainer,
+        onSecondaryContainer = darkOnSecondaryContainer,
+        tertiary = darkTertiary,
+        onTertiary = darkOnTertiary,
+        tertiaryContainer = darkTertiaryContainer,
+        onTertiaryContainer = darkOnTertiaryContainer,
+        outline = darkOutline,
+        outlineVariant = darkOutlineVariant,
         dominantSwatch = dominantSwatch,
         vibrantSwatch = vibrantSwatch,
-        mutedSwatch = mutedSwatch
+        mutedSwatch = mutedSwatch,
+        appTopWash = darkAppTopWash,
+        miniGradStart = darkMiniStart,
+        miniGradEnd = darkMiniEnd
+    )
+
+    // 2. LIGHT COVER-TONAL PALETTE (WCAG AA contrast >= 7:1 primary text, >= 4.8:1 secondary text)
+    val lightSurfSat = if (isAchromatic) 0.06f else (0.22f + rawSat * 0.20f).coerceIn(0.20f, 0.42f)
+    val lightBg = hslColor(primaryHue, lightSurfSat, 0.975f)
+    val lightSurface = hslColor(primaryHue, lightSurfSat, 0.955f)
+    val lightLowest = Color(0xFFFFFFFF)
+    val lightLow = hslColor(primaryHue, lightSurfSat, 0.930f)
+    val lightContainer = hslColor(primaryHue, lightSurfSat, 0.900f)
+    val lightHigh = hslColor(primaryHue, lightSurfSat, 0.865f)
+    val lightHighest = hslColor(primaryHue, lightSurfSat, 0.820f)
+    val lightVariant = hslColor(secondaryHue, lightSurfSat, 0.880f)
+
+    val lightPrimarySat = if (isAchromatic) 0.12f else (seedSat * 0.82f).coerceIn(0.45f, 0.74f)
+    val lightPrimary = hslColor(primaryHue, lightPrimarySat, 0.28f)
+    val lightOnPrimary = Color(0xFFFFFFFF)
+    val lightPrimaryContainer = hslColor(primaryHue, (lightPrimarySat * 0.90f).coerceIn(0.16f, 0.72f), 0.86f)
+    val lightOnPrimaryContainer = hslColor(primaryHue, lightPrimarySat, 0.12f)
+
+    val lightSecondary = hslColor(secondaryHue, (lightPrimarySat * 0.75f).coerceIn(0.12f, 0.56f), 0.32f)
+    val lightSecondaryContainer = hslColor(secondaryHue, (lightPrimarySat * 0.80f).coerceIn(0.14f, 0.62f), 0.84f)
+    val lightOnSecondaryContainer = hslColor(secondaryHue, lightPrimarySat, 0.13f)
+
+    val lightTertiary = hslColor(tertiaryHue, (lightPrimarySat * 0.75f).coerceIn(0.12f, 0.56f), 0.30f)
+    val lightTertiaryContainer = hslColor(tertiaryHue, (lightPrimarySat * 0.80f).coerceIn(0.14f, 0.62f), 0.86f)
+    val lightOnTertiaryContainer = hslColor(tertiaryHue, lightPrimarySat, 0.13f)
+
+    val lightOnBg = hslColor(primaryHue, if (isAchromatic) 0.08f else 0.38f, 0.09f)
+    val lightOnSurfaceVariant = hslColor(secondaryHue, if (isAchromatic) 0.08f else 0.28f, 0.27f)
+    val lightOutline = hslColor(secondaryHue, if (isAchromatic) 0.08f else 0.28f, 0.58f)
+    val lightOutlineVariant = hslColor(secondaryHue, if (isAchromatic) 0.06f else 0.24f, 0.76f)
+
+    val lightAppTopWash = hslColor(primaryHue, if (isAchromatic) 0.10f else (lightPrimarySat * 0.85f).coerceIn(0.32f, 0.66f), 0.60f)
+        .copy(alpha = 0.22f)
+    val lightMiniStart = hslColor(primaryHue, if (isAchromatic) 0.10f else (lightSurfSat * 1.15f).coerceIn(0.24f, 0.52f), 0.86f)
+    val lightMiniEnd = hslColor(secondaryHue, lightSurfSat, 0.92f)
+
+    val lightPalette = AlbumTonalPalette(
+        background = lightBg,
+        onBackground = lightOnBg,
+        surface = lightSurface,
+        onSurface = lightOnBg,
+        surfaceVariant = lightVariant,
+        onSurfaceVariant = lightOnSurfaceVariant,
+        surfaceContainerLowest = lightLowest,
+        surfaceContainerLow = lightLow,
+        surfaceContainer = lightContainer,
+        surfaceContainerHigh = lightHigh,
+        surfaceContainerHighest = lightHighest,
+        primary = lightPrimary,
+        onPrimary = lightOnPrimary,
+        primaryContainer = lightPrimaryContainer,
+        onPrimaryContainer = lightOnPrimaryContainer,
+        secondary = lightSecondary,
+        onSecondary = Color(0xFFFFFFFF),
+        secondaryContainer = lightSecondaryContainer,
+        onSecondaryContainer = lightOnSecondaryContainer,
+        tertiary = lightTertiary,
+        onTertiary = Color(0xFFFFFFFF),
+        tertiaryContainer = lightTertiaryContainer,
+        onTertiaryContainer = lightOnTertiaryContainer,
+        outline = lightOutline,
+        outlineVariant = lightOutlineVariant,
+        dominantSwatch = dominantSwatch,
+        vibrantSwatch = vibrantSwatch,
+        mutedSwatch = mutedSwatch,
+        appTopWash = lightAppTopWash,
+        miniGradStart = lightMiniStart,
+        miniGradEnd = lightMiniEnd
+    )
+
+    // 3. FULL-BLEED PLAYER MELT GRADIENT TOKENS (Rich cover-derived dark melt for crisp white icons & vertical thumb)
+    val gradSat = if (isAchromatic) 0.08f else (0.36f + rawSat * 0.34f).coerceIn(0.34f, 0.68f)
+    val coverGradTopDark = hslColor(primaryHue, gradSat, 0.27f)
+    val coverGradMidDark = hslColor(secondaryHue, (gradSat * 0.92f).coerceIn(0.07f, 0.62f), 0.15f)
+    val coverGradDeepDark = hslColor(secondaryHue, (gradSat * 0.78f).coerceIn(0.05f, 0.48f), 0.055f)
+    val playerSnippetText = hslColor(primaryHue, if (isAchromatic) 0.08f else 0.75f, 0.92f)
+    val playerSnippetAccent = darkPrimary
+    val playerLyricsDim = hslColor(secondaryHue, if (isAchromatic) 0.07f else 0.26f, 0.76f)
+
+    return ExtractedCoverSeed(
+        primaryHue = primaryHue,
+        secondaryHue = secondaryHue,
+        rawSat = rawSat,
+        isAchromatic = isAchromatic,
+        darkPalette = darkPalette,
+        lightPalette = lightPalette,
+        coverGradTopDark = coverGradTopDark,
+        coverGradMidDark = coverGradMidDark,
+        coverGradDeepDark = coverGradDeepDark,
+        playerSnippetText = playerSnippetText,
+        playerSnippetAccent = playerSnippetAccent,
+        playerLyricsDim = playerLyricsDim
     )
 }
 
@@ -463,7 +677,6 @@ private fun contrastOn(background: Color, darkTone: Color, lightTone: Color): Co
 
 private fun blendHue(h1: Float, h2: Float, fraction: Float): Float {
     var diff = ((h2 - h1 + 540f) % 360f) - 180f
-    // Avoid muddy hue jumps across opposite sides of the wheel
     if (kotlin.math.abs(diff) > 75f) diff = diff.coerceIn(-45f, 45f)
     return ((h1 + diff * fraction) + 360f) % 360f
 }

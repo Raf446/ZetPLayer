@@ -14,15 +14,15 @@ com.raf446.zetplayer/
 │   ├── PlaybackService.kt      # MediaSessionService + ExoPlayer
 │   ├── PlayerController.kt     # MediaController, StateFlow, sinkronisasi lirik, dan sleep timer
 │   └── SafeEqualizer.kt        # Equalizer perangkat 5-band yang aman
-├── theme/            # DynamicAlbumTheme (ekstraksi Palette & skema warna gelap Material 3 dinamis)
+├── theme/            # DynamicAlbumTheme (ekstraksi gradien sampul & 3 mode tema: Gradien Gelap, AMOLED, Tonal Terang)
 ├── ui/
-│   ├── components/   # MiniPlayerBar, ZetBottomNavigationBar, MediaThumbnail, WaveformSeekBar
-│   ├── folder/       # FolderScreen penjelajah direktori audio lokal
-│   ├── library/      # LibraryScreen pustaka audio, kartu cepat, filter, dan pencarian
-│   ├── lyrics/       # LyricsScreen imersif bergaya Metrolist
-│   ├── main/         # MainActivity & lembar pemutar layar penuh yang dapat digeser (expandable sheet)
-│   └── player/       # NowPlayingScreen, antrean, equalizer, dan info berkas
-└── widget/           # Glance MediaPlayerWidget, snapshot state, dan receiver
+│   ├── components/   # MiniPlayerBar bercincin progres melingkar, Floating Capsule Nav + Search FAB, ExpressivePlayerSeekBar
+│   ├── folder/       # FolderScreen penjelajah direktori audio lokal dengan pengurutan & mode grid/daftar
+│   ├── library/      # LibraryScreen dengan Pintasan Cepat (Speed Dial), Koleksi Otomatis, filter Artis/Album/Lossless/Disukai
+│   ├── lyrics/       # LyricsScreen layar penuh bergradasi sampul dengan pengaturan offset & pencarian online
+│   ├── main/         # MainActivity, pengelolaan SystemBarStyle dinamis, dan lembar pemutar swipeable
+│   └── player/       # NowPlayingScreen sampul full-bleed, penggalan lirik di atas judul, lirik inline, timer, antrean, EQ, dan info berkas
+└── widget/           # Glance MediaPlayerWidget, snapshot state, dan receiver (terkunci)
 ```
 
-Komponen UI berinteraksi dengan `PlayerController` dan `MediaRepository`. Room menyimpan daftar favorit, playlist lokal, preferensi/offset LRC, serta cache lirik sinkron online (`cached_lyrics`) agar tersedia instan dan luring, sementara berkas audio dipindai langsung dari penyimpanan perangkat melalui `MediaStore.Audio`.
+Komponen UI berinteraksi dengan `PlayerController`, `MediaRepository`, serta DataStore tema (`zetplayer_ui_theme`). Room menyimpan daftar favorit, playlist lokal, preferensi/offset LRC, serta cache lirik sinkron online (`cached_lyrics`) agar tersedia instan dan luring, sementara berkas audio dipindai langsung dari penyimpanan perangkat melalui `MediaStore.Audio`.
